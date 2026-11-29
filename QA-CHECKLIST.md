@@ -47,7 +47,17 @@
 - [ ] Scanner findings triaged with evidence; no unexplained critical/high issue.
 - [ ] Dependency/licence register and third-party notices reviewed.
 
-## 6. Distribution readiness
+## 6. RuStore-specific compliance
+- [ ] App is a complete standalone application, not merely a hosted website; demonstrate the bundled offline gameplay as meaningful additional functionality for the WebView-based design.
+- [ ] Test on Android 8.0 (API 26) or newer as required by current RuStore quality guidance; if retaining minSdk 23, separately test API 23–25 compatibility or reconsider the declared support floor.
+- [ ] APK is digitally signed, package name is unique, file size is within RuStore's 5 GB limit, and version identity is correct.
+- [ ] Store listing name is unique and no more than 30 characters; short description is no more than 80 characters; detailed description is no more than 4,000 characters.
+- [ ] Select accurate game content markings and age rating; disclose requested data/permissions consistently with the actual manifest and privacy policy.
+- [ ] Provide at least three current phone screenshots; if tablet listing screenshots are supplied, at least three tablet screenshots too. Respect format, size and resolution limits in the RuStore requirements document.
+- [ ] Provide at least one developer contact (email, website, VK community or MAX channel).
+- [ ] Ensure all screenshots show actual app functionality, match orientation and contain no unsupported or misleading claims.
+
+## 7. Distribution readiness
 - [ ] Privacy Policy and Accessibility Statement match candidate behavior.
 - [ ] Store description, age/content rating, screenshots, icon and language claims reviewed.
 - [ ] APK, SBOM, source SHA, signer identity and checksum correlated.

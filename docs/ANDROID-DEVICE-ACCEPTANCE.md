@@ -6,6 +6,9 @@ Manual acceptance of the exact Android candidate before RuStore submission. A pr
 ## Candidate identity
 Record source commit, workflow run, APK filename, package ID, versionCode/versionName, APK SHA-256, device model, Android version and WebView version before testing.
 
+## Platform coverage
+RuStore's current app-quality guidance specifies testing on Android 8.0 (API 26) or newer. MindQuest currently declares minSdk 23; if that minimum is retained, include API 23–25 compatibility coverage in addition to API 26+ store acceptance, or obtain owner approval to raise the minimum supported API.
+
 ## Installation and launch
 Install only the identified candidate. Verify launcher icon/name, splash/launch screen, first-run behavior, orientation, back navigation and clean uninstall/reinstall.
 
