@@ -12,7 +12,7 @@ import android.webkit.WebViewClient
 import android.window.OnBackInvokedCallback
 
 class MainActivity : Activity() {
-    private lateinit var gameView: WebView
+    private var gameView: WebView? = null
     // Keep API 33 callback instances as Object/Any in this API 23-loadable class.
     private var backCallback: Any? = null
 
@@ -23,11 +23,12 @@ class MainActivity : Activity() {
 
         // The game is a bundled offline asset; remote WebView debugging is never needed.
         WebView.setWebContentsDebuggingEnabled(false)
-        gameView = WebView(this)
+        val webView = WebView(this)
+        gameView = webView
         // Reject obscured touch events to reduce tapjacking/overlay click-through risk.
         // This is a UI-layer mitigation, not a substitute for OS-level security patches.
-        gameView.filterTouchesWhenObscured = true
-        val webSettings = gameView.settings
+        webView.filterTouchesWhenObscured = true
+        val webSettings = webView.settings
         webSettings.apply {
             setJavaScriptEnabled(true) // Required by the bundled game only.
             setDomStorageEnabled(true) // Local preferences and best score.
@@ -39,9 +40,9 @@ class MainActivity : Activity() {
             setSupportMultipleWindows(false)
             mixedContentMode = android.webkit.WebSettings.MIXED_CONTENT_NEVER_ALLOW
         }
-        // Keep the content-provider denial explicit and outside the settings lambda for static analysis.
-        gameView.settings.setAllowContentAccess(false)
-        gameView.webViewClient = object : WebViewClient() {
+        // Content-provider access is not used by this offline game.
+        webView.settings.setAllowContentAccess(false)
+        webView.webViewClient = object : WebViewClient() {
             private fun isAllowedEntryPoint(uri: Uri): Boolean {
                 // Permit only the bundled document; allow its fragment for in-app state.
                 return uri.scheme == "file" &&
@@ -63,24 +64,24 @@ class MainActivity : Activity() {
                 return !request.isForMainFrame || !isAllowedEntryPoint(request.url)
             }
         }
-        setContentView(gameView)
+        setContentView(webView)
 
         // Android 15 enforces edge-to-edge for apps targeting API 35.
         // Keep API 30 inset APIs outside this API 23-loadable class.
         if (Build.VERSION.SDK_INT >= 35) {
-            gameView.setOnApplyWindowInsetsListener { view, insets ->
+            webView.setOnApplyWindowInsetsListener { view, insets ->
                 Api30WindowInsetsHandler.apply(view, insets)
             }
-            gameView.requestApplyInsets()
+            webView.requestApplyInsets()
         }
 
-        gameView.loadUrl("file:///android_asset/index.html")
+        webView.loadUrl("file:///android_asset/index.html")
 
         // Android 13+ predictive-back types are isolated in an API-specific helper.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val callback = Api33BackHandler.createCallback {
-                if (gameView.canGoBack()) {
-                    gameView.goBack()
+                if (webView.canGoBack()) {
+                    webView.goBack()
                 } else {
                     finish()
                 }
@@ -92,16 +93,19 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        if (::gameView.isInitialized) {
-            gameView.onResume()
-            gameView.resumeTimers()
+        gameView?.let { view ->
+            // Reassert the denial on each lifecycle path before using the WebView.
+            view.settings.setAllowContentAccess(false)
+            view.onResume()
+            view.resumeTimers()
         }
     }
 
     override fun onPause() {
-        if (::gameView.isInitialized) {
-            gameView.onPause()
-            gameView.pauseTimers()
+        gameView?.let { view ->
+            view.settings.setAllowContentAccess(false)
+            view.onPause()
+            view.pauseTimers()
         }
         super.onPause()
     }
@@ -109,10 +113,16 @@ class MainActivity : Activity() {
     @Deprecated("Deprecated by Android; retained for Android 6.0–12 compatibility.")
     override fun onBackPressed() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            if (::gameView.isInitialized && gameView.canGoBack()) {
-                gameView.goBack()
-            } else {
+            val view = gameView
+            if (view == null) {
                 super.onBackPressed()
+            } else {
+                view.settings.setAllowContentAccess(false)
+                if (view.canGoBack()) {
+                    view.goBack()
+                } else {
+                    super.onBackPressed()
+                }
             }
         }
     }
@@ -124,14 +134,16 @@ class MainActivity : Activity() {
             }
             backCallback = null
         }
-        if (::gameView.isInitialized) {
-            gameView.apply {
+        gameView?.let { view ->
+            view.settings.setAllowContentAccess(false)
+            view.apply {
                 stopLoading()
                 onPause()
                 removeAllViews()
                 destroy()
             }
         }
+        gameView = null
         super.onDestroy()
     }
 }
