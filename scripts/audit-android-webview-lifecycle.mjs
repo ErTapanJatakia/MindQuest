@@ -23,7 +23,7 @@ requirePattern("activity", /WebView\.setWebContentsDebuggingEnabled\(false\)/u, 
 requirePattern("activity", /setJavaScriptEnabled\(true\)/u, "Bundled game JavaScript must remain enabled");
 requirePattern("activity", /setDomStorageEnabled\(true\)/u, "Local DOM storage must remain enabled for preferences and scores");
 requirePattern("activity", /setAllowFileAccess\(false\)/u, "Arbitrary file-system access must remain disabled while APK assets remain loadable");
-requirePattern("activity", /setAllowContentAccess\(false\)/u, "Content-provider access must remain disabled");
+requirePattern("activity", /gameView\.settings\.setAllowContentAccess\(false\)/u, "Content-provider access must remain disabled");
 requirePattern("activity", /setAllowFileAccessFromFileURLs\(false\)/u, "File-origin cross-file access must remain disabled");
 requirePattern("activity", /setAllowUniversalAccessFromFileURLs\(false\)/u, "Universal file-origin access must remain disabled");
 requirePattern("activity", /setJavaScriptCanOpenWindowsAutomatically\(false\)/u, "JavaScript-triggered windows must remain disabled");
