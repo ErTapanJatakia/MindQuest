@@ -6,7 +6,8 @@ const files = {
   appGradle: "android/app/build.gradle.kts",
   rootGradle: "android/build.gradle.kts",
   gradleProperties: "android/gradle.properties",
-  wrapper: "android/gradle/wrapper/gradle-wrapper.properties"
+  wrapper: "android/gradle/wrapper/gradle-wrapper.properties",
+  webEntry: "app/index.html"
 };
 const source = Object.fromEntries(await Promise.all(Object.entries(files).map(async ([key, path]) => [key, await readFile(path, "utf8")])));
 const failures = [];
