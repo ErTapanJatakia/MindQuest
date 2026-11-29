@@ -6,7 +6,7 @@ dependencyLocking {
     lockAllConfigurations()
 }
 
-configurations.configureEach {
+configurations.matching { it.name == "androidLintTool" }.configureEach {
     // Patch vulnerable AGP project-level tool dependencies as well as the
     // root buildscript graph; these are build-time dependencies, not APK runtime.
     resolutionStrategy.force(
