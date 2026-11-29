@@ -102,11 +102,14 @@
     dismissed = true;
     appShell.inert = false;
     appShell.removeAttribute("aria-hidden");
-    splash.classList.add("splash-dismissed");
-    window.setTimeout(() => {
+    const finishDismiss = event => {
+      if (event.target !== splash || event.propertyName !== "opacity") return;
+      splash.removeEventListener("transitionend", finishDismiss);
       splash.remove();
       document.getElementById("home-title")?.focus();
-    }, 240);
+    };
+    splash.addEventListener("transitionend", finishDismiss);
+    splash.classList.add("splash-dismissed");
   };
   splashButton.addEventListener("click", dismiss);
   splash.addEventListener("click", dismiss);
