@@ -28,13 +28,14 @@ class MainActivity : Activity() {
         // This is a UI-layer mitigation, not a substitute for OS-level security patches.
         gameView.filterTouchesWhenObscured = true
         gameView.settings.apply {
-            javaScriptEnabled = true // Required by the bundled game only.
-            domStorageEnabled = true // Local preferences and best score.
-            allowFileAccess = true // Required to load bundled APK assets.
-            allowContentAccess = false
-            allowFileAccessFromFileURLs = false
-            allowUniversalAccessFromFileURLs = false
-            javaScriptCanOpenWindowsAutomatically = false
+            setJavaScriptEnabled(true) // Required by the bundled game only.
+            setDomStorageEnabled(true) // Local preferences and best score.
+            // Android assets remain accessible through android_asset with file-system access disabled.
+            setAllowFileAccess(false)
+            setAllowContentAccess(false)
+            setAllowFileAccessFromFileURLs(false)
+            setAllowUniversalAccessFromFileURLs(false)
+            setJavaScriptCanOpenWindowsAutomatically(false)
             setSupportMultipleWindows(false)
             mixedContentMode = android.webkit.WebSettings.MIXED_CONTENT_NEVER_ALLOW
         }
