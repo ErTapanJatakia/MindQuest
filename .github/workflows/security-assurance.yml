@@ -31,7 +31,7 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    name: CodeQL JavaScript and TypeScript
+    name: CodeQL Java/Kotlin and JavaScript/TypeScript
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -41,8 +41,25 @@ jobs:
       - name: Initialize CodeQL
         uses: github/codeql-action/init@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4
         with:
-          languages: javascript-typescript
+          languages: javascript-typescript, java-kotlin
+          build-mode: manual
           queries: security-extended
+
+      - name: Set up Java 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+
+      - name: Install Android 35 SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Build Android Kotlin source for CodeQL extraction
+        working-directory: android
+        run: ./gradlew --no-daemon --stacktrace --console=plain :app:compileDebugKotlin
 
       - name: Perform CodeQL analysis
         uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4
@@ -51,11 +68,11 @@ jobs:
           output: codeql-results
 
       - name: Archive CodeQL SARIF
-        if: always() && hashFiles('codeql-results/javascript.sarif') != ''
+        if: always() && hashFiles('codeql-results/*.sarif') != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: mindquest-codeql-sarif
-          path: codeql-results/javascript.sarif
+          path: codeql-results/*.sarif
           retention-days: 30
 
 
