@@ -1,6 +1,10 @@
 buildscript {
     repositories {
         google()
+        // Prefer Google's Cloud Storage mirror to reduce transient Maven Central throttling.
+        maven {
+            url = uri("https://maven-central.storage-download.googleapis.com/maven2/")
+        }
         mavenCentral()
     }
     configurations.classpath {
