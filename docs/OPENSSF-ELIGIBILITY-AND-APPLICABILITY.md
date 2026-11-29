@@ -5,7 +5,7 @@
 ## Licence and scope
 MindQuest is proprietary. Its LICENSE grants no general right to use, modify, redistribute or create derivative works. The owner has chosen to retain this licence.
 
-The current OSPS Baseline v2026.08.28 includes source and release-asset licence controls requiring licences to meet the OSI Open Source Definition or FSF Free Software Definition at applicable maturity levels. MindQuest's proprietary licence does not satisfy those controls. This is a formal eligibility blocker, not a security defect that documentation can cure.
+The current OSPS Baseline v2026.08.28 includes source and release-asset licence controls requiring licences to meet the OSI Open Source Definition or FSF Free Software Definition at Level 1, Level 2 and Level 3. MindQuest's proprietary licence does not satisfy those controls. This is a formal eligibility blocker, not a security defect that documentation can cure.
 
 The OpenSSF Best Practices Badge programme is for FLOSS projects. MindQuest is not eligible for a formal BadgeApp award while proprietary.
 
