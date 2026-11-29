@@ -5,8 +5,6 @@ on:
     branches: [main]
     paths:
       - "package.json"
-      - "requirements-mobsfscan.in"
-      - "requirements-semgrep.in"
       - ".github/workflows/dependency-lock-generation.yml"
 
 permissions:
@@ -36,29 +34,12 @@ jobs:
       - name: Generate npm lockfile without running package scripts
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
 
-      - name: Set up Python 3.12
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
-        with:
-          python-version: "3.12"
-
-      - name: Pin compatible pip bootstrap and lockfile compiler
-        run: |
-          python -m pip install --disable-pip-version-check pip==25.3
-          python -m pip install --disable-pip-version-check pip-tools==7.5.2
-
-      - name: Generate hash-locked Python dependency set
-        run: |
-          pip-compile --resolver=backtracking --generate-hashes --allow-unsafe --strip-extras --output-file requirements-mobsfscan.txt requirements-mobsfscan.in
-          pip-compile --resolver=backtracking --generate-hashes --allow-unsafe --strip-extras --output-file requirements-semgrep.txt requirements-semgrep.in
 
       - name: Upload generated lockfiles
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: mindquest-reproducible-dependency-lockfiles
-          path: |
-            package-lock.json
-            requirements-mobsfscan.txt
-            requirements-semgrep.txt
+          path: package-lock.json
           if-no-files-found: error
           retention-days: 14
 
@@ -69,7 +50,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json requirements-mobsfscan.txt requirements-semgrep.txt
+          git add package-lock.json
           if git diff --cached --quiet; then
             echo "Generated lockfiles are already current."
             exit 0
