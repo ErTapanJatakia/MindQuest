@@ -27,9 +27,9 @@ requirePattern("activity", /setAllowFileAccessFromFileURLs\(false\)/u, "File-ori
 requirePattern("activity", /setAllowUniversalAccessFromFileURLs\(false\)/u, "Universal file-origin access must remain disabled");
 requirePattern("activity", /setJavaScriptCanOpenWindowsAutomatically\(false\)/u, "JavaScript-triggered windows must remain disabled");
 requirePattern("activity", /setSupportMultipleWindows\(false\)/u, "Multiple WebView windows must remain disabled");
-requirePattern("activity", /gameView\.filterTouchesWhenObscured\s*=\s*true/u, "WebView must reject touches obscured by another window to reduce tapjacking risk");
+requirePattern("activity", /webView\.filterTouchesWhenObscured\s*=\s*true/u, "WebView must reject touches obscured by another window to reduce tapjacking risk");
 requirePattern("activity", /MIXED_CONTENT_NEVER_ALLOW/u, "Mixed content must remain blocked");
-requirePattern("activity", /gameView\.loadUrl\("file:\/\/\/android_asset\/index\.html"\)/u, "WebView must load the exact bundled entry point");
+requirePattern("activity", /webView\.loadUrl\("file:\/\/\/android_asset\/index\.html"\)/u, "WebView must load the exact bundled entry point");
 requirePattern("activity", /uri\.scheme\s*==\s*"file"/u, "Navigation allowlist must require file scheme");
 requirePattern("activity", /uri\.path\s*==\s*"\/android_asset\/index\.html"/u, "Navigation allowlist must require the bundled index document");
 requirePattern("activity", /uri\.query\s*==\s*null/u, "Navigation allowlist must reject query strings");
