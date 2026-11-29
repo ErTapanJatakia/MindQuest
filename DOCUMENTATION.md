@@ -10,6 +10,8 @@ MindQuest is a proprietary, free-to-use, offline-first multilingual Android puzz
 - [Privacy Policy](PRIVACY-POLICY.md) and [Accessibility Statement](ACCESSIBILITY.md).
 - [Android implementation](docs/ANDROID-IMPLEMENTATION.md), [device acceptance](docs/ANDROID-DEVICE-ACCEPTANCE.md), [RuStore submission requirements](docs/RUSTORE-SUBMISSION-REQUIREMENTS.md), [QA checklist](QA-CHECKLIST.md), [app test strategy](docs/APP-TEST-STRATEGY.md), [content/localization QA](docs/CONTENT-LOCALIZATION-QA.md), [accessibility review](docs/ACCESSIBILITY-REVIEW.md).
 
+- [JestBox documentation portability map](docs/REFERENCE-DOCUMENTATION-PORTABILITY-MAP.md) — source-document families reviewed and MindQuest equivalents.
+
 ## Security and governance
 - [Security Policy](SECURITY.md), [defect reporting](docs/DEFECT-REPORTING.md), [GitHub Security-page baseline](docs/SECURITY-PAGE-BASELINE.md).
 - [Project governance](docs/PROJECT-GOVERNANCE.md), [access governance](docs/ACCESS-GOVERNANCE.md), [contributor authorization](docs/CONTRIBUTOR-AUTHORIZATION.md), [DCO policy](docs/DCO-POLICY.md).
