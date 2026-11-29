@@ -10,6 +10,8 @@ The current OSPS Baseline v2026.08.28 includes source and release-asset licence 
 The OpenSSF Best Practices Badge programme is for FLOSS projects. MindQuest is not eligible for a formal BadgeApp award while proprietary.
 
 ## OSPS Baseline
+
+The official maturity model describes Level 1 as suitable for projects with any number of maintainers/users; Level 2 expects at least two maintainers and a small number of consistent users; Level 3 expects a large number of consistent users. MindQuest is currently maintainer-led, and no evidence of the Level 2/3 community thresholds has been established. Even if those maturity thresholds were met later, the proprietary licence remains a separate blocker because LE-02.01 and LE-02.02 apply at all three levels.
 The L1/L2/L3 documents are internal control gap assessments. They are not formal compliance attestations. Technical controls may be recorded as internally Met where evidence exists, but overall programme eligibility remains Not eligible / Not attested.
 
 ## Best Practices Badge
@@ -17,6 +19,9 @@ Passing, Silver and Gold documents are internal readiness registers only. Do not
 
 ## Scorecard
 Scorecard may be run for internal repository risk reduction. A successful job means the scanner executed; it does not imply a numeric threshold, OSPS compliance, BadgeApp eligibility or certification.
+
+## Detailed internal mapping
+See [OSPS Baseline Control Register](OPENSSF-CONTROL-REGISTER.md) for all 64 control entries, internal statuses, evidence and gaps.
 
 ## Evidence language
 Permitted: "internal assessment against published OSPS Baseline controls", "Scorecard workflow executed", "proprietary licence eligibility gap documented".
