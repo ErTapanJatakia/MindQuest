@@ -2,6 +2,10 @@ plugins {
     id("com.android.application")
 }
 
+dependencyLocking {
+    lockAllConfigurations()
+}
+
 android {
     namespace = "com.mindquest.app"
     compileSdk = 35
