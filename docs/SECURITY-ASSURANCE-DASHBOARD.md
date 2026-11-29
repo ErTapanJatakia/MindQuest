@@ -82,7 +82,7 @@ Physical-device functional/offline/lifecycle acceptance and TalkBack/screen-read
 | Gate | Scope | Evidence / control | Status |
 |---|---|---|---|
 | A — Repository baseline | Source inventory, architecture, data flows, trust boundaries, secrets and configuration | Manual review + repository checks | In progress |
-| B — SAST | JavaScript/TypeScript and Kotlin source | CodeQL security-extended for JavaScript/TypeScript; Semgrep, DevSkim and MobSFscan for broader source coverage | Initial PR scan completed; no new alerts in changed files |
+| B — SAST | JavaScript/TypeScript, Kotlin, Android XML and hybrid web source | CodeQL security-extended for JavaScript/TypeScript; DevSkim; custom Android manifest/WebView regression audits; manual Kotlin review | Automated Semgrep/MobSFscan paused pending patched, reproducible scanner dependency graphs; Kotlin SAST coverage limitation documented |
 | C — Dependency security | Gradle and any supported package manifests/lockfiles | Dependency Review on PRs; OSV-Scanner; Trivy | Initial scans completed; OSV reports no supported package source/lockfile |
 | D — Android hardening | Manifest, WebView settings, navigation, lifecycle, APK permissions and bundled assets | Existing custom audits + CodeQL; final APK inspection | Existing checks; deeper review in progress |
 | E — Supply chain | Source inventory, SBOM and repository security posture | Syft CycloneDX SBOM; OpenSSF Scorecard; Dependabot; immutable action pins | PR #94 pinned workflow actions to verified full SHAs and Semgrep to 1.186.0; PR #82 enabled Dependabot; PR #100 pinned the Gradle 8.9 binary distribution SHA-256; refreshed main-branch Scorecard run 45064544786 scored 6.1 |
@@ -95,9 +95,9 @@ Physical-device functional/offline/lifecycle acceptance and TalkBack/screen-read
 | Tool | Purpose | MindQuest fit | Operating model |
 |---|---|---|---|
 | GitHub CodeQL | Semantic SAST and security queries | JavaScript/TypeScript (Kotlin extraction deferred due Android Gradle autobuild dependency-resolution failure) | GitHub-hosted workflow; SARIF code scanning |
-| Semgrep Community Edition | Rule-based SAST | JavaScript and Android/Kotlin source patterns | Self-hosted CLI in GitHub Actions; community rules |
+| Custom Android source audits | Regression checks for manifest, API-level isolation, WebView lifecycle and obscured touches | Android/Kotlin/XML source boundaries and platform-security invariants | Free Node.js scripts in Web Validation; deterministic pass/fail assertions |
 | Microsoft DevSkim | Security linting | JavaScript, Kotlin/Java and configuration patterns | Free open-source GitHub Action; SARIF |
-| MobSFscan | Mobile-source SAST | Kotlin, Android XML and hybrid web source | Free open-source CLI pinned to 1.2.0; SARIF |
+| MobSF | APK/source security review | Exact release APK and Android package configuration | Manual release-gate review; no automated MobSFscan Python dependency installation |
 | Trivy | Filesystem vulnerability, secret and misconfiguration scan | Repository manifests, configuration and detectable secrets | Free open-source CLI/action; SARIF |
 | OSV-Scanner | Known vulnerable dependency detection | Supported lockfiles/manifests, including Gradle ecosystems where dependency metadata is available | Free open-source CLI |
 | Dependency Review | Detect vulnerable dependency changes in pull requests | PR dependency changes | GitHub-maintained action |
@@ -107,16 +107,16 @@ Physical-device functional/offline/lifecycle acceptance and TalkBack/screen-read
 
 ### Important coverage limitations
 
-- MindQuest currently has no `package-lock.json` and no declared npm runtime dependencies. Do not interpret an empty JavaScript dependency scan as proof that there are no transitive dependencies.
+- MindQuest has a committed `package-lock.json` for the small Playwright-based validation toolchain and no declared npm runtime dependencies. Do not interpret that as proof that Android/Gradle transitive dependencies are absent.
 - Gradle dependency declarations and the Gradle wrapper distribution must be reviewed; dependency locking and verification are not assumed to exist. The Wrapper distribution checksum is pinned and statically audited (PR #100 merged). A dedicated, non-release dependency-inventory workflow is being introduced to resolve plugin/build dependency metadata and generate SHA-256 verification candidates without assembling an APK; its output must be reviewed before any metadata is committed.
 - OSV and Trivy coverage depends on supported manifests, lockfiles and package metadata. Their reports must be checked for skipped/unresolved inputs.
 - Syft's SBOM is an inventory, not a vulnerability verdict.
 - Scorecard measures repository practices, not application runtime security. The initial main-branch snapshot scored 4.1. The refreshed snapshot for commit `e551a511d63075058c04c17a1064a4d185a7acc4` scored **6.1**; several findings are repository configuration or release-lifecycle gaps, not application vulnerabilities.
 - Dependabot configuration was merged in PR #82. PR #83 retired the obsolete wrapper-bootstrap workflow; PR #94 pinned all 43 GitHub Actions references in scope to verified full SHAs and Semgrep to `1.186.0`; PR #100 pinned the Gradle 8.9 binary distribution checksum. The latest Scorecard confirms Token-Permissions 10/10 and reports all 49 GitHub Action dependencies pinned (39 GitHub-owned and 10 third-party). Its overall score is 6.2.
 - The Gradle plugin and wrapper dependency graph now has a resolved candidate inventory (PR #105): 235 components, 71 groups and 413 artifact records. The current Syft source SBOM detects GitHub Actions usage and the Gradle wrapper JAR, but neither artifact is an APK/runtime SBOM or proof of complete Gradle configuration coverage.
-- CodeQL/Semgrep/Trivy results may overlap. Deduplicate by root cause, affected component and CWE before remediation.
+- CodeQL/DevSkim/Trivy results may overlap. Deduplicate by root cause, affected component and CWE before remediation.
 - No DAST/API scanner is enabled: the product intentionally has no backend or network API. Do not introduce an external test target or network dependency merely to satisfy a tool catalogue.
-- MobSFscan is enabled for source-level Android/Kotlin/XML and hybrid web checks. The full MobSF framework's APK-level and dynamic-analysis stages remain separate: APK scanning requires a completed Android build artifact, while dynamic analysis requires a controlled Android runtime.
+- Automated MobSFscan is paused because its pinned dependency graph resolves vulnerable MCP/PyJWT packages and cannot currently be made hash-reproducible without dependency conflicts. Manual MobSF APK review remains a release gate and requires a completed Android build artifact; dynamic analysis additionally requires a controlled Android runtime.
 - Commercial offerings and free-tier SaaS tools requiring account/API credentials are excluded until the owner explicitly approves their terms, data handling and any credentials.
 
 ### First scanner-run triage (PR validation)
