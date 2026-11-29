@@ -28,8 +28,9 @@ Official guidance: https://developer.android.com/privacy-and-security/risks/stra
 2. Keep the launcher activity's intent filter limited to MAIN and LAUNCHER.
 3. Do not add task-affinity or task-reparenting behaviour without a focused security review.
 4. Keep backup disabled and cleartext traffic disabled.
-5. Continue static manifest/security audits and inspect the merged release manifest and APK before release.
-6. Do not describe StrandHogg 2.0 as fully mitigated on Android 6–10. The residual risk must remain visible in security reporting.
+5. Enable WebView obscured-touch filtering to reduce overlay/tapjacking click-through risk; this is a UI-layer control, not an OS-level StrandHogg fix.
+6. Continue static manifest/security audits and inspect the merged release manifest and APK before release.
+7. Do not describe StrandHogg 2.0 as fully mitigated on Android 6–10. The residual risk must remain visible in security reporting.
 
 ## Reassessment trigger
 
