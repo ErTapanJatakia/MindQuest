@@ -1,3 +1,23 @@
+## Exact-head CI triage and Android toolchain follow-up — 2026-11-29
+
+The latest completed validation on PR #123 head `058fd70bb78680c224b3d8993511459b32b487ef` was inspected at job and artifact level.
+
+- **Web Validation:** browser/gameplay, five-region content integrity, locale/persistence, accessibility, responsive, offline isolation, score integrity and most source audits passed. The only failing step was the Android WebView/lifecycle audit's three stale toolchain assertions: it still expected AGP 8.11.1, Kotlin Gradle Plugin 2.2.21 and Gradle 8.14.8 after the coordinated toolchain upgrade. The actual WebView/lifecycle assertions passed up to those outdated version pins.
+- **Security Assurance:** DevSkim, CodeQL JavaScript/TypeScript, OSV supported-manifest scan, Trivy and CycloneDX/Syft SBOM jobs passed. Scorecard was skipped as designed for a pull-request event.
+- **Gradle dependency inventory:** Gradle 9.5.0 resolved the graph and produced verification metadata successfully. OSV-Scanner reported 92 SARIF occurrences, 51 distinct advisory IDs and 21 package/version coordinates. These are duplicate advisory/package matches in the resolved **Gradle plugin/build-tool graph**, not 92 distinct vulnerabilities in the shipped APK.
+- The exact report's `debugRuntimeClasspath` and `releaseRuntimeClasspath` contain only Kotlin stdlib 2.4.21 and JetBrains annotations 13.0. The flagged Netty, Bouncy Castle, jose4j, JDOM, Guava, Commons Lang and Apache HTTP packages are present in build/plugin configurations, not those app runtime classpaths. Build-tool findings remain actionable and are not waived by this distinction.
+- **Dependency Review and dependency lock generation:** passed.
+- No Code Scanning alerts were dismissed and PR #123 remains open/unmerged.
+
+### Follow-up changes
+
+- Updated the Android WebView/lifecycle regression guard to assert the actual pinned toolchain (AGP 9.3.3, Kotlin Gradle Plugin 2.4.21 and Gradle 9.5.0), instead of the superseded AGP 8.11.1/KGP 2.2.21/Gradle 8.14.8 pins.
+- Advanced AGP from 9.3.1 to stable patch release 9.3.3. This is within the KGP 2.4.21 fully supported AGP range (through 9.3.1 per Kotlin's compatibility table; note the patch release is still on the 9.3 line and must be validated by CI). Gradle remains pinned at 9.5.0 with its SHA-256 distribution checksum.
+- Updated the Android dependency-inventory assertions to verify AGP 9.3.3.
+- New exact-head CI is running. The Gradle OSV report will be re-inspected; no claim is made that the AGP patch upgrade alone resolves all build-tool advisories.
+
+The Android app's runtime dependency graph remains distinct from the build-tool graph. This does not remove the need to resolve or explicitly assess build-tool vulnerabilities, nor does it replace APK-level SBOM reconciliation and release validation.
+
 ## V1 release-gate execution checkpoint — 2026-11-29 (PR #123)
 
 The release objective is to resolve every genuine application/build-security finding, document only demonstrably non-applicable or false-positive alerts with evidence, complete all open PRs, and validate one exact release candidate before RuStore submission. No production signing or store submission is authorized by this checkpoint.
