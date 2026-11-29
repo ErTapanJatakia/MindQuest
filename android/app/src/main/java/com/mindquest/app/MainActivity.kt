@@ -24,6 +24,9 @@ class MainActivity : Activity() {
         // The game is a bundled offline asset; remote WebView debugging is never needed.
         WebView.setWebContentsDebuggingEnabled(false)
         gameView = WebView(this)
+        // Reject obscured touch events to reduce tapjacking/overlay click-through risk.
+        // This is a UI-layer mitigation, not a substitute for OS-level security patches.
+        gameView.filterTouchesWhenObscured = true
         gameView.settings.apply {
             javaScriptEnabled = true // Required by the bundled game only.
             domStorageEnabled = true // Local preferences and best score.
