@@ -1,5 +1,22 @@
 # MindQuest Security Assurance Dashboard
 
+## Current scanner dependency remediation — 2026-11-29 (PR #123)
+
+The exact-head security run on commit `975169bdde961df47d4f5daf61de0927c5986099` exposed vulnerable dependencies in the **security scanner toolchain lockfiles**, not in the MindQuest Android runtime dependency graph. OSV reported 51 package/advisory occurrences across the two Python scanner lockfiles. The report included MCP SDK 1.23.3 and 1.29.0, PyJWT 2.13.0, wcmatch 8.5.2 and OpenTelemetry API 1.37.0; several advisories appeared in both lockfiles. Dependency Review independently flagged MCP 1.29.0 (GHSA-qx49-fqc8-xw99). These findings are not dismissed or represented as application-runtime vulnerabilities.
+
+The official GitHub Advisory Database identifies MCP 1.30.0 as the fixed 1.x version for GHSA-qx49-fqc8-xw99. However, MobSFScan 1.2.0 resolves an older Semgrep 1.172.0 / MCP 1.23.3 dependency chain, while the current Semgrep CLI release line still pins MCP 1.29.0. Forcing MCP 1.30.0 into either incompatible graph is not a safe dependency-resolution strategy. The hash-locked MobSFScan install also failed because its generated lockfile left setuptools unpinned.
+
+**Decision in PR #123:** remove the Semgrep and MobSFScan Python scanner jobs and their Python lockfile-generation inputs from automated CI until their upstream dependency constraints can be resolved to supported, patched versions. Remove their scanner-only lockfiles from the repository so OSV and Dependency Review no longer mistake vulnerable scanner-tool dependencies for product dependencies. This does not dismiss any Code Scanning alert and does not weaken the app's runtime dependency declarations.
+
+Independent automated controls retained: CodeQL (JavaScript/TypeScript), Microsoft DevSkim, Trivy filesystem/secret/misconfiguration scanning, OSV-Scanner over supported remaining manifests/lockfiles, CycloneDX/Syft SBOM generation, Dependency Review, and the existing Android manifest/WebView source regression audits. MobSF review of the exact release APK remains a manual release-gate activity; no claim is made that automated MobSF source scanning is still running. Kotlin-specific static review remains a documented coverage limitation until a compatible scanner can be established without introducing vulnerable tool dependencies.
+
+The OSV job's earlier exit code 1 was caused by actual findings in the two scanner lockfiles, not by the harmless missing-`go.mod` cache warning. The 51 findings include repeated package/advisory entries across the two lockfiles. Re-run OSV and Dependency Review after lockfile removal; evaluate the new report against the remaining product/build manifests rather than suppressing the prior findings.
+
+**Disposition:** scanner toolchain findings are being remediated by removing incompatible scanner installations from automated CI, not by marking them fixed. Reintroduce either scanner only after verifying its complete dependency graph, patched advisory ranges, reproducible hashes and clean installation on the supported runner.
+
+---
+
+
 ## Gate 2 update — 2026-11-24
 
 The manually gated **MindQuest Android Release Validation** workflow [run 45262565854](https://github.com/ErTapanJatakia/MindQuest/actions/runs/45262565854) completed successfully on branch `maintenance/android-kotlin-compiler-options`, commit `2329025d7ecb86cb25ae1e355f27c2cb2243dbc3`. The package-validation job ran and the guard job was skipped, confirming that the required `feature_scope_complete=true` gate was enabled for this dispatch.
