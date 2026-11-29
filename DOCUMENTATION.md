@@ -8,16 +8,16 @@ MindQuest is a proprietary, free-to-use, offline-first multilingual Android puzz
 - [README](README.md) — product overview, supported locales and engineering validation.
 - [User guide](docs/USER-GUIDE.md) — gameplay, languages and settings.
 - [Privacy Policy](PRIVACY-POLICY.md) and [Accessibility Statement](ACCESSIBILITY.md).
-- [Android implementation](docs/ANDROID-IMPLEMENTATION.md), [device acceptance](docs/ANDROID-DEVICE-ACCEPTANCE.md), [QA checklist](docs/QA-CHECKLIST.md).
+- [Android implementation](docs/ANDROID-IMPLEMENTATION.md), [device acceptance](docs/ANDROID-DEVICE-ACCEPTANCE.md), [QA checklist](QA-CHECKLIST.md), [app test strategy](docs/APP-TEST-STRATEGY.md), [content/localization QA](docs/CONTENT-LOCALIZATION-QA.md), [accessibility review](docs/ACCESSIBILITY-REVIEW.md).
 
 ## Security and governance
-- [Security Policy](SECURITY.md), [GitHub Security-page baseline](docs/SECURITY-PAGE-BASELINE.md).
+- [Security Policy](SECURITY.md), [defect reporting](docs/DEFECT-REPORTING.md), [GitHub Security-page baseline](docs/SECURITY-PAGE-BASELINE.md).
 - [Project governance](docs/PROJECT-GOVERNANCE.md), [access governance](docs/ACCESS-GOVERNANCE.md), [contributor authorization](docs/CONTRIBUTOR-AUTHORIZATION.md), [DCO policy](docs/DCO-POLICY.md).
 - [Secrets policy](docs/SECRETS-AND-CREDENTIALS-POLICY.md), [threat model](docs/THREAT-MODEL.md), [security assurance case](docs/SECURITY-ASSURANCE-CASE.md), [security review](docs/SECURITY-REVIEW-2026-11-29.md).
-- [VEX process](docs/VEX-PROCESS.md), [network and cryptography review](docs/NETWORK-CRYPTOGRAPHY-REVIEW.md), [external interfaces](docs/EXTERNAL-SOFTWARE-INTERFACES.md).
+- [VEX process](docs/VEX-PROCESS.md), [network and cryptography review](docs/NETWORK-CRYPTOGRAPHY-REVIEW.md), [external interfaces](docs/EXTERNAL-SOFTWARE-INTERFACES.md), [subproject security policy](docs/SUBPROJECT-SECURITY-POLICY.md).
 
 ## OpenSSF internal assessments
-- [Eligibility](docs/OPENSSF-ELIGIBILITY-AND-APPLICABILITY.md); [OSPS Baseline L1](docs/OPENSSF-BASELINE-L1-IMPLEMENTATION.md), [L2](docs/OPENSSF-BASELINE-L2-IMPLEMENTATION.md), [L3](docs/OPENSSF-BASELINE-L3-IMPLEMENTATION.md).
+- [Eligibility](docs/OPENSSF-ELIGIBILITY-AND-APPLICABILITY.md); [full control register](docs/OPENSSF-CONTROL-REGISTER.md); [OSPS Baseline L1](docs/OPENSSF-BASELINE-L1-IMPLEMENTATION.md), [L2](docs/OPENSSF-BASELINE-L2-IMPLEMENTATION.md), [L3](docs/OPENSSF-BASELINE-L3-IMPLEMENTATION.md).
 - [Best Practices Passing](docs/OPENSSF-BEST-PRACTICES-PASSING-IMPLEMENTATION.md), [Silver](docs/OPENSSF-BEST-PRACTICES-SILVER-IMPLEMENTATION.md), [Gold](docs/OPENSSF-BEST-PRACTICES-GOLD-IMPLEMENTATION.md), [Scorecard](docs/OPENSSF-SCORECARD.md).
 
 ## Supply chain, engineering and release

@@ -48,3 +48,21 @@ MindQuest remains proprietary. OpenSSF OSPS Baseline and Best Practices material
 ## DCO status
 
 DCO policy is documented, but DCO technical enforcement is not enabled. Repository metadata reports `web_commit_signoff_required=false`. Do not interpret this policy or the contributor guide as proof that commits are currently blocked without sign-off.
+
+
+## Coordinated disclosure response targets
+
+The project aims to:
+- acknowledge a vulnerability report within **5 business days**;
+- complete an initial triage within **10 business days** where sufficient information is available;
+- provide a status update at least every **30 calendar days** while a report remains open.
+
+These are response targets, not a guarantee that every issue can be fixed within a particular period. Severity, reproducibility, affected versions, dependencies and release constraints may affect remediation timing. Coordinate public disclosure with the maintainer. See [Defect Reporting](docs/DEFECT-REPORTING.md) for non-security defects.
+
+## Additional security documentation
+
+- [GitHub Security-page control register](docs/SECURITY-PAGE-BASELINE.md)
+- [Threat model](docs/THREAT-MODEL.md)
+- [Security assurance case](docs/SECURITY-ASSURANCE-CASE.md)
+- [Current internal security review](docs/SECURITY-REVIEW-2026-11-29.md)
+- [DCO status](docs/DCO-POLICY.md) — policy documented; technical enforcement is not enabled.
