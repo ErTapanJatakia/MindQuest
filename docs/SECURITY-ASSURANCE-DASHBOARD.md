@@ -1,22 +1,45 @@
-## Exact-head CI triage and Android toolchain follow-up — 2026-11-29
+## Exact-head security and release validation — 2026-11-29 (PR #123)
 
-The latest completed validation on PR #123 head `058fd70bb78680c224b3d8993511459b32b487ef` was inspected at job and artifact level.
+The latest fully completed validation was run on PR #123 head `34fb28a417ebf70be5cb18dddeb0b3a10b98f302`. All five workflows completed successfully; no merge or release action was performed.
 
-- **Web Validation:** browser/gameplay, five-region content integrity, locale/persistence, accessibility, responsive, offline isolation, score integrity and most source audits passed. The only failing step was the Android WebView/lifecycle audit's three stale toolchain assertions: it still expected AGP 8.11.1, Kotlin Gradle Plugin 2.2.21 and Gradle 8.14.8 after the coordinated toolchain upgrade. The actual WebView/lifecycle assertions passed up to those outdated version pins.
-- **Security Assurance:** DevSkim, CodeQL JavaScript/TypeScript, OSV supported-manifest scan, Trivy and CycloneDX/Syft SBOM jobs passed. Scorecard was skipped as designed for a pull-request event.
-- **Gradle dependency inventory:** Gradle 9.5.0 resolved the graph and produced verification metadata successfully. OSV-Scanner reported 92 SARIF occurrences, 51 distinct advisory IDs and 21 package/version coordinates. These are duplicate advisory/package matches in the resolved **Gradle plugin/build-tool graph**, not 92 distinct vulnerabilities in the shipped APK.
-- The exact report's `debugRuntimeClasspath` and `releaseRuntimeClasspath` contain only Kotlin stdlib 2.4.21 and JetBrains annotations 13.0. The flagged Netty, Bouncy Castle, jose4j, JDOM, Guava, Commons Lang and Apache HTTP packages are present in build/plugin configurations, not those app runtime classpaths. Build-tool findings remain actionable and are not waived by this distinction.
-- **Dependency Review and dependency lock generation:** passed.
-- No Code Scanning alerts were dismissed and PR #123 remains open/unmerged.
+- **Android Dependency Inventory — passed:** AGP 9.5.0, Gradle 9.6.0 (official SHA-256 pinned), AGP built-in Kotlin with KGP 2.4.21 explicitly pinned, and the committed `android/buildscript-gradle.lockfile` regenerated without a diff.
+- **Resolved Gradle OSV scan — passed:** OSV-Scanner scanned the resolved buildscript lockfile and emitted zero SARIF results. The uploaded SARIF was independently inspected and contains zero results. The Gradle verification metadata, dependency report, lockfile and scanner log were archived as run evidence.
+- **Dependency Review and lockfile generation — passed.**
+- **Security Assurance — passed:** CodeQL JavaScript/TypeScript, DevSkim, supported-manifest OSV, Trivy and CycloneDX/Syft source SBOM jobs completed successfully. Trivy and supported-manifest OSV SARIF each contain zero results. Scorecard was skipped as designed for a pull-request event.
+- **Web Validation — passed, 40/40 steps:** browser/gameplay, all five-region content and filter integrity, localization, score/streak behavior, accessibility/ARIA, keyboard/focus, responsive layouts, offline isolation, storage resilience, corrupted-bank fail-closed behavior, interrupted-round recovery, and Android WebView/navigation plus manifest source audits all passed.
+- **Open PR inventory:** only PR #123 is open; it remains unmerged.
 
-### Follow-up changes
+### Gradle dependency remediation evidence
 
-- Updated the Android WebView/lifecycle regression guard to assert the actual pinned toolchain (AGP 9.3.3, Kotlin Gradle Plugin 2.4.21 and Gradle 9.5.0), instead of the superseded AGP 8.11.1/KGP 2.2.21/Gradle 8.14.8 pins.
-- Advanced AGP from 9.3.1 to stable patch release 9.3.3. This is within the KGP 2.4.21 fully supported AGP range (through 9.3.1 per Kotlin's compatibility table; note the patch release is still on the 9.3 line and must be validated by CI). Gradle remains pinned at 9.5.0 with its SHA-256 distribution checksum.
-- Updated the Android dependency-inventory assertions to verify AGP 9.3.3.
-- New exact-head CI is running. The Gradle OSV report will be re-inspected; no claim is made that the AGP patch upgrade alone resolves all build-tool advisories.
+The initial broad Gradle verification-metadata scan reported 100 matches across 56 advisory IDs; a subsequent KGP upgrade reduced this to 93 matches across 52 advisory IDs. AGP 9.5.0 reduced the broad metadata scan to eight occurrences. Review showed that the remaining vulnerable selected build-tool packages were Guava, Bouncy Castle (two artifacts), Apache Commons Lang, JDOM2 and jose4j. A further Apache HttpClient 4.5.6 record was only a requested version; Gradle selected 4.5.14.
 
-The Android app's runtime dependency graph remains distinct from the build-tool graph. This does not remove the need to resolve or explicitly assess build-tool vulnerabilities, nor does it replace APK-level SBOM reconciliation and release validation.
+PR #123 pins patched build-tool versions:
+- Guava 33.7.2-jre
+- Bouncy Castle bcpkix / bcprov / bcutil 1.86
+- Apache Commons Lang 3.18.0
+- JDOM2 2.0.6.1
+- jose4j 0.9.6
+- Apache HttpClient 4.5.14
+
+The resolved lockfile scan now reports zero findings. This is not an ignore rule or scanner suppression. The dependency report continues to distinguish build/plugin dependencies from application runtime dependencies. The generated Gradle verification metadata is retained in the CI artifact for checksum evidence; the selected-version lockfile is committed to source control.
+
+Google's Maven Central mirror is configured ahead of Maven Central in buildscript, plugin-management and project repositories, with Maven Central retained as fallback to handle transient HTTP 429 throttling.
+
+### DevSkim findings requiring disposition
+
+The exact-head DevSkim SARIF contains seven findings, all individually inspected:
+
+- **Six DS137138 “Insecure URL” results:** the URLs are the mandatory Android XML namespace identifier `http://schemas.android.com` in the Android manifest and launcher/splash resource XML files. They are namespace identifiers used by Android XML attribute resolution, not outbound HTTP requests or network endpoints. Replacing them with HTTPS would break the Android namespace contract.
+- **One DS172411 “Review setTimeout” result:** `app/src/experience.js` uses `window.setTimeout` with a statically defined callback that removes the splash element and focuses the home title after a fixed 240 ms delay. No user-controlled or remote string is evaluated; this is not string-based timer execution.
+
+**Recommended disposition:** classify these seven results as false positives with the above evidence. They do not represent exploitable network or code-injection paths. No alert has been dismissed; explicit authorization is still required before changing alert dispositions.
+
+### Remaining security/release controls
+
+- The API 23 / Android 6–10 StrandHogg 2.0 exposure remains a documented legacy-OS residual risk. API 30 is the OS-level fix; raising targetSdk does not backport it.
+- WebView obscured-touch filtering is implemented and its regression guard passed.
+- APK-level SBOM reconciliation, merged release-manifest inspection and manual MobSF review remain release gates.
+- No Code Scanning alert dismissal, PR merge, production signing, release publication or RuStore submission has been performed.
 
 ## V1 release-gate execution checkpoint — 2026-11-29 (PR #123)
 
