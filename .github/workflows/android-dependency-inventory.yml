@@ -70,6 +70,7 @@ jobs:
             | tee "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
           test -s gradle/verification-metadata.xml
           test -s buildscript-gradle.lockfile
+          git diff --exit-code -- buildscript-gradle.lockfile
           grep -q '<verification-metadata' gradle/verification-metadata.xml
           for configuration in debugCompileClasspath debugRuntimeClasspath releaseCompileClasspath releaseRuntimeClasspath; do
             grep -Fq "$configuration" "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
