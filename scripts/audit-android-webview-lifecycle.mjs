@@ -90,7 +90,7 @@ forbidPattern("appGradle", /kotlinOptions\s*\{/u, "Deprecated Kotlin kotlinOptio
 requirePattern("rootGradle", /com\.android\.application"\) version "8\.11\.1"/u, "Android Gradle Plugin version must remain pinned");
 requirePattern("rootGradle", /org\.jetbrains\.kotlin\.android"\) version "2\.2\.21"/u, "Kotlin Android plugin version must remain pinned");
 requirePattern("gradleProperties", /android\.useAndroidX=true/u, "AndroidX Gradle setting must remain explicit");
-requirePattern("wrapper", /distributionUrl=.*gradle-8\.14\.8-bin\.zip/u, "Gradle wrapper distribution must remain pinned to 8.14.8");
+requirePattern("wrapper", /distributionUrl=.*gradle-9\.5\.0-bin\.zip/u, "Gradle wrapper distribution must remain pinned to 9.5.0");
 
 if (failures.length) {
   for (const failure of failures) console.error("FAIL: " + failure);
