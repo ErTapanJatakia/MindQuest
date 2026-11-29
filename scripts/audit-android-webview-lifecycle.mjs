@@ -94,7 +94,7 @@ requirePattern("activity", /private var gameView: WebView\? = null/u, "WebView l
 requirePattern("activity", /webView\.settings\.setAllowContentAccess\(false\)/u, "Content-provider access must be disabled before loading the bundled document");
 requirePattern("activity", /override fun onResume\(\)[\s\S]*?view\.settings\.setAllowContentAccess\(false\)[\s\S]*?view\.onResume\(\)[\s\S]*?view\.resumeTimers\(\)/u, "Activity resume must reassert content-provider denial before resuming WebView");
 requirePattern("activity", /override fun onPause\(\)[\s\S]*?view\.settings\.setAllowContentAccess\(false\)[\s\S]*?view\.onPause\(\)[\s\S]*?view\.pauseTimers\(\)/u, "Activity pause must reassert content-provider denial before pausing WebView");
-requirePattern("activity", /override fun onDestroy\(\)[\s\S]*?view\.settings\.setAllowContentAccess\(false\)[\s\S]*?stopLoading\(\)[\s\S]*?onPause\(\)[\s\S]*?removeAllViews\(\)[\s\S]*?destroy\(\)[\s\S]*?gameView = null/u, "Activity destruction must harden, stop, detach, destroy and clear WebView");
+requirePattern("activity", /override fun onDestroy\(\)[\s\S]*?val viewToDestroy = gameView[\s\S]*?gameView = null[\s\S]*?if \(viewToDestroy != null\)[\s\S]*?viewToDestroy\.settings\.setAllowContentAccess\(false\)[\s\S]*?viewToDestroy\.stopLoading\(\)[\s\S]*?viewToDestroy\.onPause\(\)[\s\S]*?viewToDestroy\.removeAllViews\(\)[\s\S]*?viewToDestroy\.destroy\(\)/u, "Activity destruction must harden, stop, detach, destroy and clear WebView");
 if (failures.length) {
   for (const failure of failures) console.error("FAIL: " + failure);
   process.exitCode = 1;
