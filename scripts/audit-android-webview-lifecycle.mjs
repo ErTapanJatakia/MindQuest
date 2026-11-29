@@ -87,10 +87,12 @@ requirePattern("appGradle", /targetSdk\s*=\s*35/u, "Target Android API must rema
 requirePattern("appGradle", /assets\.srcDir\("\.\.\/\.\.\/app"\)/u, "APK assets must use the canonical repository app directory");
 requirePattern("appGradle", /compilerOptions\s*\{[\s\S]*?jvmTarget\s*=\s*org\.jetbrains\.kotlin\.gradle\.dsl\.JvmTarget\.JVM_17/u, "Kotlin JVM target must use the typed compilerOptions DSL and remain aligned to Java 17");
 forbidPattern("appGradle", /kotlinOptions\s*\{/u, "Deprecated Kotlin kotlinOptions DSL must not be reintroduced");
-requirePattern("rootGradle", /com\.android\.application"\) version "8\.11\.1"/u, "Android Gradle Plugin version must remain pinned");
-requirePattern("rootGradle", /org\.jetbrains\.kotlin\.android"\) version "2\.2\.21"/u, "Kotlin Android plugin version must remain pinned");
-requirePattern("gradleProperties", /android\.useAndroidX=true/u, "AndroidX Gradle setting must remain explicit");
-requirePattern("wrapper", /distributionUrl=.*gradle-9\.5\.0-bin\.zip/u, "Gradle wrapper distribution must remain pinned to 9.5.0");
+requirePattern("rootGradle", /com\\.android\\.application"\\) version "9\\.5\\.0"/u, "Android Gradle Plugin version must remain pinned to stable 9.5.0");
+requirePattern("rootGradle", /classpath\\("org\\.jetbrains\\.kotlin:kotlin-gradle-plugin:2\\.4\\.21"\\)/u, "Built-in Kotlin must use the patched, explicitly pinned Kotlin Gradle Plugin 2.4.21");
+forbidPattern("rootGradle", /org\\.jetbrains\\.kotlin\\.android/u, "Legacy Kotlin Android plugin must not be applied with AGP built-in Kotlin");
+forbidPattern("gradleProperties", /android\\.builtInKotlin=false|android\\.newDsl=false/u, "AGP compatibility opt-outs must not disable built-in Kotlin or the new DSL");
+requirePattern("gradleProperties",, /android\.useAndroidX=true/u, "AndroidX Gradle setting must remain explicit");
+requirePattern("wrapper", /distributionUrl=.*gradle-9\\.6\\.0-bin\\.zip/u, "Gradle wrapper distribution must remain pinned to 9.6.0");
 
 if (failures.length) {
   for (const failure of failures) console.error("FAIL: " + failure);
