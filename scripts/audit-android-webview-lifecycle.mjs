@@ -90,6 +90,11 @@ forbidPattern("gradleProperties", /android\.builtInKotlin=false|android\.newDsl=
 requirePattern("gradleProperties", /android\.useAndroidX=true/u, "AndroidX Gradle setting must remain explicit");
 requirePattern("wrapper", /distributionUrl=.*gradle-9\.6\.0-bin\.zip/u, "Gradle wrapper distribution must remain pinned to 9.6.0");
 
+requirePattern("activity", /private var gameView: WebView\? = null/u, "WebView lifecycle reference must be nullable and safely released");
+requirePattern("activity", /webView\.settings\.setAllowContentAccess\(false\)/u, "Content-provider access must be disabled before loading the bundled document");
+requirePattern("activity", /override fun onResume\(\)[\s\S]*?view\.settings\.setAllowContentAccess\(false\)[\s\S]*?view\.onResume\(\)[\s\S]*?view\.resumeTimers\(\)/u, "Activity resume must reassert content-provider denial before resuming WebView");
+requirePattern("activity", /override fun onPause\(\)[\s\S]*?view\.settings\.setAllowContentAccess\(false\)[\s\S]*?view\.onPause\(\)[\s\S]*?view\.pauseTimers\(\)/u, "Activity pause must reassert content-provider denial before pausing WebView");
+requirePattern("activity", /override fun onDestroy\(\)[\s\S]*?view\.settings\.setAllowContentAccess\(false\)[\s\S]*?stopLoading\(\)[\s\S]*?onPause\(\)[\s\S]*?removeAllViews\(\)[\s\S]*?destroy\(\)[\s\S]*?gameView = null/u, "Activity destruction must harden, stop, detach, destroy and clear WebView");
 if (failures.length) {
   for (const failure of failures) console.error("FAIL: " + failure);
   process.exitCode = 1;
@@ -97,9 +102,3 @@ if (failures.length) {
   console.log("Android WebView/lifecycle source audit passed: local-only document boundary, WebView hardening, no JavaScript bridge, API 23/24+ navigation guards, lifecycle cleanup, API 30/33 platform-type isolation, predictive-back registration/unregistration, API 35 inset handling, pinned SDK/toolchain and canonical offline asset source.");
   console.log("Scope: static source/configuration regression only; no Kotlin compilation, Gradle task, APK assembly, emulator or physical-device validation was run.");
 }
-
-requirePattern("activity", /private var gameView: WebView\? = null/u, "WebView lifecycle reference must be nullable and safely released");
-requirePattern("activity", /webView\.settings\.setAllowContentAccess\(false\)/u, "Content-provider access must be disabled before loading the bundled document");
-requirePattern("activity", /override fun onResume\(\)[\s\S]*?view\.settings\.setAllowContentAccess\(false\)[\s\S]*?view\.onResume\(\)[\s\S]*?view\.resumeTimers\(\)/u, "Activity resume must reassert content-provider denial before resuming WebView");
-requirePattern("activity", /override fun onPause\(\)[\s\S]*?view\.settings\.setAllowContentAccess\(false\)[\s\S]*?view\.onPause\(\)[\s\S]*?view\.pauseTimers\(\)/u, "Activity pause must reassert content-provider denial before pausing WebView");
-requirePattern("activity", /override fun onDestroy\(\)[\s\S]*?view\.settings\.setAllowContentAccess\(false\)[\s\S]*?stopLoading\(\)[\s\S]*?onPause\(\)[\s\S]*?removeAllViews\(\)[\s\S]*?destroy\(\)[\s\S]*?gameView = null/u, "Activity destruction must harden, stop, detach, destroy and clear WebView");
