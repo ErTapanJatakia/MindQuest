@@ -57,7 +57,7 @@ jobs:
           grep -Fq 'classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21")' build.gradle.kts
           ! grep -Fq 'org.jetbrains.kotlin.android' build.gradle.kts
           ! grep -Fq 'org.jetbrains.kotlin.android' app/build.gradle.kts
-          ! grep -Eq 'android\\.builtInKotlin=false|android\\.newDsl=false' gradle.properties
+          ! grep -Eq 'android\.builtInKotlin=false|android\.newDsl=false' gradle.properties
 
       - name: Resolve dependency metadata and generate SHA-256 verification candidates
         working-directory: android
