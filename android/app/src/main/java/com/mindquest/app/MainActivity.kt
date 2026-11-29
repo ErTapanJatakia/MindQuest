@@ -27,18 +27,20 @@ class MainActivity : Activity() {
         // Reject obscured touch events to reduce tapjacking/overlay click-through risk.
         // This is a UI-layer mitigation, not a substitute for OS-level security patches.
         gameView.filterTouchesWhenObscured = true
-        gameView.settings.apply {
+        val webSettings = gameView.settings
+        webSettings.apply {
             setJavaScriptEnabled(true) // Required by the bundled game only.
             setDomStorageEnabled(true) // Local preferences and best score.
             // Android assets remain accessible through android_asset with file-system access disabled.
             setAllowFileAccess(false)
-            setAllowContentAccess(false)
             setAllowFileAccessFromFileURLs(false)
             setAllowUniversalAccessFromFileURLs(false)
             setJavaScriptCanOpenWindowsAutomatically(false)
             setSupportMultipleWindows(false)
             mixedContentMode = android.webkit.WebSettings.MIXED_CONTENT_NEVER_ALLOW
         }
+        // Keep the content-provider denial explicit and outside the settings lambda for static analysis.
+        gameView.settings.setAllowContentAccess(false)
         gameView.webViewClient = object : WebViewClient() {
             private fun isAllowedEntryPoint(uri: Uri): Boolean {
                 // Permit only the bundled document; allow its fragment for in-app state.
