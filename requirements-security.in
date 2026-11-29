@@ -1,5 +1,0 @@
-# Security scanners used by .github/workflows/security-assurance.yml.
-# Exact top-level versions; transitive versions and artifact hashes are generated
-# by pip-compile and committed in requirements-security.txt.
-mobsfscan==1.2.0
-semgrep==1.186.0
