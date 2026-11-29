@@ -1,0 +1,2 @@
+# Semgrep Community Edition scanner dependency graph.
+semgrep==1.186.0
