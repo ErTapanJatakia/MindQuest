@@ -20,13 +20,13 @@ const forbidPattern = (key, pattern, message) => {
 // WebView must load only the bundled offline document and must not expose a native bridge.
 requirePattern("activity", /^package com\.mindquest\.app$/mu, "Kotlin source package must remain com.mindquest.app");
 requirePattern("activity", /WebView\.setWebContentsDebuggingEnabled\(false\)/u, "WebView remote debugging must remain disabled");
-requirePattern("activity", /javaScriptEnabled\s*=\s*true/u, "Bundled game JavaScript must remain enabled");
-requirePattern("activity", /domStorageEnabled\s*=\s*true/u, "Local DOM storage must remain enabled for preferences and scores");
-requirePattern("activity", /allowFileAccess\s*=\s*true/u, "Bundled APK asset file access must remain enabled");
-requirePattern("activity", /allowContentAccess\s*=\s*false/u, "Content-provider access must remain disabled");
-requirePattern("activity", /allowFileAccessFromFileURLs\s*=\s*false/u, "File-origin cross-file access must remain disabled");
-requirePattern("activity", /allowUniversalAccessFromFileURLs\s*=\s*false/u, "Universal file-origin access must remain disabled");
-requirePattern("activity", /javaScriptCanOpenWindowsAutomatically\s*=\s*false/u, "JavaScript-triggered windows must remain disabled");
+requirePattern("activity", /setJavaScriptEnabled\(true\)/u, "Bundled game JavaScript must remain enabled");
+requirePattern("activity", /setDomStorageEnabled\(true\)/u, "Local DOM storage must remain enabled for preferences and scores");
+requirePattern("activity", /setAllowFileAccess\(false\)/u, "Arbitrary file-system access must remain disabled while APK assets remain loadable");
+requirePattern("activity", /setAllowContentAccess\(false\)/u, "Content-provider access must remain disabled");
+requirePattern("activity", /setAllowFileAccessFromFileURLs\(false\)/u, "File-origin cross-file access must remain disabled");
+requirePattern("activity", /setAllowUniversalAccessFromFileURLs\(false\)/u, "Universal file-origin access must remain disabled");
+requirePattern("activity", /setJavaScriptCanOpenWindowsAutomatically\(false\)/u, "JavaScript-triggered windows must remain disabled");
 requirePattern("activity", /setSupportMultipleWindows\(false\)/u, "Multiple WebView windows must remain disabled");
 requirePattern("activity", /gameView\.filterTouchesWhenObscured\s*=\s*true/u, "WebView must reject touches obscured by another window to reduce tapjacking risk");
 requirePattern("activity", /MIXED_CONTENT_NEVER_ALLOW/u, "Mixed content must remain blocked");
