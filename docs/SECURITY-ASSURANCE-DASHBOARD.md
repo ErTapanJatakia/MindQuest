@@ -1,17 +1,17 @@
 ## Exact-head security and release validation — 2026-11-29 (PR #123)
 
-The latest fully completed validation was run on PR #123 head `34fb28a417ebf70be5cb18dddeb0b3a10b98f302`. All five workflows completed successfully; no merge or release action was performed.
+The latest fully completed validation was run on PR #123 head `e3187b2b8e6c0f2c1fbd38b78ec4d20e1bd7d8b4`. All five workflows completed successfully; no merge or release action was performed.
 
 - **Android Dependency Inventory — passed:** AGP 9.5.0, Gradle 9.6.0 (official SHA-256 pinned), AGP built-in Kotlin with KGP 2.4.21 explicitly pinned, and the committed `android/buildscript-gradle.lockfile` regenerated without a diff.
-- **Resolved Gradle OSV scan — passed:** OSV-Scanner scanned the resolved buildscript lockfile and emitted zero SARIF results. The uploaded SARIF was independently inspected and contains zero results. The Gradle verification metadata, dependency report, lockfile and scanner log were archived as run evidence.
-- **Dependency Review and lockfile generation — passed.**
-- **Security Assurance — passed:** CodeQL JavaScript/TypeScript, DevSkim, supported-manifest OSV, Trivy and CycloneDX/Syft source SBOM jobs completed successfully. Trivy and supported-manifest OSV SARIF each contain zero results. Scorecard was skipped as designed for a pull-request event.
+- **Resolved Gradle OSV scan — passed:** OSV-Scanner scanned the resolved buildscript lockfile and emitted zero SARIF results. The uploaded SARIF was independently inspected and contains zero results.
+- **Dependency Review and reproducible npm lockfile generation — passed.**
+- **Security Assurance — passed:** CodeQL JavaScript/TypeScript, DevSkim, supported-manifest OSV, Trivy and CycloneDX/Syft source SBOM jobs completed successfully. The archived CodeQL SARIF, supported-manifest OSV SARIF and Trivy SARIF each contain zero results. The archived DevSkim SARIF contains seven individually reviewed findings described below. Scorecard was skipped as designed for a pull-request event.
 - **Web Validation — passed, 40/40 steps:** browser/gameplay, all five-region content and filter integrity, localization, score/streak behavior, accessibility/ARIA, keyboard/focus, responsive layouts, offline isolation, storage resilience, corrupted-bank fail-closed behavior, interrupted-round recovery, and Android WebView/navigation plus manifest source audits all passed.
 - **Open PR inventory:** only PR #123 is open; it remains unmerged.
 
 ### Gradle dependency remediation evidence
 
-The initial broad Gradle verification-metadata scan reported 100 matches across 56 advisory IDs; a subsequent KGP upgrade reduced this to 93 matches across 52 advisory IDs. AGP 9.5.0 reduced the broad metadata scan to eight occurrences. Review showed that the remaining vulnerable selected build-tool packages were Guava, Bouncy Castle (two artifacts), Apache Commons Lang, JDOM2 and jose4j. A further Apache HttpClient 4.5.6 record was only a requested version; Gradle selected 4.5.14.
+The initial broad Gradle verification-metadata scan reported 100 matches across 56 advisory IDs; after the KGP upgrade it reported 93 matches across 52 advisory IDs. AGP 9.5.0 reduced the broad metadata scan to eight occurrences. Review showed that the remaining vulnerable selected build-tool packages were Guava, Bouncy Castle (two artifacts), Apache Commons Lang, JDOM2 and jose4j. An Apache HttpClient 4.5.6 record was only a requested version; Gradle selected 4.5.14.
 
 PR #123 pins patched build-tool versions:
 - Guava 33.7.2-jre
@@ -21,7 +21,7 @@ PR #123 pins patched build-tool versions:
 - jose4j 0.9.6
 - Apache HttpClient 4.5.14
 
-The resolved lockfile scan now reports zero findings. This is not an ignore rule or scanner suppression. The dependency report continues to distinguish build/plugin dependencies from application runtime dependencies. The generated Gradle verification metadata is retained in the CI artifact for checksum evidence; the selected-version lockfile is committed to source control.
+The resolved lockfile scan now reports zero findings. This is not an ignore rule or scanner suppression. The dependency report identifies the application `releaseRuntimeClasspath` as Kotlin stdlib 2.4.21 and JetBrains annotations 13.0 only; the patched libraries above are build/plugin dependencies, not shipped application runtime dependencies. The generated Gradle verification metadata, dependency report, lockfile and scanner log are retained in the CI artifact; the selected-version lockfile is committed to source control.
 
 Google's Maven Central mirror is configured ahead of Maven Central in buildscript, plugin-management and project repositories, with Maven Central retained as fallback to handle transient HTTP 429 throttling.
 
