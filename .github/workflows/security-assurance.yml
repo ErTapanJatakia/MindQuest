@@ -114,8 +114,7 @@ jobs:
           scanners: vuln,misconfig,secret
           format: sarif
           output: trivy-results.sarif
-          exit-code: "0"
-          ignore-unfixed: true
+          exit-code: "1"
           skip-dirs: .git,artifacts,coverage
 
       - name: Upload Trivy findings
