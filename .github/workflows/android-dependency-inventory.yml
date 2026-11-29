@@ -52,8 +52,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          grep -Fq 'gradle-8.14.8-bin.zip' gradle/wrapper/gradle-wrapper.properties
-          grep -Fq 'id("com.android.application") version "8.11.1"' build.gradle.kts
+          grep -Fq 'gradle-9.5.0-bin.zip' gradle/wrapper/gradle-wrapper.properties
+          grep -Fq 'id("com.android.application") version "9.3.1"' build.gradle.kts
           grep -Fq 'id("org.jetbrains.kotlin.android") version "2.4.21"' build.gradle.kts
 
       - name: Resolve dependency metadata and generate SHA-256 verification candidates
@@ -74,7 +74,7 @@ jobs:
             echo "A Gradle dependency configuration failed to resolve."
             exit 1
           fi
-          grep -Fq 'com.android.application:com.android.application.gradle.plugin:8.11.1' "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
+          grep -Fq 'com.android.application:com.android.application.gradle.plugin:9.3.1' "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
           grep -Fq 'org.jetbrains.kotlin.android:org.jetbrains.kotlin.android.gradle.plugin:2.4.21' "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
 
       - name: Set up Go for OSV-Scanner
