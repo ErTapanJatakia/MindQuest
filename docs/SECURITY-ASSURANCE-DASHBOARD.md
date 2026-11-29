@@ -1,3 +1,22 @@
+## Latest complete evidence checkpoint — 2026-11-29 (PR #123, head 0a6b75450b23aeae74ff956beab5027a0ecfb55b)
+
+This checkpoint supersedes the earlier exact-head section below where its details differ. All listed workflow runs completed against the same PR head.
+
+- **Android Dependency Inventory** [run 46243106255](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46243106255): passed on Gradle 9.6.0 / AGP 9.5.0 / KGP 2.4.21. CI regenerated both committed lockfiles without a diff:
+  - `android/buildscript-gradle.lockfile`: OSV scanned 112 packages; SARIF contains **0 findings**.
+  - `android/app/gradle.lockfile`: OSV scanned 101 packages; SARIF contains **0 findings**.
+  Both scan logs and SARIF, Gradle verification metadata and the full dependency report were retained in the workflow artifact. No vulnerability was hidden with an ignore rule or scanner suppression.
+- The resolved `releaseRuntimeClasspath` contains only Kotlin stdlib 2.4.21 and JetBrains annotations 13.0. Guava 33.7.2-jre, Bouncy Castle 1.86, Commons Lang 3.18.0 and Apache HttpClient 4.5.14 are selected in Android lint/build-tool configurations, not the release runtime classpath. This is Gradle classpath evidence; final APK SBOM reconciliation remains a separate release gate.
+- **Security Assurance** [run 46243106217](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46243106217): passed. Archived CodeQL JavaScript/TypeScript SARIF: **0 results**; Trivy SARIF: **0 results**; supported-manifest OSV SARIF: **0 results**. DevSkim produced seven warnings, all inspected: six Android XML namespace identifiers and one fixed static splash callback. OpenSSF Scorecard was skipped for this pull-request event.
+- **Web Validation** [run 46243106253](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46243106253): passed, **41/41 steps**.
+- **Dependency Review** [run 46243106233](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46243106233): passed.
+- **Reproducible dependency lockfile generation** [run 46243106224](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46243106224): passed.
+- Live open-PR inventory: PR #123 is the only open PR; it remains unmerged. No Code Scanning alert dispositions have been changed.
+
+The seven DevSkim results remain recommended false positives only; they have not been dismissed. The Android 6–10 StrandHogg 2.0 exposure remains a documented API 23 residual risk. Merged release-manifest inspection, APK-level SBOM reconciliation and manual MobSF review remain mandatory release gates. No production signing or RuStore submission occurred.
+
+---
+
 ## Exact-head security and release validation — 2026-11-29 (PR #123)
 
 The latest fully completed validation was run on PR #123 head `e3187b2b8e6c0f2c1fbd38b78ec4d20e1bd7d8b4`. All five workflows completed successfully; no merge or release action was performed.
