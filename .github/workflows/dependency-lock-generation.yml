@@ -32,8 +32,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install pinned lockfile compiler
-        run: python -m pip install --disable-pip-version-check pip-tools==7.5.2
+      - name: Pin compatible pip bootstrap and lockfile compiler
+        run: |
+          python -m pip install --disable-pip-version-check pip==25.3
+          python -m pip install --disable-pip-version-check pip-tools==7.5.2
 
       - name: Generate hash-locked Python dependency set
         run: |
