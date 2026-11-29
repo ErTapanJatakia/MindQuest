@@ -1,3 +1,16 @@
+## V1 release-gate execution checkpoint — 2026-11-29 (PR #123)
+
+The release objective is to resolve every genuine application/build-security finding, document only demonstrably non-applicable or false-positive alerts with evidence, complete all open PRs, and validate one exact release candidate before RuStore submission. No production signing or store submission is authorized by this checkpoint.
+
+- Live open-PR inventory currently contains only [PR #123](https://github.com/ErTapanJatakia/MindQuest/pull/123), which remains open and unmerged. It consolidates the API 23 / StrandHogg and WebView security work.
+- The first broad Gradle verification-metadata scan on PR head `7fb4d18618f3dabbe9d7ca3dd85d0c4ee5e37c59` scanned 316 components and emitted 100 package-version/advisory matches across 56 advisory IDs. These are findings in the resolved Gradle build/plugin graph, not 100 distinct vulnerabilities in the APK.
+- Dependency-report evidence maps flagged Netty, Commons Compress, Bouncy Castle, jose4j and related packages to the Android Gradle Plugin/build-tool classpath. The app's `releaseRuntimeClasspath` at that head contained only `org.jetbrains.kotlin:kotlin-stdlib:2.2.21` and `org.jetbrains:annotations:13.0`; no flagged package from that SARIF report was present in the app release runtime classpath. This scope distinction does not waive build-tool vulnerabilities: the full scan remains enabled and failing findings remain visible.
+- The same scan identified `org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.21` for CVE-2026-53914. PR #123 upgrades the plugin to stable `2.4.21`, beyond the published patched threshold, while retaining Gradle 8.14.8 and AGP 8.11.1. Exact-head compatibility and scanner results are pending CI.
+- The Android dependency-inventory workflow now archives SARIF, dependency report, verification metadata and scanner log with `if: always()`, so a failing OSV step cannot discard the evidence needed for remediation.
+- The earlier 100-result report contains duplicates across package versions/advisories and multiple Gradle configurations; do not treat the raw result count as a unique CVE count or as proof of APK exposure.
+- No Code Scanning alert has been dismissed as part of this checkpoint. Existing alerts still require individual review, evidence-backed remediation or a justified disposition; the API 23 StrandHogg legacy OS residual risk remains explicitly documented.
+- The current PR-head CI is the source of truth for this work. Previous successful checks on earlier SHAs do not certify the current head.
+
 # MindQuest Security Assurance Dashboard
 
 ## Current scanner dependency remediation — 2026-11-29 (PR #123)
