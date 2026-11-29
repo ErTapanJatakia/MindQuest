@@ -1,2 +1,4 @@
 # Semgrep Community Edition scanner dependency graph.
 semgrep==1.186.0
+# Security override: GHSA-qx49-fqc8-xw99 is fixed in mcp 1.30.0.
+mcp==1.30.0
