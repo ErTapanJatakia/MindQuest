@@ -1,2 +1,4 @@
 # MobSFScan's own dependency graph, including its compatible Semgrep pin.
 mobsfscan==1.2.0
+# Security override: GHSA-qx49-fqc8-xw99 is fixed in mcp 1.30.0.
+mcp==1.30.0
