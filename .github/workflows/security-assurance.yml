@@ -74,7 +74,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Semgrep Community Edition
-        run: python -m pip install --disable-pip-version-check semgrep==1.186.0
+        run: python -m pip install --disable-pip-version-check --require-hashes -r requirements-security.txt
 
       - name: Scan application and Android source
         run: semgrep scan --config p/default --sarif --metrics=off --output semgrep.sarif app android
@@ -147,7 +147,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install pinned MobSF source scanner
-        run: python -m pip install --disable-pip-version-check mobsfscan==1.2.0
+        run: python -m pip install --disable-pip-version-check --require-hashes -r requirements-security.txt
 
       - name: Scan Android, Kotlin, XML and hybrid web source
         id: mobsf_scan
