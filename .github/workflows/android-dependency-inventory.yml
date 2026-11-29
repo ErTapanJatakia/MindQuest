@@ -47,14 +47,14 @@ jobs:
           gradle-version: wrapper
           cache-provider: basic
 
-      - name: Confirm current-main Android toolchain
+      - name: Confirm current Android toolchain
         working-directory: android
         shell: bash
         run: |
           set -euo pipefail
           grep -Fq 'gradle-8.14.8-bin.zip' gradle/wrapper/gradle-wrapper.properties
           grep -Fq 'id("com.android.application") version "8.11.1"' build.gradle.kts
-          grep -Fq 'id("org.jetbrains.kotlin.android") version "2.2.21"' build.gradle.kts
+          grep -Fq 'id("org.jetbrains.kotlin.android") version "2.4.21"' build.gradle.kts
 
       - name: Resolve dependency metadata and generate SHA-256 verification candidates
         working-directory: android
@@ -75,7 +75,7 @@ jobs:
             exit 1
           fi
           grep -Fq 'com.android.application:com.android.application.gradle.plugin:8.11.1' "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
-          grep -Fq 'org.jetbrains.kotlin.android:org.jetbrains.kotlin.android.gradle.plugin:2.2.21' "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
+          grep -Fq 'org.jetbrains.kotlin.android:org.jetbrains.kotlin.android.gradle.plugin:2.4.21' "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
 
       - name: Set up Go for OSV-Scanner
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
@@ -111,20 +111,15 @@ jobs:
           sarif_file: ${{ runner.temp }}/mindquest-gradle-osv.sarif
           category: osv-scanner-gradle
 
-      - name: Archive Gradle OSV SARIF
-        if: always() && steps.osv_gradle.outputs.report_created == 'true'
+      - name: Archive Gradle OSV SARIF and dependency evidence
+        if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: mindquest-gradle-osv-sarif
-          path: ${{ runner.temp }}/mindquest-gradle-osv.sarif
-          retention-days: 30
-
-      - name: Upload dependency inventory and verification candidates
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: mindquest-gradle-dependency-inventory
+          name: mindquest-gradle-security-evidence
           path: |
-            android/gradle/verification-metadata.xml
+            ${{ runner.temp }}/mindquest-gradle-osv.sarif
             ${{ runner.temp }}/mindquest-gradle-dependency-report.txt
-          if-no-files-found: error
-          retention-days: 14
+            ${{ runner.temp }}/mindquest-gradle-osv.log
+            android/gradle/verification-metadata.xml
+          if-no-files-found: warn
+          retention-days: 30
