@@ -4,6 +4,8 @@ Thank you for your interest in improving MindQuest. The project is proprietary a
 
 ## Before proposing a change
 
+Also review [Project Governance](docs/PROJECT-GOVERNANCE.md), [Contributor Authorization](docs/CONTRIBUTOR-AUTHORIZATION.md), and [DCO Policy](docs/DCO-POLICY.md).
+
 1. Read the [README](README.md), [Architecture](docs/ARCHITECTURE.md), [Roadmap](docs/ROADMAP.md), [Security Policy](SECURITY.md), and [Code of Conduct](CODE_OF_CONDUCT.md).
 2. Open an issue or contact the maintainer to discuss substantial changes before implementation.
 3. Do not assume that public repository visibility grants a right to reuse, redistribute, or create derivative works. See [LICENSE](LICENSE).
@@ -34,6 +36,10 @@ Run the repository's documented checks when available:
 - Android Gradle validation through the configured workflow.
 
 If the same test or CI strategy fails three consecutive times, stop repeating it and change the approach or defer with a documented reason. Do not weaken the test.
+
+## DCO and contributor sign-off
+
+MindQuest documents a Developer Certificate of Origin (DCO) sign-off policy in [docs/DCO-POLICY.md](docs/DCO-POLICY.md). **DCO enforcement is not currently enabled**; repository metadata reports `web_commit_signoff_required=false`. The policy must not be represented as an enforced repository control until the owner gives final explicit approval and the enforcement configuration is enabled and verified. The proprietary contribution authorization requirements above remain in force independently of DCO.
 
 ## Pull requests
 

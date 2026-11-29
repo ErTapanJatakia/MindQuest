@@ -33,3 +33,18 @@ These are design objectives and source-level controls; they do not replace testi
 ## Disclosure
 
 Please allow reasonable time for investigation and remediation before public disclosure. Coordinated disclosure is preferred. Do not perform destructive testing, denial-of-service testing, social engineering, or testing against infrastructure you do not own or have permission to assess.
+
+
+## Security assurance and repository controls
+
+The project maintains a [Security-page control register](docs/SECURITY-PAGE-BASELINE.md), [threat model](docs/THREAT-MODEL.md), [security assurance case](docs/SECURITY-ASSURANCE-CASE.md), and [security review](docs/SECURITY-REVIEW-2026-11-29.md). Automated checks are documented in the repository's Security Assurance workflow. A successful workflow does not imply zero findings; scanner reports are reviewed separately.
+
+Repository Security-tab settings such as private vulnerability reporting, Dependabot alerts, secret scanning, push protection, branch protection, and privileged MFA are recorded only when directly verified. Settings that could not be read are marked Unverified in the control register.
+
+## OpenSSF assessment boundary
+
+MindQuest remains proprietary. OpenSSF OSPS Baseline and Best Practices materials are used for internal control mapping and gap assessment only. MindQuest does not claim formal OSPS Baseline compliance or a Best Practices Badge award. See [programme eligibility](docs/OPENSSF-ELIGIBILITY-AND-APPLICABILITY.md).
+
+## DCO status
+
+DCO policy is documented, but DCO technical enforcement is not enabled. Repository metadata reports `web_commit_signoff_required=false`. Do not interpret this policy or the contributor guide as proof that commits are currently blocked without sign-off.
