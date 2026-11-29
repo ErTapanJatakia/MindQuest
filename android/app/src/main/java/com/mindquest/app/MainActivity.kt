@@ -134,16 +134,15 @@ class MainActivity : Activity() {
             }
             backCallback = null
         }
-        gameView?.let { view ->
-            view.settings.setAllowContentAccess(false)
-            view.apply {
-                stopLoading()
-                onPause()
-                removeAllViews()
-                destroy()
-            }
-        }
+        val viewToDestroy = gameView
         gameView = null
+        if (viewToDestroy != null) {
+            viewToDestroy.settings.setAllowContentAccess(false)
+            viewToDestroy.stopLoading()
+            viewToDestroy.onPause()
+            viewToDestroy.removeAllViews()
+            viewToDestroy.destroy()
+        }
         super.onDestroy()
     }
 }
