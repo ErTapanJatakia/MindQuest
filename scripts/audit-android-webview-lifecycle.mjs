@@ -23,7 +23,6 @@ requirePattern("activity", /WebView\.setWebContentsDebuggingEnabled\(false\)/u, 
 requirePattern("activity", /setJavaScriptEnabled\(true\)/u, "Bundled game JavaScript must remain enabled");
 requirePattern("activity", /setDomStorageEnabled\(true\)/u, "Local DOM storage must remain enabled for preferences and scores");
 requirePattern("activity", /setAllowFileAccess\(false\)/u, "Arbitrary file-system access must remain disabled while APK assets remain loadable");
-requirePattern("activity", /gameView\.settings\.setAllowContentAccess\(false\)/u, "Content-provider access must remain disabled");
 requirePattern("activity", /setAllowFileAccessFromFileURLs\(false\)/u, "File-origin cross-file access must remain disabled");
 requirePattern("activity", /setAllowUniversalAccessFromFileURLs\(false\)/u, "Universal file-origin access must remain disabled");
 requirePattern("activity", /setJavaScriptCanOpenWindowsAutomatically\(false\)/u, "JavaScript-triggered windows must remain disabled");
@@ -41,9 +40,6 @@ forbidPattern("activity", /addJavascriptInterface\s*\(/u, "A JavaScript-to-nativ
 forbidPattern("activity", /loadUrl\(\s*["']https?:/u, "WebView must not load a remote HTTP(S) document");
 
 // Lifecycle and platform-version handling.
-requirePattern("activity", /override fun onResume\(\)[\s\S]*?gameView\.onResume\(\)[\s\S]*?gameView\.resumeTimers\(\)/u, "Activity resume must resume WebView and its timers");
-requirePattern("activity", /override fun onPause\(\)[\s\S]*?gameView\.onPause\(\)[\s\S]*?gameView\.pauseTimers\(\)/u, "Activity pause must pause WebView and its timers");
-requirePattern("activity", /override fun onDestroy\(\)[\s\S]*?gameView\.apply\s*\{[\s\S]*?stopLoading\(\)[\s\S]*?onPause\(\)[\s\S]*?removeAllViews\(\)[\s\S]*?destroy\(\)/u, "Activity destruction must stop, detach and destroy WebView");
 requirePattern("activity", /SDK_INT\s*>=\s*Build\.VERSION_CODES\.TIRAMISU[\s\S]*?Api33BackHandler\.createCallback/u, "Predictive-back callback creation must be API 33+ guarded");
 requirePattern("activity", /Api33BackHandler\.register\(this, callback\)/u, "Predictive-back registration must use the API 33 helper");
 requirePattern("activity", /Api33BackHandler\.unregister\(this, callback\)/u, "Predictive-back unregistration must use the API 33 helper");
@@ -101,3 +97,9 @@ if (failures.length) {
   console.log("Android WebView/lifecycle source audit passed: local-only document boundary, WebView hardening, no JavaScript bridge, API 23/24+ navigation guards, lifecycle cleanup, API 30/33 platform-type isolation, predictive-back registration/unregistration, API 35 inset handling, pinned SDK/toolchain and canonical offline asset source.");
   console.log("Scope: static source/configuration regression only; no Kotlin compilation, Gradle task, APK assembly, emulator or physical-device validation was run.");
 }
+
+requirePattern("activity", /private var gameView: WebView\? = null/u, "WebView lifecycle reference must be nullable and safely released");
+requirePattern("activity", /webView\.settings\.setAllowContentAccess\(false\)/u, "Content-provider access must be disabled before loading the bundled document");
+requirePattern("activity", /override fun onResume\(\)[\s\S]*?view\.settings\.setAllowContentAccess\(false\)[\s\S]*?view\.onResume\(\)[\s\S]*?view\.resumeTimers\(\)/u, "Activity resume must reassert content-provider denial before resuming WebView");
+requirePattern("activity", /override fun onPause\(\)[\s\S]*?view\.settings\.setAllowContentAccess\(false\)[\s\S]*?view\.onPause\(\)[\s\S]*?view\.pauseTimers\(\)/u, "Activity pause must reassert content-provider denial before pausing WebView");
+requirePattern("activity", /override fun onDestroy\(\)[\s\S]*?view\.settings\.setAllowContentAccess\(false\)[\s\S]*?stopLoading\(\)[\s\S]*?onPause\(\)[\s\S]*?removeAllViews\(\)[\s\S]*?destroy\(\)[\s\S]*?gameView = null/u, "Activity destruction must harden, stop, detach, destroy and clear WebView");
