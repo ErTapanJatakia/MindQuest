@@ -175,7 +175,7 @@ jobs:
           scan_status = int(os.environ["SCAN_STATUS"])
 
           gradle = Path("android/app/build.gradle.kts").read_text()
-          target = re.search(r"^\s*targetSdk\s*=\s*(\d+)", gradle, re.MULTILINE)
+          minimum = re.search(r"^\s*minSdk\s*=\s*(\d+)", gradle, re.MULTILINE)
           manifest = Path("android/app/src/main/AndroidManifest.xml").read_text()
           activities = re.findall(r"<activity\b([^>]*)>([\s\S]*?)</activity>", manifest)
           launcher_ok = (
@@ -196,14 +196,19 @@ jobs:
               else:
                   unexpected.append(finding)
 
-          if accepted and (not target or int(target.group(1)) < 29 or not launcher_ok):
-              print("StrandHogg source finding is not eligible for the target-SDK exception.")
+          if accepted and (not minimum or int(minimum.group(1)) not in (23,) and int(minimum.group(1)) < 30):
+              print("StrandHogg source finding is not covered by an approved minimum-SDK risk decision.")
+              sys.exit(1)
+          if accepted and not launcher_ok:
+              print("StrandHogg source finding is not eligible: the manifest must contain only the MAIN/LAUNCHER exported activity.")
               sys.exit(1)
           if unexpected:
               print(f"MobSFscan reported {len(unexpected)} unapproved error-level finding(s).")
               sys.exit(1)
-          if accepted:
-              print(f"::notice::Accepted {len(accepted)} source-only StrandHogg rule result(s): Gradle targetSdk >= 29 and the sole exported component is the MAIN/LAUNCHER activity. Final merged APK targetSdk must still be verified at release gate.")
+          if accepted and int(minimum.group(1)) == 23:
+              print(f"::warning::Retaining {len(accepted)} StrandHogg source finding(s) as an explicitly documented residual risk: minSdk 23 retains Android 6–10 compatibility; targetSdk does not backport the Android 11/API 30 OS patch. See docs/security/ANDROID-PLATFORM-RISK.md. Do not mark this finding mitigated.")
+          elif accepted:
+              print(f"::notice::StrandHogg source finding remains subject to merged APK manifest and minSdk verification at release gate.")
           if scan_status != 0 and not accepted:
               sys.exit(scan_status)
           PY
