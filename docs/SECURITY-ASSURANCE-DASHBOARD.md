@@ -1,3 +1,19 @@
+## Latest exact-head validation — 2026-11-29 (PR #123, code head f90e492e9c90f01a128e11cddaa74ae54b7aa71a)
+
+All five required PR workflows completed successfully against this code head:
+
+- **Web Validation** [run 46309778298](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46309778298): passed, 41/41 steps. This includes the added WebView local-script/CSP regression assertions, browser/gameplay, localization and preference persistence, all five-region content/filter integrity, accessibility, responsive layouts, offline isolation, storage resilience and Android source/manifest audits.
+- **Security Assurance** [run 46309778192](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46309778192): passed. Archived CodeQL JavaScript/TypeScript SARIF: **0 results**; Trivy SARIF: **0 results**; supported-manifest OSV SARIF: **0 results**. CodeQL Java/Kotlin SARIF has **one result**, `java/android/websettings-javascript-enabled`, at `MainActivity.kt:33`. JavaScript is required for MindQuest's bundled offline game; it is not being disabled or suppressed. The app WebView is restricted to the bundled `file:///android_asset/index.html` entry point, rejects non-allowlisted navigation and subframes, has no JavaScript-to-native bridge, disables remote debugging, arbitrary file access, file-origin cross-file/universal access, JavaScript-created windows, multiple windows and mixed content. The document CSP permits only bundled local scripts/resources, sets `connect-src 'none'`, and disallows inline/eval scripts. The WebView source audit now explicitly guards these controls. This remains a documented design risk for manual disposition, not a scanner-clean claim.
+- **DevSkim** produced six `DS137138` warnings. All six are the mandatory `http://schemas.android.com` Android XML namespace identifiers in the manifest and launcher resources; they are not outbound HTTP requests. They remain undisposed in GitHub.
+- **Android Dependency Inventory** [run 46309778195](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46309778195): passed. OSV scanned 112 root buildscript packages and 101 Android app-project/tool packages; each SARIF report contains **0 findings**. Both committed lockfiles regenerated without a diff; verification metadata, dependency report, logs and SARIF were archived.
+- **Dependency Review** [run 46309778193](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46309778193): passed.
+- **Reproducible dependency lockfile generation** [run 46309778248](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46309778248): passed.
+- Open PR inventory remains one item: PR #123. It is not merged. No Code Scanning alert has been dismissed and no release/signing/submission action has occurred. OpenSSF Scorecard was skipped as designed for a pull-request event.
+
+The CodeQL WebView JavaScript result and six DevSkim namespace warnings require manual Code Scanning alert disposition after review; this dashboard does not mark them dismissed. The API 23 / Android 6–10 StrandHogg 2.0 exposure remains a documented OS-level residual risk. Merged release-manifest inspection, APK-level SBOM reconciliation and manual MobSF review remain release gates.
+
+---
+
 ## Latest complete evidence checkpoint — 2026-11-29 (PR #123, head 0a6b75450b23aeae74ff956beab5027a0ecfb55b)
 
 This checkpoint supersedes the earlier exact-head section below where its details differ. All listed workflow runs completed against the same PR head.
