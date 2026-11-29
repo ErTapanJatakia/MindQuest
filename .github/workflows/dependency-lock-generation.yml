@@ -5,7 +5,8 @@ on:
     branches: [main]
     paths:
       - "package.json"
-      - "requirements-security.in"
+      - "requirements-mobsfscan.in"
+      - "requirements-semgrep.in"
       - ".github/workflows/dependency-lock-generation.yml"
 
 permissions:
@@ -39,7 +40,8 @@ jobs:
 
       - name: Generate hash-locked Python dependency set
         run: |
-          pip-compile --resolver=backtracking --generate-hashes --strip-extras --output-file requirements-security.txt requirements-security.in
+          pip-compile --resolver=backtracking --generate-hashes --strip-extras --output-file requirements-mobsfscan.txt requirements-mobsfscan.in
+          pip-compile --resolver=backtracking --generate-hashes --strip-extras --output-file requirements-semgrep.txt requirements-semgrep.in
 
       - name: Upload generated lockfiles
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -47,6 +49,7 @@ jobs:
           name: mindquest-reproducible-dependency-lockfiles
           path: |
             package-lock.json
-            requirements-security.txt
+            requirements-mobsfscan.txt
+            requirements-semgrep.txt
           if-no-files-found: error
           retention-days: 14
