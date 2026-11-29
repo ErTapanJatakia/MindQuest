@@ -48,8 +48,8 @@ jobs:
 
       - name: Generate hash-locked Python dependency set
         run: |
-          pip-compile --resolver=backtracking --generate-hashes --strip-extras --output-file requirements-mobsfscan.txt requirements-mobsfscan.in
-          pip-compile --resolver=backtracking --generate-hashes --strip-extras --output-file requirements-semgrep.txt requirements-semgrep.in
+          pip-compile --resolver=backtracking --generate-hashes --allow-unsafe --strip-extras --output-file requirements-mobsfscan.txt requirements-mobsfscan.in
+          pip-compile --resolver=backtracking --generate-hashes --allow-unsafe --strip-extras --output-file requirements-semgrep.txt requirements-semgrep.in
 
       - name: Upload generated lockfiles
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
