@@ -48,13 +48,14 @@ jobs:
         uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4
         with:
           category: "/language:javascript-typescript"
+          output: codeql-results
 
       - name: Archive CodeQL SARIF
-        if: always() && hashFiles('results/javascript.sarif') != ''
+        if: always() && hashFiles('codeql-results/javascript.sarif') != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: mindquest-codeql-sarif
-          path: results/javascript.sarif
+          path: codeql-results/javascript.sarif
           retention-days: 30
 
 
