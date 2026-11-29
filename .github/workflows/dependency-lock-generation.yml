@@ -8,7 +8,7 @@ on:
       - ".github/workflows/dependency-lock-generation.yml"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: dependency-lock-generation-${{ github.event.pull_request.head.ref || github.ref }}
@@ -24,7 +24,7 @@ jobs:
         with:
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           ref: ${{ github.event.pull_request.head.ref }}
-          fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Node.js 22
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
@@ -41,20 +41,3 @@ jobs:
           path: package-lock.json
           if-no-files-found: error
           retention-days: 14
-
-      - name: Commit generated lockfiles to the pull request branch
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-        env:
-          BRANCH_NAME: ${{ github.head_ref }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json
-          if git diff --cached --quiet; then
-            echo "Generated lockfiles are already current."
-            exit 0
-          fi
-          git commit -m "chore: commit reproducible dependency lockfiles"
-          git fetch origin "${BRANCH_NAME}"
-          git rebase "origin/${BRANCH_NAME}"
-          git push origin "HEAD:refs/heads/${BRANCH_NAME}"
