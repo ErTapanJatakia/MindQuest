@@ -15,7 +15,13 @@ if (!wrapperVersion) failures.push("Gradle Wrapper must use an explicit versione
 if (!distributionChecksum) failures.push("Gradle Wrapper must pin the official distribution SHA-256 checksum");
 if (!/^DEFAULT_JVM_OPTS=.*-Dfile\.encoding=UTF-8/mu.test(unixWrapper)) failures.push("Unix Gradle Wrapper must retain the official UTF-8 JVM default");
 if (!/^set DEFAULT_JVM_OPTS=[^\r\n]*-Dfile\.encoding=UTF-8[^\r\n]*\r?$/mu.test(windowsWrapper)) failures.push("Windows Gradle Wrapper must retain the official UTF-8 JVM default");
-if (wrapperVersion === "8.14.8" && distributionChecksum !== "94da89692fc3ca6d2d0ce6bb48548762ea0f1897ba444286f5c7f3759c7af651") failures.push("Gradle 8.14.8 distribution checksum does not match the official release checksum");
+const expectedDistributionChecksums = {
+  "8.14.8": "94da89692fc3ca6d2d0ce6bb48548762ea0f1897ba444286f5c7f3759c7af651",
+  "9.6.0": "bbaeb2fef8710818cf0e261201dab964c572f92b942812df0c3620d62a529a01"
+};
+if (!wrapperVersion || distributionChecksum !== expectedDistributionChecksums[wrapperVersion]) {
+  failures.push("Gradle Wrapper distribution version/checksum must match an explicitly approved official release");
+}
 
 // MindQuest deliberately retains API 23 for audience/device compatibility.
 // targetSdk controls modern platform behaviour; it does NOT patch vulnerable
