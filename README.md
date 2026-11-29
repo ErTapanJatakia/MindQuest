@@ -116,6 +116,13 @@ Before release, complete the physical-device and TalkBack checklist, verify offl
 
 ## Project documentation
 
+- [Complete documentation catalogue](DOCUMENTATION.md)
+- [Security Policy](SECURITY.md) and [GitHub Security-page control register](docs/SECURITY-PAGE-BASELINE.md)
+- [OpenSSF eligibility and internal assessments](docs/OPENSSF-ELIGIBILITY-AND-APPLICABILITY.md)
+- [Pre-RuStore QA checklist](QA-CHECKLIST.md) and [Android device acceptance](docs/ANDROID-DEVICE-ACCEPTANCE.md)
+- [Security assurance case](docs/SECURITY-ASSURANCE-CASE.md), [threat model](docs/THREAT-MODEL.md) and [security review](docs/SECURITY-REVIEW-2026-11-29.md)
+- [Release policy](docs/RELEASE-POLICY.md), [SBOM](docs/ANDROID-RELEASE-SBOM.md) and [release verification](docs/RELEASE-VERIFICATION.md)
+
 - [Implementation tracker](docs/ROADMAP.md)
 - [Development status](docs/DEVELOPMENT-STATUS.md)
 - [QA test plan](docs/QA-TEST-PLAN.md)
