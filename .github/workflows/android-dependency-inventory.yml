@@ -69,6 +69,7 @@ jobs:
             help buildEnvironment :app:buildEnvironment :app:dependencies \
             | tee "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
           test -s gradle/verification-metadata.xml
+          test -s buildscript-gradle.lockfile
           grep -q '<verification-metadata' gradle/verification-metadata.xml
           for configuration in debugCompileClasspath debugRuntimeClasspath releaseCompileClasspath releaseRuntimeClasspath; do
             grep -Fq "$configuration" "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
@@ -79,6 +80,18 @@ jobs:
           fi
           grep -Fq 'com.android.application:com.android.application.gradle.plugin:9.5.0' "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
           grep -Fq 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21' "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
+          for dependency in \
+            'com.google.guava:guava:33.7.2-jre' \
+            'org.apache.commons:commons-lang3:3.18.0' \
+            'org.jdom:jdom2:2.0.6.1' \
+            'org.bitbucket.b_c:jose4j:0.9.6' \
+            'org.bouncycastle:bcpkix-jdk18on:1.86' \
+            'org.bouncycastle:bcprov-jdk18on:1.86' \
+            'org.bouncycastle:bcutil-jdk18on:1.86' \
+            'org.apache.httpcomponents:httpclient:4.5.14'; do
+            grep -Fq "$dependency" "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
+            grep -Fq "$dependency=classpath" buildscript-gradle.lockfile
+          done
 
       - name: Set up Go for OSV-Scanner
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
@@ -96,7 +109,7 @@ jobs:
           set -euo pipefail
           report="$RUNNER_TEMP/mindquest-gradle-osv.sarif"
           set +e
-          "$(go env GOPATH)/bin/osv-scanner" scan source --lockfile gradle/verification-metadata.xml --format sarif > "$report" 2> "$RUNNER_TEMP/mindquest-gradle-osv.log"
+          "$(go env GOPATH)/bin/osv-scanner" scan source --lockfile buildscript-gradle.lockfile --format sarif > "$report" 2> "$RUNNER_TEMP/mindquest-gradle-osv.log"
           scan_status=$?
           set -e
           cat "$RUNNER_TEMP/mindquest-gradle-osv.log"
@@ -124,5 +137,6 @@ jobs:
             ${{ runner.temp }}/mindquest-gradle-dependency-report.txt
             ${{ runner.temp }}/mindquest-gradle-osv.log
             android/gradle/verification-metadata.xml
+            android/buildscript-gradle.lockfile
           if-no-files-found: warn
           retention-days: 30
