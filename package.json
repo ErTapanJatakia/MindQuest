@@ -38,6 +38,9 @@
     "test:interrupted-context": "node scripts/interrupted-context-recovery-smoke.mjs",
     "test:multilingual-announcements": "node scripts/multilingual-live-announcement-matrix-smoke.mjs"
   },
+  "devDependencies": {
+    "playwright": "1.56.1"
+  },
   "engines": {
     "node": ">=20"
   }

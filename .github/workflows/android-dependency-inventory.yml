@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: read
+  security-events: write
 
 jobs:
   resolve-android-dependencies:
@@ -46,14 +47,17 @@ jobs:
           gradle-version: wrapper
           cache-provider: basic
 
-      - name: Confirm current-main Android toolchain
+      - name: Confirm current Android toolchain
         working-directory: android
         shell: bash
         run: |
           set -euo pipefail
-          grep -Fq 'gradle-8.14.8-bin.zip' gradle/wrapper/gradle-wrapper.properties
-          grep -Fq 'id("com.android.application") version "8.11.1"' build.gradle.kts
-          grep -Fq 'id("org.jetbrains.kotlin.android") version "2.2.21"' build.gradle.kts
+          grep -Fq 'gradle-9.6.0-bin.zip' gradle/wrapper/gradle-wrapper.properties
+          grep -Fq 'id("com.android.application") version "9.5.0"' build.gradle.kts
+          grep -Fq 'classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21")' build.gradle.kts
+          ! grep -Fq 'org.jetbrains.kotlin.android' build.gradle.kts
+          ! grep -Fq 'org.jetbrains.kotlin.android' app/build.gradle.kts
+          ! grep -Eq 'android\.builtInKotlin=false|android\.newDsl=false' gradle.properties
 
       - name: Resolve dependency metadata and generate SHA-256 verification candidates
         working-directory: android
@@ -61,10 +65,13 @@ jobs:
         run: |
           set -euo pipefail
           ./gradlew --no-daemon --stacktrace --console=plain \
-            --write-verification-metadata sha256 \
+            --write-verification-metadata sha256 --write-locks \
             help buildEnvironment :app:buildEnvironment :app:dependencies \
             | tee "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
           test -s gradle/verification-metadata.xml
+          test -s buildscript-gradle.lockfile
+          test -s app/gradle.lockfile
+          git diff --exit-code -- buildscript-gradle.lockfile app/gradle.lockfile
           grep -q '<verification-metadata' gradle/verification-metadata.xml
           for configuration in debugCompileClasspath debugRuntimeClasspath releaseCompileClasspath releaseRuntimeClasspath; do
             grep -Fq "$configuration" "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
@@ -73,15 +80,97 @@ jobs:
             echo "A Gradle dependency configuration failed to resolve."
             exit 1
           fi
-          grep -Fq 'com.android.application:com.android.application.gradle.plugin:8.11.1' "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
-          grep -Fq 'org.jetbrains.kotlin.android:org.jetbrains.kotlin.android.gradle.plugin:2.2.21' "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
+          grep -Fq 'com.android.application:com.android.application.gradle.plugin:9.5.0' "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
+          grep -Fq 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21' "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
+          grep -Fq 'org.jetbrains.kotlin:kotlin-stdlib:2.4.21' "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
+          grep -Fq 'org.jetbrains:annotations:13.0' "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
+          grep -Eq '^org.jetbrains.kotlin:kotlin-stdlib:2.4.21=' app/gradle.lockfile
+          grep -Eq '^org.jetbrains:annotations:13.0=' app/gradle.lockfile
+          for dependency in \
+            'com.google.guava:guava:33.7.2-jre' \
+            'org.apache.commons:commons-lang3:3.18.0' \
+            'org.jdom:jdom2:2.0.6.1' \
+            'org.bitbucket.b_c:jose4j:0.9.6' \
+            'org.bouncycastle:bcpkix-jdk18on:1.86' \
+            'org.bouncycastle:bcprov-jdk18on:1.86' \
+            'org.bouncycastle:bcutil-jdk18on:1.86' \
+            'org.apache.httpcomponents:httpclient:4.5.14'; do
+            grep -Fq "$dependency" "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
+            grep -Fq "$dependency=classpath" buildscript-gradle.lockfile
+          done
+          for dependency in \
+            'com.google.guava:guava:33.7.2-jre' \
+            'org.apache.commons:commons-lang3:3.18.0' \
+            'org.apache.httpcomponents:httpclient:4.5.14' \
+            'org.bouncycastle:bcpkix-jdk18on:1.86' \
+            'org.bouncycastle:bcprov-jdk18on:1.86' \
+            'org.bouncycastle:bcutil-jdk18on:1.86'; do
+            grep -Fq "$dependency" "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
+            grep -Fq "$dependency=" app/gradle.lockfile
+          done
 
-      - name: Upload dependency inventory and verification candidates
+      - name: Set up Go for OSV-Scanner
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version: "1.24.x"
+
+      - name: Install OSV-Scanner
+        run: go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.2.2
+
+      - name: Scan resolved Gradle buildscript and app dependency lockfiles
+        id: osv_gradle
+        working-directory: android
+        shell: bash
+        run: |
+          set -euo pipefail
+          scanner="$(go env GOPATH)/bin/osv-scanner"
+          buildscript_report="$RUNNER_TEMP/mindquest-gradle-buildscript-osv.sarif"
+          app_report="$RUNNER_TEMP/mindquest-gradle-app-osv.sarif"
+          set +e
+          "$scanner" scan source --lockfile buildscript-gradle.lockfile --format sarif > "$buildscript_report" 2> "$RUNNER_TEMP/mindquest-gradle-buildscript-osv.log"
+          buildscript_status=$?
+          "$scanner" scan source --lockfile app/gradle.lockfile --format sarif > "$app_report" 2> "$RUNNER_TEMP/mindquest-gradle-app-osv.log"
+          app_status=$?
+          set -e
+          cat "$RUNNER_TEMP/mindquest-gradle-buildscript-osv.log"
+          cat "$RUNNER_TEMP/mindquest-gradle-app-osv.log"
+          if [ ! -s "$buildscript_report" ] || [ ! -s "$app_report" ]; then
+            echo "OSV-Scanner did not produce both Gradle dependency SARIF reports."
+            exit 1
+          fi
+          echo "buildscript_report_created=true" >> "$GITHUB_OUTPUT"
+          echo "app_report_created=true" >> "$GITHUB_OUTPUT"
+          if [ "$buildscript_status" -ne 0 ] || [ "$app_status" -ne 0 ]; then
+            exit 1
+          fi
+
+      - name: Upload Gradle buildscript OSV findings
+        if: always() && steps.osv_gradle.outputs.buildscript_report_created == 'true'
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4
+        with:
+          sarif_file: ${{ runner.temp }}/mindquest-gradle-buildscript-osv.sarif
+          category: osv-scanner-gradle-buildscript
+
+      - name: Upload Android app runtime OSV findings
+        if: always() && steps.osv_gradle.outputs.app_report_created == 'true'
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4
+        with:
+          sarif_file: ${{ runner.temp }}/mindquest-gradle-app-osv.sarif
+          category: osv-scanner-gradle-app-runtime
+
+      - name: Archive Gradle OSV SARIF and dependency evidence
+        if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: mindquest-gradle-dependency-inventory
+          name: mindquest-gradle-security-evidence
           path: |
-            android/gradle/verification-metadata.xml
+            ${{ runner.temp }}/mindquest-gradle-buildscript-osv.sarif
+            ${{ runner.temp }}/mindquest-gradle-app-osv.sarif
             ${{ runner.temp }}/mindquest-gradle-dependency-report.txt
-          if-no-files-found: error
-          retention-days: 14
+            ${{ runner.temp }}/mindquest-gradle-buildscript-osv.log
+            ${{ runner.temp }}/mindquest-gradle-app-osv.log
+            android/gradle/verification-metadata.xml
+            android/buildscript-gradle.lockfile
+            android/app/gradle.lockfile
+          if-no-files-found: warn
+          retention-days: 30

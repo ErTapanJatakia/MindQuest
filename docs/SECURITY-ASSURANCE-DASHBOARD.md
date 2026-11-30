@@ -1,4 +1,112 @@
+## Latest exact-head validation — 2026-11-29 (PR #123, code head f90e492e9c90f01a128e11cddaa74ae54b7aa71a)
+
+All five required PR workflows completed successfully against this code head:
+
+- **Web Validation** [run 46309778298](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46309778298): passed, 41/41 steps. This includes the added WebView local-script/CSP regression assertions, browser/gameplay, localization and preference persistence, all five-region content/filter integrity, accessibility, responsive layouts, offline isolation, storage resilience and Android source/manifest audits.
+- **Security Assurance** [run 46309778192](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46309778192): passed. Archived CodeQL JavaScript/TypeScript SARIF: **0 results**; Trivy SARIF: **0 results**; supported-manifest OSV SARIF: **0 results**. CodeQL Java/Kotlin SARIF has **one result**, `java/android/websettings-javascript-enabled`, at `MainActivity.kt:33`. JavaScript is required for MindQuest's bundled offline game; it is not being disabled or suppressed. The app WebView is restricted to the bundled `file:///android_asset/index.html` entry point, rejects non-allowlisted navigation and subframes, has no JavaScript-to-native bridge, disables remote debugging, arbitrary file access, file-origin cross-file/universal access, JavaScript-created windows, multiple windows and mixed content. The document CSP permits only bundled local scripts/resources, sets `connect-src 'none'`, and disallows inline/eval scripts. The WebView source audit now explicitly guards these controls. This remains a documented design risk for manual disposition, not a scanner-clean claim.
+- **DevSkim** produced six `DS137138` warnings. All six are the mandatory `http://schemas.android.com` Android XML namespace identifiers in the manifest and launcher resources; they are not outbound HTTP requests. They remain undisposed in GitHub.
+- **Android Dependency Inventory** [run 46309778195](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46309778195): passed. OSV scanned 112 root buildscript packages and 101 Android app-project/tool packages; each SARIF report contains **0 findings**. Both committed lockfiles regenerated without a diff; verification metadata, dependency report, logs and SARIF were archived.
+- **Dependency Review** [run 46309778193](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46309778193): passed.
+- **Reproducible dependency lockfile generation** [run 46309778248](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46309778248): passed.
+- Open PR inventory remains one item: PR #123. It is not merged. No Code Scanning alert has been dismissed and no release/signing/submission action has occurred. OpenSSF Scorecard was skipped as designed for a pull-request event.
+
+The CodeQL WebView JavaScript result and six DevSkim namespace warnings require manual Code Scanning alert disposition after review; this dashboard does not mark them dismissed. The API 23 / Android 6–10 StrandHogg 2.0 exposure remains a documented OS-level residual risk. Merged release-manifest inspection, APK-level SBOM reconciliation and manual MobSF review remain release gates.
+
+---
+
+## Latest complete evidence checkpoint — 2026-11-29 (PR #123, head 0a6b75450b23aeae74ff956beab5027a0ecfb55b)
+
+This checkpoint supersedes the earlier exact-head section below where its details differ. All listed workflow runs completed against the same PR head.
+
+- **Android Dependency Inventory** [run 46243106255](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46243106255): passed on Gradle 9.6.0 / AGP 9.5.0 / KGP 2.4.21. CI regenerated both committed lockfiles without a diff:
+  - `android/buildscript-gradle.lockfile`: OSV scanned 112 packages; SARIF contains **0 findings**.
+  - `android/app/gradle.lockfile`: OSV scanned 101 packages; SARIF contains **0 findings**.
+  Both scan logs and SARIF, Gradle verification metadata and the full dependency report were retained in the workflow artifact. No vulnerability was hidden with an ignore rule or scanner suppression.
+- The resolved `releaseRuntimeClasspath` contains only Kotlin stdlib 2.4.21 and JetBrains annotations 13.0. Guava 33.7.2-jre, Bouncy Castle 1.86, Commons Lang 3.18.0 and Apache HttpClient 4.5.14 are selected in Android lint/build-tool configurations, not the release runtime classpath. This is Gradle classpath evidence; final APK SBOM reconciliation remains a separate release gate.
+- **Security Assurance** [run 46243106217](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46243106217): passed. Archived CodeQL JavaScript/TypeScript SARIF: **0 results**; Trivy SARIF: **0 results**; supported-manifest OSV SARIF: **0 results**. DevSkim produced seven warnings, all inspected: six Android XML namespace identifiers and one fixed static splash callback. OpenSSF Scorecard was skipped for this pull-request event.
+- **Web Validation** [run 46243106253](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46243106253): passed, **41/41 steps**.
+- **Dependency Review** [run 46243106233](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46243106233): passed.
+- **Reproducible dependency lockfile generation** [run 46243106224](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46243106224): passed.
+- Live open-PR inventory: PR #123 is the only open PR; it remains unmerged. No Code Scanning alert dispositions have been changed.
+
+The seven DevSkim results remain recommended false positives only; they have not been dismissed. The Android 6–10 StrandHogg 2.0 exposure remains a documented API 23 residual risk. Merged release-manifest inspection, APK-level SBOM reconciliation and manual MobSF review remain mandatory release gates. No production signing or RuStore submission occurred.
+
+---
+
+## Exact-head security and release validation — 2026-11-29 (PR #123)
+
+The latest fully completed validation was run on PR #123 head `e3187b2b8e6c0f2c1fbd38b78ec4d20e1bd7d8b4`. All five workflows completed successfully; no merge or release action was performed.
+
+- **Android Dependency Inventory — passed:** AGP 9.5.0, Gradle 9.6.0 (official SHA-256 pinned), AGP built-in Kotlin with KGP 2.4.21 explicitly pinned, and the committed `android/buildscript-gradle.lockfile` regenerated without a diff.
+- **Resolved Gradle OSV scan — passed:** OSV-Scanner scanned the resolved buildscript lockfile and emitted zero SARIF results. The uploaded SARIF was independently inspected and contains zero results.
+- **Dependency Review and reproducible npm lockfile generation — passed.**
+- **Security Assurance — passed:** CodeQL JavaScript/TypeScript, DevSkim, supported-manifest OSV, Trivy and CycloneDX/Syft source SBOM jobs completed successfully. The archived CodeQL SARIF, supported-manifest OSV SARIF and Trivy SARIF each contain zero results. The archived DevSkim SARIF contains seven individually reviewed findings described below. Scorecard was skipped as designed for a pull-request event.
+- **Web Validation — passed, 40/40 steps:** browser/gameplay, all five-region content and filter integrity, localization, score/streak behavior, accessibility/ARIA, keyboard/focus, responsive layouts, offline isolation, storage resilience, corrupted-bank fail-closed behavior, interrupted-round recovery, and Android WebView/navigation plus manifest source audits all passed.
+- **Open PR inventory:** only PR #123 is open; it remains unmerged.
+
+### Gradle dependency remediation evidence
+
+The initial broad Gradle verification-metadata scan reported 100 matches across 56 advisory IDs; after the KGP upgrade it reported 93 matches across 52 advisory IDs. AGP 9.5.0 reduced the broad metadata scan to eight occurrences. Review showed that the remaining vulnerable selected build-tool packages were Guava, Bouncy Castle (two artifacts), Apache Commons Lang, JDOM2 and jose4j. An Apache HttpClient 4.5.6 record was only a requested version; Gradle selected 4.5.14.
+
+PR #123 pins patched build-tool versions:
+- Guava 33.7.2-jre
+- Bouncy Castle bcpkix / bcprov / bcutil 1.86
+- Apache Commons Lang 3.18.0
+- JDOM2 2.0.6.1
+- jose4j 0.9.6
+- Apache HttpClient 4.5.14
+
+The resolved lockfile scan now reports zero findings. This is not an ignore rule or scanner suppression. The dependency report identifies the application `releaseRuntimeClasspath` as Kotlin stdlib 2.4.21 and JetBrains annotations 13.0 only; the patched libraries above are build/plugin dependencies, not shipped application runtime dependencies. The generated Gradle verification metadata, dependency report, lockfile and scanner log are retained in the CI artifact; the selected-version lockfile is committed to source control.
+
+Google's Maven Central mirror is configured ahead of Maven Central in buildscript, plugin-management and project repositories, with Maven Central retained as fallback to handle transient HTTP 429 throttling.
+
+### DevSkim findings requiring disposition
+
+The exact-head DevSkim SARIF contains seven findings, all individually inspected:
+
+- **Six DS137138 “Insecure URL” results:** the URLs are the mandatory Android XML namespace identifier `http://schemas.android.com` in the Android manifest and launcher/splash resource XML files. They are namespace identifiers used by Android XML attribute resolution, not outbound HTTP requests or network endpoints. Replacing them with HTTPS would break the Android namespace contract.
+- **One DS172411 “Review setTimeout” result:** `app/src/experience.js` uses `window.setTimeout` with a statically defined callback that removes the splash element and focuses the home title after a fixed 240 ms delay. No user-controlled or remote string is evaluated; this is not string-based timer execution.
+
+**Recommended disposition:** classify these seven results as false positives with the above evidence. They do not represent exploitable network or code-injection paths. No alert has been dismissed; explicit authorization is still required before changing alert dispositions.
+
+### Remaining security/release controls
+
+- The API 23 / Android 6–10 StrandHogg 2.0 exposure remains a documented legacy-OS residual risk. API 30 is the OS-level fix; raising targetSdk does not backport it.
+- WebView obscured-touch filtering is implemented and its regression guard passed.
+- APK-level SBOM reconciliation, merged release-manifest inspection and manual MobSF review remain release gates.
+- No Code Scanning alert dismissal, PR merge, production signing, release publication or RuStore submission has been performed.
+
+## V1 release-gate execution checkpoint — 2026-11-29 (PR #123)
+
+The release objective is to resolve every genuine application/build-security finding, document only demonstrably non-applicable or false-positive alerts with evidence, complete all open PRs, and validate one exact release candidate before RuStore submission. No production signing or store submission is authorized by this checkpoint.
+
+- Live open-PR inventory currently contains only [PR #123](https://github.com/ErTapanJatakia/MindQuest/pull/123), which remains open and unmerged. It consolidates the API 23 / StrandHogg and WebView security work.
+- The first broad Gradle verification-metadata scan on PR head `7fb4d18618f3dabbe9d7ca3dd85d0c4ee5e37c59` scanned 316 components and emitted 100 package-version/advisory matches across 56 advisory IDs. These are findings in the resolved Gradle build/plugin graph, not 100 distinct vulnerabilities in the APK.
+- Dependency-report evidence maps flagged Netty, Commons Compress, Bouncy Castle, jose4j and related packages to the Android Gradle Plugin/build-tool classpath. The app's `releaseRuntimeClasspath` at that head contained only `org.jetbrains.kotlin:kotlin-stdlib:2.2.21` and `org.jetbrains:annotations:13.0`; no flagged package from that SARIF report was present in the app release runtime classpath. This scope distinction does not waive build-tool vulnerabilities: the full scan remains enabled and failing findings remain visible.
+- The same scan identified `org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.21` for CVE-2026-53914. PR #123 upgrades the plugin to stable `2.4.21`, beyond the published patched threshold, while retaining Gradle 8.14.8 and AGP 8.11.1. Exact-head compatibility and scanner results are pending CI.
+- The Android dependency-inventory workflow now archives SARIF, dependency report, verification metadata and scanner log with `if: always()`, so a failing OSV step cannot discard the evidence needed for remediation.
+- The earlier 100-result report contains duplicates across package versions/advisories and multiple Gradle configurations; do not treat the raw result count as a unique CVE count or as proof of APK exposure.
+- No Code Scanning alert has been dismissed as part of this checkpoint. Existing alerts still require individual review, evidence-backed remediation or a justified disposition; the API 23 StrandHogg legacy OS residual risk remains explicitly documented.
+- The current PR-head CI is the source of truth for this work. Previous successful checks on earlier SHAs do not certify the current head.
+
 # MindQuest Security Assurance Dashboard
+
+## Current scanner dependency remediation — 2026-11-29 (PR #123)
+
+The exact-head security run on commit `975169bdde961df47d4f5daf61de0927c5986099` exposed vulnerable dependencies in the **security scanner toolchain lockfiles**, not in the MindQuest Android runtime dependency graph. OSV reported 51 package/advisory occurrences across the two Python scanner lockfiles. The report included MCP SDK 1.23.3 and 1.29.0, PyJWT 2.13.0, wcmatch 8.5.2 and OpenTelemetry API 1.37.0; several advisories appeared in both lockfiles. Dependency Review independently flagged MCP 1.29.0 (GHSA-qx49-fqc8-xw99). These findings are not dismissed or represented as application-runtime vulnerabilities.
+
+The official GitHub Advisory Database identifies MCP 1.30.0 as the fixed 1.x version for GHSA-qx49-fqc8-xw99. However, MobSFScan 1.2.0 resolves an older Semgrep 1.172.0 / MCP 1.23.3 dependency chain, while the current Semgrep CLI release line still pins MCP 1.29.0. Forcing MCP 1.30.0 into either incompatible graph is not a safe dependency-resolution strategy. The hash-locked MobSFScan install also failed because its generated lockfile left setuptools unpinned.
+
+**Decision in PR #123:** remove the Semgrep and MobSFScan Python scanner jobs and their Python lockfile-generation inputs from automated CI until their upstream dependency constraints can be resolved to supported, patched versions. Remove their scanner-only lockfiles from the repository so OSV and Dependency Review no longer mistake vulnerable scanner-tool dependencies for product dependencies. This does not dismiss any Code Scanning alert and does not weaken the app's runtime dependency declarations.
+
+Independent automated controls retained: CodeQL (JavaScript/TypeScript), Microsoft DevSkim, Trivy filesystem/secret/misconfiguration scanning, OSV-Scanner over supported remaining manifests/lockfiles, CycloneDX/Syft SBOM generation, Dependency Review, and the existing Android manifest/WebView source regression audits. MobSF review of the exact release APK remains a manual release-gate activity; no claim is made that automated MobSF source scanning is still running. Kotlin-specific static review remains a documented coverage limitation until a compatible scanner can be established without introducing vulnerable tool dependencies.
+
+The OSV job's earlier exit code 1 was caused by actual findings in the two scanner lockfiles, not by the harmless missing-`go.mod` cache warning. The 51 findings include repeated package/advisory entries across the two lockfiles. Re-run OSV and Dependency Review after lockfile removal; evaluate the new report against the remaining product/build manifests rather than suppressing the prior findings.
+
+**Disposition:** scanner toolchain findings are being remediated by removing incompatible scanner installations from automated CI, not by marking them fixed. Reintroduce either scanner only after verifying its complete dependency graph, patched advisory ranges, reproducible hashes and clean installation on the supported runner.
+
+---
+
 
 ## Gate 2 update — 2026-11-24
 
@@ -65,8 +173,8 @@ Physical-device functional/offline/lifecycle acceptance and TalkBack/screen-read
 | Gate | Scope | Evidence / control | Status |
 |---|---|---|---|
 | A — Repository baseline | Source inventory, architecture, data flows, trust boundaries, secrets and configuration | Manual review + repository checks | In progress |
-| B — SAST | JavaScript/TypeScript and Kotlin source | CodeQL security-extended for JavaScript/TypeScript; Semgrep, DevSkim and MobSFscan for broader source coverage | Initial PR scan completed; no new alerts in changed files |
-| C — Dependency security | Gradle and any supported package manifests/lockfiles | Dependency Review on PRs; OSV-Scanner; Trivy | Initial scans completed; OSV reports no supported package source/lockfile |
+| B — SAST | JavaScript/TypeScript, Kotlin, Android XML and hybrid web source | CodeQL security-extended for JavaScript/TypeScript; DevSkim; custom Android manifest/WebView regression audits; manual Kotlin review | Automated Semgrep/MobSFscan paused pending patched, reproducible scanner dependency graphs; Kotlin SAST coverage limitation documented |
+| C — Dependency security | Android/Gradle resolved dependency metadata and supported package manifests/lockfiles | Dependency Review on PRs; OSV-Scanner against the npm lockfile and CI-generated Gradle verification metadata; Trivy | npm lockfile scan completed; Gradle verification-metadata scan added to Android dependency inventory and awaits fresh validation |
 | D — Android hardening | Manifest, WebView settings, navigation, lifecycle, APK permissions and bundled assets | Existing custom audits + CodeQL; final APK inspection | Existing checks; deeper review in progress |
 | E — Supply chain | Source inventory, SBOM and repository security posture | Syft CycloneDX SBOM; OpenSSF Scorecard; Dependabot; immutable action pins | PR #94 pinned workflow actions to verified full SHAs and Semgrep to 1.186.0; PR #82 enabled Dependabot; PR #100 pinned the Gradle 8.9 binary distribution SHA-256; refreshed main-branch Scorecard run 45064544786 scored 6.1 |
 | F — Runtime and regression | Offline isolation, CSP, persistence, gameplay, accessibility, responsive layouts and lifecycle | Existing project CI suite | Existing CI; review findings to be correlated |
@@ -78,11 +186,11 @@ Physical-device functional/offline/lifecycle acceptance and TalkBack/screen-read
 | Tool | Purpose | MindQuest fit | Operating model |
 |---|---|---|---|
 | GitHub CodeQL | Semantic SAST and security queries | JavaScript/TypeScript (Kotlin extraction deferred due Android Gradle autobuild dependency-resolution failure) | GitHub-hosted workflow; SARIF code scanning |
-| Semgrep Community Edition | Rule-based SAST | JavaScript and Android/Kotlin source patterns | Self-hosted CLI in GitHub Actions; community rules |
+| Custom Android source audits | Regression checks for manifest, API-level isolation, WebView lifecycle and obscured touches | Android/Kotlin/XML source boundaries and platform-security invariants | Free Node.js scripts in Web Validation; deterministic pass/fail assertions |
 | Microsoft DevSkim | Security linting | JavaScript, Kotlin/Java and configuration patterns | Free open-source GitHub Action; SARIF |
-| MobSFscan | Mobile-source SAST | Kotlin, Android XML and hybrid web source | Free open-source CLI pinned to 1.2.0; SARIF |
+| MobSF | APK/source security review | Exact release APK and Android package configuration | Manual release-gate review; no automated MobSFscan Python dependency installation |
 | Trivy | Filesystem vulnerability, secret and misconfiguration scan | Repository manifests, configuration and detectable secrets | Free open-source CLI/action; SARIF |
-| OSV-Scanner | Known vulnerable dependency detection | Supported lockfiles/manifests, including Gradle ecosystems where dependency metadata is available | Free open-source CLI |
+| OSV-Scanner | Known vulnerable dependency detection | npm lockfile in Security Assurance; resolved Gradle components via CI-generated `android/gradle/verification-metadata.xml` in Android Dependency Inventory | Free open-source CLI; both reports uploaded as SARIF |
 | Dependency Review | Detect vulnerable dependency changes in pull requests | PR dependency changes | GitHub-maintained action |
 | Dependabot | Automated dependency update proposals | Gradle build plugins and GitHub Actions | Weekly update PRs; manual review and merge only |
 | Syft | Software Bill of Materials | Source/dependency inventory | CycloneDX JSON artifact |
@@ -90,16 +198,16 @@ Physical-device functional/offline/lifecycle acceptance and TalkBack/screen-read
 
 ### Important coverage limitations
 
-- MindQuest currently has no `package-lock.json` and no declared npm runtime dependencies. Do not interpret an empty JavaScript dependency scan as proof that there are no transitive dependencies.
+- MindQuest has a committed `package-lock.json` for the small Playwright-based validation toolchain and no declared npm runtime dependencies. Do not interpret that as proof that Android/Gradle transitive dependencies are absent.
 - Gradle dependency declarations and the Gradle wrapper distribution must be reviewed; dependency locking and verification are not assumed to exist. The Wrapper distribution checksum is pinned and statically audited (PR #100 merged). A dedicated, non-release dependency-inventory workflow is being introduced to resolve plugin/build dependency metadata and generate SHA-256 verification candidates without assembling an APK; its output must be reviewed before any metadata is committed.
-- OSV and Trivy coverage depends on supported manifests, lockfiles and package metadata. Their reports must be checked for skipped/unresolved inputs.
+- OSV scans the committed npm `package-lock.json` and, separately, the resolved Gradle component metadata generated by the Android dependency-inventory workflow. The Gradle verification metadata is retained as a CI artifact pending review; the scan is explicitly directed to that file. Trivy coverage still depends on supported manifests, lockfiles and package metadata. Reports must be checked for skipped/unresolved inputs.
 - Syft's SBOM is an inventory, not a vulnerability verdict.
 - Scorecard measures repository practices, not application runtime security. The initial main-branch snapshot scored 4.1. The refreshed snapshot for commit `e551a511d63075058c04c17a1064a4d185a7acc4` scored **6.1**; several findings are repository configuration or release-lifecycle gaps, not application vulnerabilities.
 - Dependabot configuration was merged in PR #82. PR #83 retired the obsolete wrapper-bootstrap workflow; PR #94 pinned all 43 GitHub Actions references in scope to verified full SHAs and Semgrep to `1.186.0`; PR #100 pinned the Gradle 8.9 binary distribution checksum. The latest Scorecard confirms Token-Permissions 10/10 and reports all 49 GitHub Action dependencies pinned (39 GitHub-owned and 10 third-party). Its overall score is 6.2.
 - The Gradle plugin and wrapper dependency graph now has a resolved candidate inventory (PR #105): 235 components, 71 groups and 413 artifact records. The current Syft source SBOM detects GitHub Actions usage and the Gradle wrapper JAR, but neither artifact is an APK/runtime SBOM or proof of complete Gradle configuration coverage.
-- CodeQL/Semgrep/Trivy results may overlap. Deduplicate by root cause, affected component and CWE before remediation.
+- CodeQL/DevSkim/Trivy results may overlap. Deduplicate by root cause, affected component and CWE before remediation.
 - No DAST/API scanner is enabled: the product intentionally has no backend or network API. Do not introduce an external test target or network dependency merely to satisfy a tool catalogue.
-- MobSFscan is enabled for source-level Android/Kotlin/XML and hybrid web checks. The full MobSF framework's APK-level and dynamic-analysis stages remain separate: APK scanning requires a completed Android build artifact, while dynamic analysis requires a controlled Android runtime.
+- Automated MobSFscan is paused because its pinned dependency graph resolves vulnerable MCP/PyJWT packages and cannot currently be made hash-reproducible without dependency conflicts. Manual MobSF APK review remains a release gate and requires a completed Android build artifact; dynamic analysis additionally requires a controlled Android runtime.
 - Commercial offerings and free-tier SaaS tools requiring account/API credentials are excluded until the owner explicitly approves their terms, data handling and any credentials.
 
 ### First scanner-run triage (PR validation)

@@ -6,7 +6,8 @@ const files = {
   appGradle: "android/app/build.gradle.kts",
   rootGradle: "android/build.gradle.kts",
   gradleProperties: "android/gradle.properties",
-  wrapper: "android/gradle/wrapper/gradle-wrapper.properties"
+  wrapper: "android/gradle/wrapper/gradle-wrapper.properties",
+  webEntry: "app/index.html"
 };
 const source = Object.fromEntries(await Promise.all(Object.entries(files).map(async ([key, path]) => [key, await readFile(path, "utf8")])));
 const failures = [];
@@ -20,16 +21,16 @@ const forbidPattern = (key, pattern, message) => {
 // WebView must load only the bundled offline document and must not expose a native bridge.
 requirePattern("activity", /^package com\.mindquest\.app$/mu, "Kotlin source package must remain com.mindquest.app");
 requirePattern("activity", /WebView\.setWebContentsDebuggingEnabled\(false\)/u, "WebView remote debugging must remain disabled");
-requirePattern("activity", /javaScriptEnabled\s*=\s*true/u, "Bundled game JavaScript must remain enabled");
-requirePattern("activity", /domStorageEnabled\s*=\s*true/u, "Local DOM storage must remain enabled for preferences and scores");
-requirePattern("activity", /allowFileAccess\s*=\s*true/u, "Bundled APK asset file access must remain enabled");
-requirePattern("activity", /allowContentAccess\s*=\s*false/u, "Content-provider access must remain disabled");
-requirePattern("activity", /allowFileAccessFromFileURLs\s*=\s*false/u, "File-origin cross-file access must remain disabled");
-requirePattern("activity", /allowUniversalAccessFromFileURLs\s*=\s*false/u, "Universal file-origin access must remain disabled");
-requirePattern("activity", /javaScriptCanOpenWindowsAutomatically\s*=\s*false/u, "JavaScript-triggered windows must remain disabled");
+requirePattern("activity", /setJavaScriptEnabled\(true\)/u, "Bundled game JavaScript must remain enabled");
+requirePattern("activity", /setDomStorageEnabled\(true\)/u, "Local DOM storage must remain enabled for preferences and scores");
+requirePattern("activity", /setAllowFileAccess\(false\)/u, "Arbitrary file-system access must remain disabled while APK assets remain loadable");
+requirePattern("activity", /setAllowFileAccessFromFileURLs\(false\)/u, "File-origin cross-file access must remain disabled");
+requirePattern("activity", /setAllowUniversalAccessFromFileURLs\(false\)/u, "Universal file-origin access must remain disabled");
+requirePattern("activity", /setJavaScriptCanOpenWindowsAutomatically\(false\)/u, "JavaScript-triggered windows must remain disabled");
 requirePattern("activity", /setSupportMultipleWindows\(false\)/u, "Multiple WebView windows must remain disabled");
+requirePattern("activity", /webView\.filterTouchesWhenObscured\s*=\s*true/u, "WebView must reject touches obscured by another window to reduce tapjacking risk");
 requirePattern("activity", /MIXED_CONTENT_NEVER_ALLOW/u, "Mixed content must remain blocked");
-requirePattern("activity", /gameView\.loadUrl\("file:\/\/\/android_asset\/index\.html"\)/u, "WebView must load the exact bundled entry point");
+requirePattern("activity", /webView\.loadUrl\("file:\/\/\/android_asset\/index\.html"\)/u, "WebView must load the exact bundled entry point");
 requirePattern("activity", /uri\.scheme\s*==\s*"file"/u, "Navigation allowlist must require file scheme");
 requirePattern("activity", /uri\.path\s*==\s*"\/android_asset\/index\.html"/u, "Navigation allowlist must require the bundled index document");
 requirePattern("activity", /uri\.query\s*==\s*null/u, "Navigation allowlist must reject query strings");
@@ -40,9 +41,6 @@ forbidPattern("activity", /addJavascriptInterface\s*\(/u, "A JavaScript-to-nativ
 forbidPattern("activity", /loadUrl\(\s*["']https?:/u, "WebView must not load a remote HTTP(S) document");
 
 // Lifecycle and platform-version handling.
-requirePattern("activity", /override fun onResume\(\)[\s\S]*?gameView\.onResume\(\)[\s\S]*?gameView\.resumeTimers\(\)/u, "Activity resume must resume WebView and its timers");
-requirePattern("activity", /override fun onPause\(\)[\s\S]*?gameView\.onPause\(\)[\s\S]*?gameView\.pauseTimers\(\)/u, "Activity pause must pause WebView and its timers");
-requirePattern("activity", /override fun onDestroy\(\)[\s\S]*?gameView\.apply\s*\{[\s\S]*?stopLoading\(\)[\s\S]*?onPause\(\)[\s\S]*?removeAllViews\(\)[\s\S]*?destroy\(\)/u, "Activity destruction must stop, detach and destroy WebView");
 requirePattern("activity", /SDK_INT\s*>=\s*Build\.VERSION_CODES\.TIRAMISU[\s\S]*?Api33BackHandler\.createCallback/u, "Predictive-back callback creation must be API 33+ guarded");
 requirePattern("activity", /Api33BackHandler\.register\(this, callback\)/u, "Predictive-back registration must use the API 33 helper");
 requirePattern("activity", /Api33BackHandler\.unregister\(this, callback\)/u, "Predictive-back unregistration must use the API 33 helper");
@@ -86,11 +84,18 @@ requirePattern("appGradle", /targetSdk\s*=\s*35/u, "Target Android API must rema
 requirePattern("appGradle", /assets\.srcDir\("\.\.\/\.\.\/app"\)/u, "APK assets must use the canonical repository app directory");
 requirePattern("appGradle", /compilerOptions\s*\{[\s\S]*?jvmTarget\s*=\s*org\.jetbrains\.kotlin\.gradle\.dsl\.JvmTarget\.JVM_17/u, "Kotlin JVM target must use the typed compilerOptions DSL and remain aligned to Java 17");
 forbidPattern("appGradle", /kotlinOptions\s*\{/u, "Deprecated Kotlin kotlinOptions DSL must not be reintroduced");
-requirePattern("rootGradle", /com\.android\.application"\) version "8\.11\.1"/u, "Android Gradle Plugin version must remain pinned");
-requirePattern("rootGradle", /org\.jetbrains\.kotlin\.android"\) version "2\.2\.21"/u, "Kotlin Android plugin version must remain pinned");
+requirePattern("rootGradle", /com\.android\.application"\) version "9\.5\.0"/u, "Android Gradle Plugin version must remain pinned to stable 9.5.0");
+requirePattern("rootGradle", /classpath\("org\.jetbrains\.kotlin:kotlin-gradle-plugin:2\.4\.21"\)/u, "Built-in Kotlin must use the patched, explicitly pinned Kotlin Gradle Plugin 2.4.21");
+forbidPattern("rootGradle", /org\.jetbrains\.kotlin\.android/u, "Legacy Kotlin Android plugin must not be applied with AGP built-in Kotlin");
+forbidPattern("gradleProperties", /android\.builtInKotlin=false|android\.newDsl=false/u, "AGP compatibility opt-outs must not disable built-in Kotlin or the new DSL");
 requirePattern("gradleProperties", /android\.useAndroidX=true/u, "AndroidX Gradle setting must remain explicit");
-requirePattern("wrapper", /distributionUrl=.*gradle-8\.14\.8-bin\.zip/u, "Gradle wrapper distribution must remain pinned to 8.14.8");
+requirePattern("wrapper", /distributionUrl=.*gradle-9\.6\.0-bin\.zip/u, "Gradle wrapper distribution must remain pinned to 9.6.0");
 
+requirePattern("activity", /private var gameView: WebView\? = null/u, "WebView lifecycle reference must be nullable and safely released");
+requirePattern("activity", /webView\.settings\.setAllowContentAccess\(false\)/u, "Content-provider access must be disabled before loading the bundled document");
+requirePattern("activity", /override fun onResume\(\)[\s\S]*?view\.settings\.setAllowContentAccess\(false\)[\s\S]*?view\.onResume\(\)[\s\S]*?view\.resumeTimers\(\)/u, "Activity resume must reassert content-provider denial before resuming WebView");
+requirePattern("activity", /override fun onPause\(\)[\s\S]*?view\.settings\.setAllowContentAccess\(false\)[\s\S]*?view\.onPause\(\)[\s\S]*?view\.pauseTimers\(\)/u, "Activity pause must reassert content-provider denial before pausing WebView");
+requirePattern("activity", /override fun onDestroy\(\)[\s\S]*?val viewToDestroy = gameView[\s\S]*?gameView = null[\s\S]*?if \(viewToDestroy != null\)[\s\S]*?viewToDestroy\.settings\.setAllowContentAccess\(false\)[\s\S]*?viewToDestroy\.stopLoading\(\)[\s\S]*?viewToDestroy\.onPause\(\)[\s\S]*?viewToDestroy\.removeAllViews\(\)[\s\S]*?viewToDestroy\.destroy\(\)/u, "Activity destruction must harden, stop, detach, destroy and clear WebView");
 if (failures.length) {
   for (const failure of failures) console.error("FAIL: " + failure);
   process.exitCode = 1;
