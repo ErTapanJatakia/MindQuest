@@ -1,9 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"> <!-- DevSkim: ignore DS137138 by ErTapanJatakia -->
     <path android:fillColor="#087AC4" android:strokeColor="#07162E" android:strokeWidth="2"
         android:pathData="M14,48 L22,14 L43,31 Q54,24 65,31 L86,14 L94,48 Q99,75 83,91 Q69,103 54,103 Q39,103 25,91 Q9,75 14,48 Z" />
     <path android:fillColor="#F7FBFF"
