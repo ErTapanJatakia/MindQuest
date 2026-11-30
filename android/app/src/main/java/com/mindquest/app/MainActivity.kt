@@ -30,6 +30,7 @@ class MainActivity : Activity() {
         webView.filterTouchesWhenObscured = true
         val webSettings = webView.settings
         webSettings.apply {
+            // codeql[java/android/websettings-javascript-enabled] Required only for the bundled offline game; remote navigation is blocked, file/content access is disabled, and no JS/native bridge is exposed.
             setJavaScriptEnabled(true) // Required by the bundled game only.
             setDomStorageEnabled(true) // Local preferences and best score.
             // Android assets remain accessible through android_asset with file-system access disabled.
