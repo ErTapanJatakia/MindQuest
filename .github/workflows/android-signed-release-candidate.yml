@@ -1,0 +1,173 @@
+name: MindQuest Signed Android Release Artifact
+
+on:
+  workflow_dispatch:
+    inputs:
+      feature_scope_complete:
+        description: "Confirm all agreed V1 features are implemented and reviewed"
+        required: true
+        type: boolean
+        default: false
+      release_signing_authorized:
+        description: "Authorize this run to sign a candidate APK with MindQuest production credentials"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  signed-release-candidate:
+    if: inputs.feature_scope_complete == true && inputs.release_signing_authorized == true
+    name: Build, sign and inspect V1 release candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Require MindQuest-specific signing secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "Required repository secret is missing: $name"
+              exit 1
+            fi
+          done
+
+      - name: Set up Java 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+        with:
+          packages: 'platform-tools'
+
+      - name: Install Android 35 SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Validate Gradle Wrapper
+        uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+        with:
+          gradle-version: wrapper
+          cache-provider: basic
+
+      - name: Assemble unsigned release APK
+        working-directory: android
+        run: ./gradlew --no-daemon --stacktrace assembleRelease
+
+      - name: Align, sign and verify release APK
+        id: sign
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          UNSIGNED_APK="android/app/build/outputs/apk/release/app-release-unsigned.apk"
+          SIGNED_APK="android/app/build/outputs/apk/release/mindquest-v1-release.apk"
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          KEYSTORE="$RUNNER_TEMP/mindquest-release-keystore.jks"
+          test -s "$UNSIGNED_APK"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+          chmod 600 "$KEYSTORE"
+          "$BUILD_TOOLS/zipalign" -f -p 4 "$UNSIGNED_APK" "$RUNNER_TEMP/mindquest-aligned.apk"
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks "$KEYSTORE" \
+            --ks-key-alias "$ANDROID_KEY_ALIAS" \
+            --ks-pass env:ANDROID_KEYSTORE_PASSWORD \
+            --key-pass env:ANDROID_KEY_PASSWORD \
+            --out "$SIGNED_APK" \
+            "$RUNNER_TEMP/mindquest-aligned.apk"
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$SIGNED_APK" > "$RUNNER_TEMP/mindquest-signature-verification.txt"
+          "$BUILD_TOOLS/zipalign" -c -v 4 "$SIGNED_APK" > "$RUNNER_TEMP/mindquest-zipalign-verification.txt"
+          rm -f "$KEYSTORE" "$RUNNER_TEMP/mindquest-aligned.apk"
+          echo "signed_apk=$SIGNED_APK" >> "$GITHUB_OUTPUT"
+
+      - name: Inspect signed APK identity, permissions and bundled assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="android/app/build/outputs/apk/release/mindquest-v1-release.apk"
+          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
+          test -s "$APK"
+          "$AAPT" dump badging "$APK" > "$RUNNER_TEMP/mindquest-apk-badging.txt"
+          grep -Eq "^package: name='com\\.mindquest\\.app' versionCode='1' versionName='0\\.1\\.0'" "$RUNNER_TEMP/mindquest-apk-badging.txt"
+          grep -Fxq "sdkVersion:'23'" "$RUNNER_TEMP/mindquest-apk-badging.txt"
+          grep -Fxq "targetSdkVersion:'35'" "$RUNNER_TEMP/mindquest-apk-badging.txt"
+          "$AAPT" dump permissions "$APK" > "$RUNNER_TEMP/mindquest-apk-permissions.txt"
+          if grep -Eq 'uses-permission|android\\.permission\\.(INTERNET|ACCESS_NETWORK_STATE)' "$RUNNER_TEMP/mindquest-apk-permissions.txt"; then
+            echo "Unexpected Android permission found:"
+            cat "$RUNNER_TEMP/mindquest-apk-permissions.txt"
+            exit 1
+          fi
+          "$AAPT" dump xmltree "$APK" AndroidManifest.xml > "$RUNNER_TEMP/mindquest-merged-manifest.txt"
+          EXPORTED_COUNT="$(grep -c 'android:exported' "$RUNNER_TEMP/mindquest-merged-manifest.txt" || true)"
+          test "$EXPORTED_COUNT" -eq 1
+          grep -q 'android:exported.*0xffffffff' "$RUNNER_TEMP/mindquest-merged-manifest.txt"
+          grep -q 'android.intent.action.MAIN' "$RUNNER_TEMP/mindquest-merged-manifest.txt"
+          grep -q 'android.intent.category.LAUNCHER' "$RUNNER_TEMP/mindquest-merged-manifest.txt"
+          unzip -Z1 "$APK" > "$RUNNER_TEMP/mindquest-apk-files.txt"
+          for asset in assets/index.html assets/styles.css assets/src/app.js assets/src/data/questions.js; do
+            grep -Fxq "$asset" "$RUNNER_TEMP/mindquest-apk-files.txt"
+          done
+          {
+            echo "validation_scope=signed_release_candidate_not_store_publication"
+            echo "package_id=com.mindquest.app"
+            echo "version_code=1"
+            echo "version_name=0.1.0"
+            echo "min_sdk=23"
+            echo "target_sdk=35"
+            echo "manifest_permissions=none"
+            echo "exported_components=MAIN_LAUNCHER_only"
+            echo "required_offline_assets=present"
+            printf "apk_sha256="
+            sha256sum "$APK" | cut -d ' ' -f 1
+            echo
+            echo "[signature verification]"
+            cat "$RUNNER_TEMP/mindquest-signature-verification.txt"
+            echo
+            echo "[zipalign verification]"
+            cat "$RUNNER_TEMP/mindquest-zipalign-verification.txt"
+            echo
+            echo "[package metadata]"
+            cat "$RUNNER_TEMP/mindquest-apk-badging.txt"
+            echo
+            echo "[permission report]"
+            cat "$RUNNER_TEMP/mindquest-apk-permissions.txt"
+          } > mindquest-release-candidate-evidence.txt
+
+      - name: Upload signed candidate and verification evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: mindquest-v1-signed-release-candidate
+          path: |
+            android/app/build/outputs/apk/release/mindquest-v1-release.apk
+            mindquest-release-candidate-evidence.txt
+          if-no-files-found: error
+          retention-days: 14
+
+  guard:
+    if: inputs.feature_scope_complete != true || inputs.release_signing_authorized != true
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Stop before signing
+        run: |
+          echo "Release signing intentionally skipped."
+          echo "Both feature_scope_complete and release_signing_authorized must be explicitly true."
