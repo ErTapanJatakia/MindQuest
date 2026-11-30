@@ -11,7 +11,7 @@ configurations.matching { it.name == "androidLintTool" }.configureEach {
     // root buildscript graph; these are build-time dependencies, not APK runtime.
     resolutionStrategy.force(
         "com.google.guava:guava:33.7.2-jre",
-        "org.apache.commons:commons-lang3:3.18.0",
+        "org.apache.commons:commons-lang3:3.22.0",
         "org.apache.httpcomponents:httpclient:4.5.14",
         "org.bouncycastle:bcpkix-jdk18on:1.86",
         "org.bouncycastle:bcprov-jdk18on:1.86",
