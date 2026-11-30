@@ -32,3 +32,8 @@ Preserve offline-first operation, least privilege, input validation, restrictive
 
 ## Verification limitations
 Static source audits do not prove native runtime behavior. Browser tests do not prove Android framework behavior. Scanner workflow success does not mean zero findings. Exact-main APK, dynamic APK testing, physical-device acceptance and production signing remain separate gates.
+
+
+## WebView JavaScript risk disposition (2026-11-30)
+
+The bundled offline game requires JavaScript. The native wrapper permits only the packaged `file:///android_asset/index.html` entry point, blocks external navigation, disables file/content-provider access and JavaScript windows, exposes no JavaScript/native bridge, disables WebView debugging, and blocks mixed content. The narrow CodeQL source suppression and its revalidation conditions are recorded in [Security Scanner Finding Dispositions](SECURITY-SCANNER-FINDING-DISPOSITIONS-2026-11-30.md). This disposition is invalid if remote or untrusted content, a JS bridge, or broader WebView access is introduced. Final APK/runtime validation remains mandatory.
