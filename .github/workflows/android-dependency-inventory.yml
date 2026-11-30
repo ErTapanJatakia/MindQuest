@@ -87,24 +87,24 @@ jobs:
           grep -Eq '^org.jetbrains.kotlin:kotlin-stdlib:2.4.21=' app/gradle.lockfile
           grep -Eq '^org.jetbrains:annotations:13.0=' app/gradle.lockfile
           for dependency in \
-            'com.google.guava:guava:33.7.2-jre' \
-            'org.apache.commons:commons-lang3:3.18.0' \
+            'com.google.guava:guava:33.8.0-jre' \
+            'org.apache.commons:commons-lang3:3.22.0' \
             'org.jdom:jdom2:2.0.6.1' \
             'org.bitbucket.b_c:jose4j:0.9.6' \
-            'org.bouncycastle:bcpkix-jdk18on:1.86' \
-            'org.bouncycastle:bcprov-jdk18on:1.86' \
-            'org.bouncycastle:bcutil-jdk18on:1.86' \
+            'org.bouncycastle:bcpkix-jdk18on:1.87' \
+            'org.bouncycastle:bcprov-jdk18on:1.87' \
+            'org.bouncycastle:bcutil-jdk18on:1.87' \
             'org.apache.httpcomponents:httpclient:4.5.14'; do
             grep -Fq "$dependency" "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
             grep -Fq "$dependency=classpath" buildscript-gradle.lockfile
           done
           for dependency in \
-            'com.google.guava:guava:33.7.2-jre' \
-            'org.apache.commons:commons-lang3:3.18.0' \
+            'com.google.guava:guava:33.8.0-jre' \
+            'org.apache.commons:commons-lang3:3.22.0' \
             'org.apache.httpcomponents:httpclient:4.5.14' \
-            'org.bouncycastle:bcpkix-jdk18on:1.86' \
-            'org.bouncycastle:bcprov-jdk18on:1.86' \
-            'org.bouncycastle:bcutil-jdk18on:1.86'; do
+            'org.bouncycastle:bcpkix-jdk18on:1.87' \
+            'org.bouncycastle:bcprov-jdk18on:1.87' \
+            'org.bouncycastle:bcutil-jdk18on:1.87'; do
             grep -Fq "$dependency" "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
             grep -Fq "$dependency=" app/gradle.lockfile
           done
