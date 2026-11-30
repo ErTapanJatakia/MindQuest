@@ -148,3 +148,12 @@ Gate 1 closeout is complete. Gate 2 is active and its execution evidence, three 
 The Android WebView, manifest and lifecycle checks currently available are static source/configuration audits only. They do not establish Kotlin compilation, runtime WebView behavior, process-death recovery, device-level offline operation, TalkBack usability or physical display compatibility. The final Android workflow remains manually dispatched and explicitly gated. The Gate 2 preparation batch adds package identity/version, permission, offline-asset and SHA-256 checks after the debug build. It does not sign or release the package.
 
 Physical-device and assistive-technology checks remain open until executed and evidenced. No production signing, deployment or RuStore submission is authorized.
+
+
+## Gate 2 Android validation record — 2026-11-30
+
+The manually dispatched [MindQuest Android Release Validation run #9](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46345816351) completed successfully on `main` at source commit `7b0000f97f54fee831f09978bb52da84d02d8314`. The run built a **debug-only** APK and verified package `com.mindquest.app`, versionCode `1`, versionName `0.1.0`, minSdk `23`, targetSdk `35`, no declared Android permissions, one exported MAIN/LAUNCHER component, and the required bundled offline assets. The APK SHA-256 recorded by the workflow is `fd2e3ef94a91a57fef88826e287f26ac9a39579cd6167094735eb4b6a777a923`.
+
+This closes the automated debug-package validation activity only. It does **not** produce a production-signed APK, verify production signing-key custody, establish device or assistive-technology acceptance, provide an APK-bound SBOM, or authorize RuStore submission. The artifact is retained by GitHub Actions for 14 days; downloading it is optional for the owner.
+
+Next release activities remain: successful Web Validation on the exact release candidate commit; owner-controlled generation and backup of a MindQuest-specific signing keystore; secure configuration of the four documented repository secrets; signed candidate build and certificate/digest verification; APK-bound SBOM reconciliation and manual MobSF assessment; physical-device, TalkBack and Switch Access acceptance; and RuStore metadata/disclosure preparation. No production signing or store submission is authorized by this record.
