@@ -146,14 +146,14 @@ jobs:
 
       - name: Upload Gradle buildscript OSV findings
         if: always() && steps.osv_gradle.outputs.buildscript_report_created == 'true'
-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4
         with:
           sarif_file: ${{ runner.temp }}/mindquest-gradle-buildscript-osv.sarif
           category: osv-scanner-gradle-buildscript
 
       - name: Upload Android app runtime OSV findings
         if: always() && steps.osv_gradle.outputs.app_report_created == 'true'
-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4
         with:
           sarif_file: ${{ runner.temp }}/mindquest-gradle-app-osv.sarif
           category: osv-scanner-gradle-app-runtime
