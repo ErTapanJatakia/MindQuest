@@ -1,6 +1,6 @@
 # Release readiness and manual QA protocol
 
-Last updated: 2026-11-21
+Last updated: 2026-11-30
 
 ## Release boundary
 

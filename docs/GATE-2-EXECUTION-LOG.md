@@ -1,3 +1,29 @@
+# Gate 2 — latest verified mainline closeout — 2026-11-30
+
+## Current verified position
+
+The current `main` commit is `de326addb89a635adcce034aadc3edb6c1f768e7` (signature verified). PR [#141](https://github.com/ErTapanJatakia/MindQuest/pull/141) is merged, and the repository has zero open pull requests.
+
+- Main-branch Web Validation [run #502](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46348599552) completed successfully on this exact commit. All 38 substantive steps passed, including the five-region content/localization, gameplay integrity, storage resilience, responsive/theme, accessibility/keyboard, offline isolation, lifecycle and Android source-boundary audits.
+- The latest mainline check run reports the `Content, static checks and browser runtime` job as completed/success.
+- PR #141 exact-head Web Validation [run #501](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46346776414), Security Assurance [run #226](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46346776423), and Dependency Review [run #196](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46346776517) all completed successfully before merge.
+- Android Release Validation [run #9](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46345816351) completed successfully on the preceding main commit `7b0000f97f54fee831f09978bb52da84d02d8314`. It produced a debug-only APK and verified package `com.mindquest.app`, versionCode `1`, versionName `0.1.0`, minSdk `23`, targetSdk `35`, no manifest permissions, one exported MAIN/LAUNCHER component, required bundled offline assets and APK SHA-256 `fd2e3ef94a91a57fef88826e287f26ac9a39579cd6167094735eb4b6a777a923`. This is not a signed release candidate and was not built from the latest `de326add` commit.
+
+## Remaining release gates
+
+1. Owner-controlled generation and secure backup of a MindQuest-specific production keystore.
+2. Configure the four documented repository secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`. Never place secret values in source, logs, artifacts or chat.
+3. Run the gated signed-release workflow only when both `feature_scope_complete=true` and `release_signing_authorized=true` are deliberately supplied and the secrets are configured. Verify the resulting APK signature, certificate fingerprint, package identity, manifest and digest.
+4. Reconcile an SBOM against the exact signed APK and complete the manual MobSF assessment.
+5. Complete physical Android device, offline, lifecycle, TalkBack and Switch Access acceptance against the exact candidate. If minSdk 23 is retained, address API 23–25 compatibility coverage as required by the device-acceptance plan.
+6. Resolve the Code Scanning and Dependabot alert inventory from an authoritative GitHub view. The current connected GitHub interface has not provided those alert endpoints; successful SARIF/workflow checks must not be represented as proof that the open-alert inventory is empty. The previously observed Java CodeQL WebView JavaScript finding remains documented with a narrow source-level disposition and compensating controls.
+7. Prepare RuStore listing metadata, artwork, age-rating/content responses and accurate privacy disclosures based on the exact candidate.
+8. Obtain explicit owner authorization before any store submission or publication.
+
+No production signing, release publication or RuStore submission has been performed or authorized by this record. These automated results do not establish zero vulnerabilities, device acceptance, WCAG conformance or store readiness.
+
+---
+
 # Gate 2 — Android release-candidate and manual validation
 
 ## Post-merge Gate 2 and assurance status — 2026-11-24
