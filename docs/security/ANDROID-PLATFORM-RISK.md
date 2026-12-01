@@ -1,39 +1,40 @@
 # Android platform security and compatibility decision
 
-**Status:** Accepted product/security risk for the initial RuStore release  
-**Decision:** Retain `minSdk = 23` (Android 6.0) and `targetSdk = 35`.
+**Status:** Mitigated by the V1 minimum-platform policy; verify in the rebuilt APK  
+**Decision:** Set `minSdk = 30` (Android 11) and retain `targetSdk = 35`.
 
 ## Rationale
 
-MindQuest is an offline quiz/game application. Retaining API 23 preserves compatibility with Android 6.0 and later devices, while raising the minimum to API 30 would exclude Android 6–10 devices. RuStore distribution does not, by itself, establish a need to raise the app's minimum SDK to API 30.
+The MobSF release-candidate assessment flagged support for Android 6.0–6.0.1 because those legacy OS releases do not receive current security updates. The repository's prior API 23 compatibility decision also left the app installable on Android 6 through Android 10. MindQuest is an offline quiz/game application and does not require that legacy device range for its core functionality.
 
-This is a deliberate compatibility decision, not a claim that every supported Android release has equivalent platform security.
+The minimum supported Android version is therefore raised to Android 11 / API 30. This is a deliberate compatibility/security trade-off: Android 6–10 devices will no longer be eligible to install the app. The release workflows and source audit must enforce the same floor, and the final merged APK must be checked for `minSdkVersion=30`.
 
-## StrandHogg 2.0: residual legacy-device exposure
+## StrandHogg 2.0 and legacy platform exposure
 
-Android's official security guidance identifies Android 11 / API 30 as the platform level containing the OS patch for StrandHogg 2.0 and recommends `minSdkVersion="30"` when an application requires that OS-level protection.
+Android's platform-level mitigation for StrandHogg 2.0 is available from Android 11 / API 30. A modern `targetSdk` does not backport operating-system security patches to older Android releases.
 
-MindQuest currently retains API 23. Consequently:
-
-- Devices running Android 11 / API 30 or later receive the relevant OS-level platform fix.
-- Devices running Android 6.0 through Android 10 (API 23–29) do not gain that OS fix merely because MindQuest targets API 35.
-- `targetSdk` and `minSdk` serve different purposes. A modern target SDK does not backport operating-system security patches.
-- The app's current single exported activity is the required MAIN/LAUNCHER entry point. This reduces component exposure but is not a substitute for the OS-level StrandHogg 2.0 fix.
+With `minSdk = 30`, the distributed package will not install on Android 6–10, removing those unsupported OS versions from the app's supported installation range. This is a platform-compatibility mitigation, not a claim that all Android security risks are eliminated.
 
 Official guidance: https://developer.android.com/privacy-and-security/risks/strandhogg
 
-## Compensating controls and release requirements
+## Retained application controls
 
 1. Keep the manifest limited to the single launcher activity unless a separately reviewed feature requires another component.
 2. Keep the launcher activity's intent filter limited to MAIN and LAUNCHER.
 3. Do not add task-affinity or task-reparenting behaviour without a focused security review.
 4. Keep backup disabled and cleartext traffic disabled.
-5. Enable WebView obscured-touch filtering to reduce overlay/tapjacking click-through risk; this is a UI-layer control, not an OS-level StrandHogg fix.
+5. Keep WebView obscured-touch filtering enabled to reduce overlay/tapjacking click-through risk; this is a UI-layer control, not a substitute for OS patches.
 6. Continue static manifest/security audits and inspect the merged release manifest and APK before release.
-7. Do not describe StrandHogg 2.0 as fully mitigated on Android 6–10. The residual risk must remain visible in security reporting.
+7. Treat the MobSF Janus warning as a legacy signing-scheme heuristic requiring exact-platform interpretation; the final APK retains v2/v3 signatures, and the API 30 minimum excludes the old Android 5–8 platform range described by that warning.
+
+## Verification requirements
+
+- The Gradle `minSdk` value is 30 or higher.
+- The manifest audit fails if the minimum is below API 30.
+- Both Android validation workflows assert `sdkVersion:'30'` and record `min_sdk=30`.
+- Rebuild and inspect the exact signed APK; do not transfer the old APK's scanner verdict to a changed binary.
+- Re-run MobSF and malware scanning against the new APK SHA-256.
 
 ## Reassessment trigger
 
-Reconsider raising `minSdk` to API 30 if reliable RuStore/device analytics show that Android 6–10 users form a sufficiently small share of the active audience, or if MindQuest introduces authentication, payments, sensitive personal data, or remote privileged functionality that materially changes the threat model.
-
-Any change to the approved API 23 floor requires an explicit product/security review and updated compatibility testing.
+Reconsider the minimum only if a material business requirement emerges to support Android 6–10. Any lowering of the API 30 floor requires an explicit product/security review, a documented risk acceptance and renewed scanner review.
