@@ -23,11 +23,10 @@ if (!wrapperVersion || distributionChecksum !== expectedDistributionChecksums[wr
   failures.push("Gradle Wrapper distribution version/checksum must match an explicitly approved official release");
 }
 
-// MindQuest deliberately retains API 23 for audience/device compatibility.
-// targetSdk controls modern platform behaviour; it does NOT patch vulnerable
-// Android OS releases. StrandHogg 2.0's OS-level fix requires Android 11 / API 30+.
-if (!minSdkMatch || Number(minSdkMatch[1]) !== 23) {
-  failures.push("Minimum SDK policy changed: API 23 is the approved compatibility floor and any change requires an explicit product/security review");
+// Android 11 / API 30 is the minimum supported OS because it contains the
+// platform-level StrandHogg 2.0 fix. targetSdk alone cannot backport OS patches.
+if (!minSdkMatch || Number(minSdkMatch[1]) < 30) {
+  failures.push("Minimum SDK must remain API 30 or higher to exclude Android 6–10 from the supported device range");
 }
 if (!targetSdkMatch || Number(targetSdkMatch[1]) < 29) {
   failures.push("Android target SDK must remain at API 29 or higher for modern task-management behaviour; this is not an OS-level StrandHogg 2.0 mitigation");
@@ -63,6 +62,5 @@ if (failures.length) {
   for (const failure of failures) console.error("FAIL: " + failure);
   process.exitCode = 1;
 } else {
-  console.log("Android manifest audit passed: API 23 compatibility floor, target SDK policy (not an OS-level StrandHogg mitigation), namespace/application structure, backup and cleartext protections, RTL and predictive-back flags, explicit launcher/configuration/keyboard behaviour, no permissions or additional components, and no debuggable flag.");
-  console.warn("SECURITY NOTE: Android 6–10 devices remain below the Android 11/API 30 OS-level StrandHogg 2.0 fix. targetSdk 35 does not remove that legacy-device exposure; see docs/security/ANDROID-PLATFORM-RISK.md.");
+  console.log("Android manifest audit passed: API 30+ minimum OS policy, target SDK policy, namespace/application structure, backup and cleartext protections, RTL and predictive-back flags, explicit launcher/configuration/keyboard behaviour, no permissions or additional components, and no debuggable flag.");
 }
