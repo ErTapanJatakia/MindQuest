@@ -47,7 +47,7 @@ requirePattern("activity", /Api33BackHandler\.unregister\(this, callback\)/u, "P
 requirePattern("activity", /override fun onBackPressed\(\)[\s\S]*?SDK_INT\s*<\s*Build\.VERSION_CODES\.TIRAMISU/u, "Legacy back handling must be retained below API 33");
 requirePattern("activity", /SDK_INT\s*>=\s*35[\s\S]*?Api30WindowInsetsHandler\.apply\(view, insets\)/u, "API 35+ safe-area handling must call the API 30 helper");
 
-// API 30/33 platform types must not leak into the API 23-loadable Activity class.
+// API 30/33 platform types must not leak into the API 30-supported Activity class.
 const mainClassStart = source.activity.indexOf("class MainActivity");
 const api30HelperStart = source.activity.indexOf("private object Api30WindowInsetsHandler");
 const api33HelperStart = source.activity.indexOf("private object Api33BackHandler");
@@ -58,7 +58,7 @@ if (mainClassStart < 0 || api30HelperStart < 0 || api33HelperStart < api30Helper
   const api30Helper = source.activity.slice(api30HelperStart, api33HelperStart);
   const api33Helper = source.activity.slice(api33HelperStart);
   if (/WindowInsets\.Type|OnBackInvokedCallback|OnBackInvokedDispatcher/u.test(mainActivityBody)) {
-    failures.push("API 30/33 platform types must not appear in the API 23-loadable MainActivity body");
+    failures.push("API 30/33 platform types must not appear in the API 30-supported MainActivity body");
   }
   if (!/private var backCallback: Any\? = null/u.test(mainActivityBody)) {
     failures.push("MainActivity must store the API 33 callback through an Any/Object field");
@@ -79,7 +79,7 @@ if (mainClassStart < 0 || api30HelperStart < 0 || api33HelperStart < api30Helper
 // Build metadata and bundled asset path must match the documented Android support boundary.
 requirePattern("appGradle", /namespace\s*=\s*"com\.mindquest\.app"/u, "Android namespace must remain com.mindquest.app");
 requirePattern("appGradle", /applicationId\s*=\s*"com\.mindquest\.app"/u, "Android application ID must remain com.mindquest.app");
-requirePattern("appGradle", /minSdk\s*=\s*23/u, "Minimum Android API must remain 23");
+requirePattern("appGradle", /minSdk\s*=\s*30/u, "Minimum Android API must remain 30");
 requirePattern("appGradle", /targetSdk\s*=\s*35/u, "Target Android API must remain 35");
 requirePattern("appGradle", /assets\.srcDir\("\.\.\/\.\.\/app"\)/u, "APK assets must use the canonical repository app directory");
 requirePattern("appGradle", /compilerOptions\s*\{[\s\S]*?jvmTarget\s*=\s*org\.jetbrains\.kotlin\.gradle\.dsl\.JvmTarget\.JVM_17/u, "Kotlin JVM target must use the typed compilerOptions DSL and remain aligned to Java 17");
@@ -100,6 +100,6 @@ if (failures.length) {
   for (const failure of failures) console.error("FAIL: " + failure);
   process.exitCode = 1;
 } else {
-  console.log("Android WebView/lifecycle source audit passed: local-only document boundary, WebView hardening, no JavaScript bridge, API 23/24+ navigation guards, lifecycle cleanup, API 30/33 platform-type isolation, predictive-back registration/unregistration, API 35 inset handling, pinned SDK/toolchain and canonical offline asset source.");
-  console.log("Scope: static source/configuration regression only; no Kotlin compilation, Gradle task, APK assembly, emulator or physical-device validation was run.");
+  console.log("Android WebView/lifecycle source audit passed: local-only document boundary, WebView hardening, no JavaScript bridge, API 30+ navigation guards, lifecycle cleanup, API 30/33 platform-type isolation, predictive-back registration/unregistration, API 35 inset handling, pinned SDK/toolchain and canonical offline asset source.");
+  console.log("Scope: static source/configuration regression only; no Kotlin compilation, Gradle task or APK assembly was run.");
 }
