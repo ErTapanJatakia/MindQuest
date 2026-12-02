@@ -5,7 +5,7 @@ The Android module is a minimal Kotlin Activity hosting the locally bundled game
 ## Current configuration
 
 - Application ID: `com.mindquest.app`
-- Minimum SDK: 23
+- Minimum SDK: 30 (Android 11)
 - Compile / target SDK: 35
 - Java / Kotlin target: 17
 - Runtime permissions: none declared
@@ -46,7 +46,7 @@ The WebView needs local file access to load `file:///android_asset/index.html`. 
 
 ## WebView lifecycle and navigation boundary
 
-- The permitted document destination is the bundled `file:///android_asset/index.html` entry point. Hash-based in-app state remains supported; other destinations are rejected. On API 24 and newer, the request callback also rejects all subframe navigations through `isForMainFrame`. API 23's legacy string callback cannot distinguish main-frame from subframe requests, so it enforces the same exact local-document URL allowlist without an explicit frame check.
+- The permitted document destination is the bundled `file:///android_asset/index.html` entry point. Hash-based in-app state remains supported; other destinations are rejected. On API 24 and newer, the request callback also rejects all subframe navigations through `isForMainFrame`. The legacy string callback remains as a defensive compatibility override; supported Android versions are API 30 and newer and use the request callback with explicit main-frame enforcement.
 - WebView content debugging is explicitly disabled. JavaScript remains enabled only because the bundled game requires it; cross-file-origin access, universal file-origin access, content-provider access, pop-up windows and mixed content remain disabled.
 - The Activity pauses/resumes WebView timers with its lifecycle and stops/destroys the WebView when the Activity is destroyed.
 - These are source-level controls. Confirm behaviour against the built APK and supported Android versions during the deferred Android QA stage.
@@ -56,7 +56,7 @@ The WebView needs local file access to load `file:///android_asset/index.html`. 
 
 - Android 13 (API 33) and newer register a platform `OnBackInvokedCallback` through `OnBackInvokedDispatcher` at default priority. It handles the committed system-back action by navigating WebView history when available and otherwise finishing the Activity.
 - This is dispatcher integration, not a custom predictive-back animation: the Activity does not implement `OnBackAnimationCallback` progress, cancellation or gesture-preview handling. OS-provided predictive-back presentation and callback timing must be confirmed on supported devices.
-- Android 6.0 through Android 12 retain the legacy Activity back callback. The API 33+ callback is unregistered when the Activity is destroyed.
+- Android 11 and 12 (API 30–32) retain the legacy Activity back callback. The API 33+ callback is unregistered when the Activity is destroyed.
 - This uses platform APIs already available through the configured compile SDK and introduces no AndroidX or other dependency. Device/gesture behaviour remains unverified until Android runtime QA.
 
 
@@ -76,7 +76,7 @@ The WebView needs local file access to load `file:///android_asset/index.html`. 
 ## Launcher icon resource compatibility
 
 - Android 8.0 (API 26) and newer use a native adaptive launcher icon with a separate foreground mark and the existing dark-navy background colour.
-- Android 6.0–7.1 use the matching vector fallback in `mipmap-anydpi`; the branded splash drawable remains unchanged.
+- Android 11 and newer use the supported launcher icon resources; older vector fallbacks remain in the package but are outside the supported OS range.
 - The manifest references the version-qualified `@mipmap/ic_launcher` resource for both standard and round launcher icon slots. Resource compilation and launcher rendering remain unverified until Android validation.
 
 
@@ -86,10 +86,9 @@ The WebView needs local file access to load `file:///android_asset/index.html`. 
 - This is a source-level configuration alignment. Keyboard opening, dismissal, animation and viewport behaviour still require runtime validation on supported Android versions.
 
 
-### API 23 WebView navigation callback compatibility (2026-11-18)
-- Added the legacy `shouldOverrideUrlLoading(WebView, String)` override so the explicit local-document navigation allowlist also applies on the minimum supported Android API 23, where `WebResourceRequest` is unavailable.
-- Both callback paths now share one URI predicate: only `file:///android_asset/index.html` is permitted, optional URL fragments remain usable for in-app state, query strings are rejected, and API 24+ subframe navigation is blocked.
-- Source-level change only. No Kotlin compilation, Android build, API 23 emulator, runtime navigation or device test was run; CI/Android validation remain deferred.
+### Legacy WebView navigation callback defence
+- The legacy `shouldOverrideUrlLoading(WebView, String)` override remains as a defensive fallback, while supported Android 11+ devices use the request callback with explicit main-frame enforcement.
+- Both callback paths share one URI predicate: only `file:///android_asset/index.html` is permitted, optional URL fragments remain usable for in-app state, and query strings are rejected.
 
 
 ## Automated Android source-boundary audit

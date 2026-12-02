@@ -109,7 +109,7 @@ jobs:
           test -s "$APK"
           "$AAPT" dump badging "$APK" > "$RUNNER_TEMP/mindquest-apk-badging.txt"
           grep -Eq "^package: name='com\.mindquest\.app' versionCode='1' versionName='0\.1\.0'" "$RUNNER_TEMP/mindquest-apk-badging.txt"
-          grep -Fxq "sdkVersion:'23'" "$RUNNER_TEMP/mindquest-apk-badging.txt"
+          grep -Fxq "sdkVersion:'30'" "$RUNNER_TEMP/mindquest-apk-badging.txt"
           grep -Fxq "targetSdkVersion:'35'" "$RUNNER_TEMP/mindquest-apk-badging.txt"
           "$AAPT" dump permissions "$APK" > "$RUNNER_TEMP/mindquest-apk-permissions.txt"
           if grep -Eq 'uses-permission|android\.permission\.(INTERNET|ACCESS_NETWORK_STATE)' "$RUNNER_TEMP/mindquest-apk-permissions.txt"; then
@@ -132,7 +132,7 @@ jobs:
             echo "package_id=com.mindquest.app"
             echo "version_code=1"
             echo "version_name=0.1.0"
-            echo "min_sdk=23"
+            echo "min_sdk=30"
             echo "target_sdk=35"
             echo "manifest_permissions=none"
             echo "exported_components=MAIN_LAUNCHER_only"
