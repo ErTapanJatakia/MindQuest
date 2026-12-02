@@ -24,6 +24,25 @@ Map GitHub Security tab and repository-level controls required before RuStore di
 | Required checks / reviews | Unverified | Must be read from repository Settings |
 | Privileged MFA | Unverified | Account-level settings not exposed |
 
+
+## Release-candidate static assessment update — 2026-12-02
+
+| Evidence | Result | Scope / disposition |
+|---|---|---|
+| MobSF v4.6.9 Android static analysis | **100/100, Grade A, Low Risk** | Exact signed V1 candidate APK; SHA-256 recorded below |
+| High / Medium / Info findings | 0 / 0 / 0 | MobSF summary page reports no findings in these severity buckets |
+| Secure findings / hotspots | 2 / 0 | Includes tapjacking-prevention capability (MSTG-PLATFORM-9) |
+| Malware permission matches | 0/25 | MobSF permission heuristic inventory |
+| Other common permission matches | 0/44 | MobSF permission heuristic inventory |
+| APKID | Manual triage pending | `Resources Confusion` heuristic; unknown DEX compiler/YARA messages are not confirmed vulnerabilities |
+| Exported components | Reconciliation pending | MobSF reports zero exported components; compare with the release workflow's MAIN/LAUNCHER-only manifest evidence |
+
+- Candidate APK SHA-256: `d01118095a98f0088969a8e634e526c346b893d1dfb54b47c66bf62c84df481b`.
+- Detailed privacy-redacted report archive: [MobSF MindQuest v1 assessment](security/reports/MOBSF-MINDQUEST-V1-2026-12-02.md).
+- Assessment is static only; it does not establish dynamic testing, malware sandbox execution, independent certification or store acceptance.
+- Remaining follow-up: APKiD heuristic triage, exported-component reconciliation, APK-bound SBOM reconciliation, separate exact-hash malware checks and current Security-tab alert review.
+- The owner-supplied PDF contains personal contact/certificate attributes; the public archive intentionally excludes those values.
+
 ## Required Security-page review
 1. Security → Overview: inspect code scanning, Dependabot and secret scanning alerts.
 2. Security → Code security: record private vulnerability reporting, Dependabot alerts/security updates, secret scanning and push protection availability/state.
