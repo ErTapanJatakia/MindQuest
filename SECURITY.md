@@ -65,4 +65,5 @@ These are response targets, not a guarantee that every issue can be fixed within
 - [Threat model](docs/THREAT-MODEL.md)
 - [Security assurance case](docs/SECURITY-ASSURANCE-CASE.md)
 - [Current internal security review](docs/SECURITY-REVIEW-2026-11-29.md)
+- [MobSF V1 release-candidate assessment (2026-12-02)](docs/security/reports/MOBSF-MINDQUEST-V1-2026-12-02.md)
 - [DCO status](docs/DCO-POLICY.md) — policy documented; technical enforcement is not enabled.
