@@ -78,7 +78,7 @@ jobs:
           expected="$(printf '%s' "$EXPECTED_APK_SHA256_B64" | base64 --decode)"
           if [ "$actual" != "$expected" ]; then
             echo "Candidate SHA-256 mismatch."
-            echo "Expected: $EXPECTED_APK_SHA256"
+            echo "Expected: $expected"
             echo "Actual:   $actual"
             exit 1
           fi
@@ -216,6 +216,7 @@ jobs:
       - name: Record SBOM and APK checksums
         env:
           APK_SHA256: ${{ steps.candidate.outputs.apk_sha256 }}
+          SOURCE_COMMIT: ${{ steps.resolve-source.outputs.source_commit }}
         run: |
           set -euo pipefail
           SBOM="$RUNNER_TEMP/mindquest-apk-sbom/bom.cdx.json"
