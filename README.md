@@ -50,7 +50,7 @@ The runtime loader activates the expanded bank only after its structural invaria
 
 The app is designed to run without accounts, ads, analytics SDKs, cloud leaderboards or mandatory network access. Browser regression checks exercise offline flows and reject cross-origin requests in the tested paths. Static security audits check CSP and selected unsafe runtime patterns. Android manifest checks verify restrictive defaults, including disabled backup and cleartext traffic.
 
-These checks are targeted engineering controls, not a penetration test, independent security certification, WCAG conformance statement or proof of every device-level behaviour. Physical-device, TalkBack, native lifecycle, final APK and store acceptance checks remain distinct release gates.
+These checks are targeted engineering controls, not a penetration test, independent security certification or WCAG conformance statement.
 
 ## Repository layout
 
@@ -106,23 +106,22 @@ Useful local commands (Node.js 20 or later):
 - `npm run validate:content`
 - `npm run validate:spanish`
 - `npm run validate:staged`
+
 Never delete or weaken a test to obtain a passing result. After three consecutive failures with the same strategy, change the approach rather than repeating it.
 
 ## Release policy
 
 No intermediate Android APK/Gradle assembly or artifact upload is performed during feature implementation. Final Android validation is a separately gated, manually triggered workflow and is permitted only after the agreed feature scope is complete. Signing, production release, RuStore submission and deployment require separate explicit authorization.
 
-Before release, complete the physical-device and TalkBack checklist, verify offline operation and storage recovery on Android, inspect the exact candidate package and signing identity, prepare store artwork and accurate disclosures, and archive reproducible CI/manual evidence. See [Release readiness and manual QA](docs/RELEASE-READINESS-AND-MANUAL-QA.md).
+Before release, complete all outstanding product, accessibility, security and store-readiness gates; verify offline operation and storage recovery, inspect the exact candidate package and signing identity, prepare store artwork and accurate disclosures, and archive reproducible CI evidence. See [Release readiness and manual QA](docs/RELEASE-READINESS-AND-MANUAL-QA.md).
 
 ## Project documentation
 
 - [Complete documentation catalogue](DOCUMENTATION.md)
 - [Security Policy](SECURITY.md) and [GitHub Security-page control register](docs/SECURITY-PAGE-BASELINE.md)
 - [OpenSSF eligibility and internal assessments](docs/OPENSSF-ELIGIBILITY-AND-APPLICABILITY.md)
-- [Pre-RuStore QA checklist](QA-CHECKLIST.md) and [Android device acceptance](docs/ANDROID-DEVICE-ACCEPTANCE.md)
 - [Security assurance case](docs/SECURITY-ASSURANCE-CASE.md), [threat model](docs/THREAT-MODEL.md) and [security review](docs/SECURITY-REVIEW-2026-11-29.md)
 - [Release policy](docs/RELEASE-POLICY.md), [SBOM](docs/ANDROID-RELEASE-SBOM.md) and [release verification](docs/RELEASE-VERIFICATION.md)
-
 - [Implementation tracker](docs/ROADMAP.md)
 - [Development status](docs/DEVELOPMENT-STATUS.md)
 - [QA test plan](docs/QA-TEST-PLAN.md)
