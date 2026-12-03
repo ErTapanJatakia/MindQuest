@@ -60,15 +60,20 @@ jobs:
           echo "apk_path=$apk" >> "$GITHUB_OUTPUT"
           echo "apk_sha256=$actual" >> "$GITHUB_OUTPUT"
 
-      - name: Set up Node.js 24
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
-        with:
-          node-version: "24"
-
-      - name: Install pinned CycloneDX generator
+      - name: Download and verify pinned CycloneDX standalone generator
+        shell: bash
         run: |
-          npm install --global --no-audit --no-fund @cyclonedx/cdxgen@13.8.0
-          cdxgen --version
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          version="v13.9.0"
+          asset="cdxgen-linux-amd64"
+          base="https://github.com/cdxgen/cdxgen/releases/download/$version"
+          curl --fail --location --silent --show-error "$base/$asset" --output "$asset"
+          curl --fail --location --silent --show-error "$base/$asset.sha256" --output "$asset.sha256"
+          sha256sum --check "$asset.sha256"
+          chmod 0755 "$asset"
+          "./$asset" --version
+          echo "$RUNNER_TEMP/$asset" > "$RUNNER_TEMP/cdxgen-path.txt"
 
       - name: Generate post-build Android APK SBOM
         env:
@@ -76,7 +81,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/mindquest-apk-sbom"
-          cdxgen -t android --lifecycle post-build -o "$RUNNER_TEMP/mindquest-apk-sbom/bom.cdx.json" "$APK_PATH"
+          CDXGEN="$(cat "$RUNNER_TEMP/cdxgen-path.txt")"
+          "$CDXGEN" -t android --lifecycle post-build -o "$RUNNER_TEMP/mindquest-apk-sbom/bom.cdx.json" "$APK_PATH"
           test -s "$RUNNER_TEMP/mindquest-apk-sbom/bom.cdx.json"
 
       - name: Bind SBOM metadata to exact APK hash and validate CycloneDX structure
@@ -105,7 +111,7 @@ jobs:
             ["mindquest:artifact:package-id", "com.mindquest.app"],
             ["mindquest:artifact:version", "0.1.0"],
             ["mindquest:sbom:scope", "post-build Android APK binary analysis"],
-            ["mindquest:sbom:generator", "CycloneDX cdxgen 13.8.0"]
+            ["mindquest:sbom:generator", "CycloneDX cdxgen 13.9.0"]
           ];
           const names = new Set(props.map(([name]) => name));
           bom.metadata.properties = bom.metadata.properties.filter(p => !names.has(p.name));
@@ -133,7 +139,7 @@ jobs:
             echo "- Package: com.mindquest.app"
             echo "- Version: 0.1.0 (version code 1)"
             echo "- APK SHA-256: $APK_SHA256"
-            echo "- SBOM generator: CycloneDX cdxgen 13.8.0"
+            echo "- SBOM generator: CycloneDX cdxgen 13.9.0 standalone"
             echo "- SBOM scope: post-build Android APK binary analysis"
             echo "- CycloneDX spec version: $(node -p "require('$SBOM').specVersion")"
             echo "- Component count: $(node -p "require('$SBOM').components.length")"
