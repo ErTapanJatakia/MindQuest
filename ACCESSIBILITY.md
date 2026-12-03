@@ -11,7 +11,7 @@ MindQuest aims to provide an inclusive puzzle and trivia experience across suppo
 
 The design and development target is **Web Content Accessibility Guidelines (WCAG) 2.2 Level AA**, where applicable to the bundled web interface. The Android experience also requires platform-level testing with Android accessibility services. A target is not the same as verified conformance.
 
-The W3C WCAG 2.2 Level AA conformance logo links to the official explanation of the conformance requirements. Its display represents the application owner’s conformance declaration; it is not a W3C audit, endorsement, or independent certification. The application owner is responsible for ensuring that the exact version presented as conforming has been evaluated against all applicable WCAG 2.2 Level AA success criteria and conformance requirements, including manual review and assistive-technology testing.
+No WCAG or W3C conformance badge or logo is displayed. MindQuest has a WCAG 2.2 Level AA development target, but the exact release candidate has not been declared conformant. Automated browser checks do not establish conformance; any future conformance claim requires a complete evaluation of the exact version against all applicable success criteria and conformance requirements, including manual review and assistive-technology testing.
 
 ## Accessibility features and design practices
 
@@ -47,4 +47,4 @@ Accessibility feedback is welcome. The project will assess reported barriers, pr
 
 ---
 
-*This is an accessibility commitment and status disclosure, not a certificate of WCAG conformance. A conformance logo must not be interpreted as an audit result unless a valid conformance evaluation supports that claim.*
+*This is an accessibility commitment and status disclosure, not a certificate of WCAG conformance. No conformance logo is displayed. A future conformance claim requires a valid evaluation of the exact release version.*
