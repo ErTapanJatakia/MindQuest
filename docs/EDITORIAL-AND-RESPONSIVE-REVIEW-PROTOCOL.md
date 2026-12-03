@@ -15,7 +15,7 @@ The audit does **not** fetch or assess source pages. It does not establish that 
 - The runtime bank integrity gate checks all 250 enabled stable IDs, 50 questions per region, category quotas (13 Geography, 12 History, 12 Science, 13 Culture), difficulty quotas (15 easy, 20 medium, 15 hard), all five locale records, non-empty explanations and four distinct answer options per locale.
 - The question-cycle gate completes four 15-question rounds for each of the five regions. It requires no duplicate IDs within a round and coverage of all 50 IDs per region before verifying replay starts a fresh cycle. This is browser automation, not a statistical fairness proof for the random-number generator.
 - Static offline security checks and browser request monitoring are complementary. They do not constitute a penetration test, network-layer packet capture, mobile-platform assessment or independent security certification.
-- Android manifest checks are static configuration checks only. Android packaging, physical-device testing, TalkBack verification, signing and store submission remain separate release activities.
+- Android manifest checks are static configuration checks only. Android packaging, platform testing, assistive technology verification, signing and store submission remain separate release activities.
 
 ## Required human review
 
@@ -48,7 +48,7 @@ The browser regression matrix checks Home, Settings and Quiz at seven viewport p
 | Tablet landscape | 1024 × 768 |
 | Desktop | 1366 × 768 |
 
-It checks horizontal document overflow, header brand/action overlap, Settings control bounds, Quiz content bounds and browser page errors. These Chromium viewport simulations are regression coverage, not physical-device certification. Android device validation and assistive-technology checks remain separate manual activities.
+It checks horizontal document overflow, header brand/action overlap, Settings control bounds, Quiz content bounds and browser page errors. These Chromium viewport simulations are regression coverage, not platform certification. Android platform validation and assistive-technology checks remain separate manual activities.
 
 ## Automated accessibility and gameplay integrity gates
 
@@ -56,9 +56,9 @@ The accessibility browser gate verifies launch-dialog focus isolation, destinati
 
 The gameplay integrity gate completes a mixed-answer round using each question's canonical answer key, verifies the expected score against the answer ledger, checks unique stable IDs, prevents progression before an answer, confirms answer controls lock after selection, checks complete answer review, and verifies that replay and settings changes do not retain stale round state.
 
-## Manual accessibility and device acceptance
+## Additional accessibility review
 
-Before release, record separate results for keyboard-only operation, visible focus, screen-reader/TalkBack announcements, text scaling at OS and app levels, high-contrast and forced-colors behaviour on target devices, reduced motion, portrait/landscape layout, airplane-mode gameplay, app restart and local-data recovery. Automated checks and viewport simulation do not establish WCAG conformance or physical-device acceptance.
+Before release, record separate results for keyboard-only operation, visible focus, accessibility technology/assistive technology announcements, text scaling at OS and app levels, high-contrast and forced-colors behaviour in target environments, reduced motion, portrait/landscape layout, airplane-mode gameplay, app restart and local-data recovery. Automated checks and viewport simulation do not establish WCAG conformance or platform acceptance.
 
 ## Release boundary
 
@@ -75,8 +75,8 @@ Large text, reduced motion and high contrast are enabled together during the res
 
 The score-scope regression seeds independent records and checks that best scores remain isolated by question region, category, difficulty and round length. It also verifies that question language remains independent of the score key and that the combined selected preferences survive reload. The automated test checks the current browser persistence implementation; it does not validate recovery from physical storage failure or establish native Android data migration.
 
-\n\n## Application lifecycle and storage-reset regression\n\nThe lifecycle browser gate verifies that interface language, question region, question language, category, difficulty and round length survive reload independently, together with large-text and reduced-motion preferences. It reloads during a partially answered round and requires the app to recover to Home without restoring transient progress or persisting an incomplete best score. It also clears all site data and checks that supported defaults are restored and gameplay remains available. This browser test does not establish native Android process-death behaviour, OS backup/restore behaviour or device-specific WebView storage guarantees.
+\n\n## Application lifecycle and storage-reset regression\n\nThe lifecycle browser gate verifies that interface language, question region, question language, category, difficulty and round length survive reload independently, together with large-text and reduced-motion preferences. It reloads during a partially answered round and requires the app to recover to Home without restoring transient progress or persisting an incomplete best score. It also clears all site data and checks that supported defaults are restored and gameplay remains available. This browser test does not establish native Android process-death behaviour, OS backup/restore behaviour or platform-specific WebView storage guarantees.
 
 ## Application lifecycle and storage-reset regression
 
-The lifecycle browser gate verifies that interface language, question region, question language, category, difficulty and round length survive reload independently, together with large-text and reduced-motion preferences. It reloads during a partially answered round and requires the app to recover to Home without restoring transient progress or persisting an incomplete best score. It also clears all site data and checks that supported defaults are restored and gameplay remains available. This browser test does not establish native Android process-death behaviour, OS backup/restore behaviour or device-specific WebView storage guarantees.
+The lifecycle browser gate verifies that interface language, question region, question language, category, difficulty and round length survive reload independently, together with large-text and reduced-motion preferences. It reloads during a partially answered round and requires the app to recover to Home without restoring transient progress or persisting an incomplete best score. It also clears all site data and checks that supported defaults are restored and gameplay remains available. This browser test does not establish native Android process-death behaviour, OS backup/restore behaviour or platform-specific WebView storage guarantees.
