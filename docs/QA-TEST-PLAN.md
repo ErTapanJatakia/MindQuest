@@ -44,7 +44,7 @@ The GitHub Actions browser suite covers the following automated acceptance areas
 | Runtime security boundary | CSP directives, no remote scripts/styles, no inline event handlers, no dynamic code evaluation, no network APIs in app runtime, staged content excluded | Security boundary regressions fail CI before merge |
 | Gameplay integrity | Exact difficulty quotas for 5/10/15 rounds, result focus/review completeness and 50-question cycle exhaustion in each of the five current regions | No duplicate stable question IDs within a round; all eligible questions are exhausted before a new cycle |
 | View focus and inactive-view isolation | Home, Settings, Help, Privacy, Accessibility, Quiz and Results navigation, heading focus, completed-round transitions and replay | Exactly one view is active; inactive views expose no visible tab-reachable controls; destination context receives focus |
-| Android WebView/lifecycle source | Static checks for local-only navigation, restrictive WebView settings, API 23/24+ callbacks, lifecycle cleanup, API 30/33 platform-type isolation, API 35+ insets and pinned build metadata | Source/configuration regressions fail CI; this is not Kotlin compilation, APK inspection or device validation |
+| Android WebView/lifecycle source | Static checks for local-only navigation, restrictive WebView settings, API 23/24+ callbacks, lifecycle cleanup, API 30/33 platform-type isolation, API 35+ insets and pinned build metadata | Source/configuration regressions fail CI; this is not Kotlin compilation, APK inspection or platform validation |
 
 The test suite must retain strict assertions. If an assertion fails, investigate the product behavior; do not delete or loosen the assertion to obtain a green workflow.
 
@@ -145,7 +145,7 @@ Use [Release readiness and manual QA](RELEASE-READINESS-AND-MANUAL-QA.md) to rec
 
 ## Keyboard focus order and inactive-view isolation
 
-The `test:focus-order` browser gate verifies that exactly one application view is active during navigation through Home, Settings, Help, Privacy, Accessibility, Quiz and Results. It checks that inactive views are hidden and expose no visible tab-reachable controls, that each destination view has a programmatically focusable heading, and that focus is moved to that heading after navigation. It also completes a configured round, checks focus restoration between questions, validates Results and answer review, and verifies replay navigation. This is DOM/browser regression coverage; it does not replace keyboard-only testing on target devices, accessibility technology/assistive technology testing, assistive-input testing or a WCAG conformance evaluation.
+The `test:focus-order` browser gate verifies that exactly one application view is active during navigation through Home, Settings, Help, Privacy, Accessibility, Quiz and Results. It checks that inactive views are hidden and expose no visible tab-reachable controls, that each destination view has a programmatically focusable heading, and that focus is moved to that heading after navigation. It also completes a configured round, checks focus restoration between questions, validates Results and answer review, and verifies replay navigation. This is DOM/browser regression coverage; it does not replace keyboard-only testing in target environments, accessibility technology/assistive technology testing, assistive-input testing or a WCAG conformance evaluation.
 
 ---
 
@@ -228,7 +228,7 @@ The README command catalogue, package scripts, CI workflow and QA documentation 
 
 Gate 1 automated browser/content/static validation is complete. Gate 2 is now active. The current five-region/five-locale regression coverage is documented in the [Gate 2 execution log](GATE-2-EXECUTION-LOG.md) and [release-readiness protocol](RELEASE-READINESS-AND-MANUAL-QA.md). Historical three-region and three-locale limitations in earlier sections are superseded by the five-region addenda and merged PRs #34–#63.
 
-The manually dispatched Android validation workflow remains gated by the required `feature_scope_complete=true` input. Its candidate-package inspection is being hardened to verify package identity/version, absence of manifest permissions, required offline assets and APK SHA-256. No Android build is triggered by this documentation/CI-preparation batch. Physical installation, orientation/inset checks, process-death and restart recovery, airplane-mode operation, assistive technology and assistive-input remain open until tested on a target environment.
+The manually dispatched Android validation workflow remains gated by the required `feature_scope_complete=true` input. Its candidate-package inspection is being hardened to verify package identity/version, absence of manifest permissions, required offline assets and APK SHA-256. No Android build is triggered by this documentation/CI-preparation batch. installation, orientation/inset checks, process-death and restart recovery, airplane-mode operation, assistive technology and assistive-input remain open until tested on a target environment.
 
 Do not infer native Android acceptance from Playwright, source audits or a successful debug APK build. Do not claim WCAG 2.2 AA conformance, assistive technology certification, penetration-test completion or store approval.
 
