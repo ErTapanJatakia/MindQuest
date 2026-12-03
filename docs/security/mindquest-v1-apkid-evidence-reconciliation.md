@@ -63,3 +63,10 @@ The APKiD JSON output includes `rules_sha256` equal to `e3b0c442...`, the SHA-25
 - No APKiD result is treated as a malware verdict.
 
 This reconciliation does not modify application source, the signed APK, its package identity, or its signing certificate.
+
+## References
+
+- APKiD upstream DEX YARA rule and `yara_undetected_dex` condition: https://github.com/rednaga/APKiD/blob/master/apkid/rules/dex/common.yara
+- APKiD upstream issue documenting the same class of DEX/YARA-module warning: https://github.com/rednaga/APKiD/issues/338
+- Public port identifying the APKiD 3.2.0 `apk/protectors.yara#andres` raw-resource-occurrence heuristic: https://git.sim1222.com/sim1222-mirror/Detect-It-Easy/commit/0eef3b6c087e2434324207efb7ef9404e8a0db02
+- Android resource packaging and path-shortening background: https://chromium.googlesource.com/chromium/src/+/HEAD/build/android/docs/life_of_a_resource.md
