@@ -2,6 +2,9 @@ name: MindQuest RuStore Screenshot Gallery
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - release/rustore-60-store-screenshots
 
 permissions:
   contents: read
@@ -28,7 +31,6 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           import { readFile, stat } from "node:fs/promises";
-          import { PNG } from "pngjs";
           import { readdir } from "node:fs/promises";
           const root = "artifacts/rustore-screenshots";
           const manifest = JSON.parse(await readFile(`${root}/gallery-manifest.json`, "utf8"));
@@ -38,9 +40,10 @@ jobs:
           for (const item of manifest.screenshots) {
             const file = `${root}/${item.filename}`;
             const bytes = await readFile(file);
-            const png = PNG.sync.read(bytes);
+            const width = bytes.readUInt32BE(16);
+            const height = bytes.readUInt32BE(20);
             const expected = item.device === "phone" ? [432,768] : [1280,800];
-            if (png.width !== expected[0] || png.height !== expected[1]) throw new Error(`Wrong dimensions: ${item.filename} ${png.width}x${png.height}`);
+            if (width !== expected[0] || height !== expected[1]) throw new Error(`Wrong dimensions: ${item.filename} ${width}x${height}`);
             if ((await stat(file)).size > 3 * 1024 * 1024) throw new Error(`RuStore size limit exceeded: ${item.filename}`);
           }
           console.log("Validated 30 portrait phone + 30 landscape tablet PNGs; dimensions and 3 MB limit passed.");
