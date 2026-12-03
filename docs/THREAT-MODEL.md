@@ -20,18 +20,18 @@ Player/device owner and Android OS; bundled HTML/CSS/JS and question-bank data; 
 | Web-to-native escalation | No JS/native bridge | Inspect exact APK and runtime |
 | Permission exposure | Manifest declares no runtime permissions | Verify merged manifest/package permissions |
 | Cleartext transport | usesCleartextTraffic=false | Verify final manifest/network behavior |
-| Local score/preference corruption | Storage resilience tests | Physical-device persistence/recovery |
+| Local score/preference corruption | Storage resilience tests | platform persistence/recovery |
 | Malicious dependency | Pinned toolchain, inventory, OSV/Trivy | Review actual findings and lockfile graph |
 | Workflow supply-chain compromise | Pinned action SHAs and least-privilege permissions | Recheck workflows/actions |
 | Signing-key theft | No signing material in repository | Verify actual secret/access configuration |
 | Tampered APK | Planned digest/signature verification | Production signing and RuStore artifact verification |
-| Accessibility regression | Browser accessibility suite | TalkBack/switch access on device |
+| Accessibility regression | Browser accessibility suite | assistive technology/assistive input in the target environment |
 
 ## Secure design requirements
 Preserve offline-first operation, least privilege, input validation, restrictive WebView navigation, minimal permissions, safe local persistence, dependency review and release provenance.
 
 ## Verification limitations
-Static source audits do not prove native runtime behavior. Browser tests do not prove Android framework behavior. Scanner workflow success does not mean zero findings. Exact-main APK, dynamic APK testing, physical-device acceptance and production signing remain separate gates.
+Static source audits do not prove native runtime behavior. Browser tests do not prove Android framework behavior. Scanner workflow success does not mean zero findings. Exact-main APK, dynamic APK testing, platform acceptance and production signing remain separate gates.
 
 
 ## WebView JavaScript risk disposition (2026-11-30)
