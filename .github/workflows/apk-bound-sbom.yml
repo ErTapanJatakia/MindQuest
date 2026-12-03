@@ -80,7 +80,7 @@ jobs:
             exit 1
           fi
           chmod 0755 "$asset"
-          "./$asset" --version
+          "./$asset" --help >/dev/null
           echo "$RUNNER_TEMP/$asset" > "$RUNNER_TEMP/blint-path.txt"
 
       - name: Generate deep post-build Android APK SBOM
