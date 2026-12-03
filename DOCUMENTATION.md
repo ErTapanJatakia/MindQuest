@@ -8,7 +8,7 @@ MindQuest is a proprietary, free-to-use, offline-first multilingual Android puzz
 - [README](README.md) — product overview, supported locales and engineering validation.
 - [User guide](docs/USER-GUIDE.md) — gameplay, languages and settings.
 - [Privacy Policy](PRIVACY-POLICY.md) and [Accessibility Statement](ACCESSIBILITY.md).
-- [Android implementation](docs/ANDROID-IMPLEMENTATION.md), [device acceptance](docs/ANDROID-DEVICE-ACCEPTANCE.md), [RuStore submission requirements](docs/RUSTORE-SUBMISSION-REQUIREMENTS.md), [QA checklist](QA-CHECKLIST.md), [app test strategy](docs/APP-TEST-STRATEGY.md), [content/localization QA](docs/CONTENT-LOCALIZATION-QA.md), [accessibility review](docs/ACCESSIBILITY-REVIEW.md).
+- [Android implementation](docs/ANDROID-IMPLEMENTATION.md), [platform validation](docs/ANDROID-platform-validation.md), [RuStore submission requirements](docs/RUSTORE-SUBMISSION-REQUIREMENTS.md), [app test strategy](docs/APP-TEST-STRATEGY.md), [content/localization QA](docs/CONTENT-LOCALIZATION-QA.md), [accessibility review](docs/ACCESSIBILITY-REVIEW.md).
 
 - [JestBox documentation portability map](docs/REFERENCE-DOCUMENTATION-PORTABILITY-MAP.md) — source-document families reviewed and MindQuest equivalents.
 
@@ -28,6 +28,6 @@ MindQuest is a proprietary, free-to-use, offline-first multilingual Android puzz
 - [Build and test](docs/BUILD-AND-TEST-INSTRUCTIONS.md), [coding standards](docs/CODING-STANDARDS.md), [repository QA](docs/REPOSITORY-QA-POLICY.md), [automation architecture](docs/REPOSITORY-AUTOMATION-ARCHITECTURE.md), [regression review](docs/REGRESSION-TEST-REVIEW.md), [documentation maintenance](docs/DOCUMENTATION-MAINTENANCE.md).
 
 ## Evidence discipline
-A successful workflow proves execution for its exact commit, not zero findings, APK runtime correctness, device acceptance or release approval. Every status must be supported by direct evidence and identify pending/unverified states.
+A successful workflow proves execution for its exact commit, not zero findings, APK runtime correctness or release approval. Every status must be supported by direct evidence and identify pending/unverified states.
 
 **Programme notice:** MindQuest remains proprietary under All Rights Reserved. OpenSSF material is used for internal control mapping and gap assessment only. It is not a formal OSPS Baseline attestation or Best Practices Badge award.
