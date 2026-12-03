@@ -63,6 +63,11 @@ jobs:
           echo "apk_sha256=$actual" >> "$GITHUB_OUTPUT"
           echo "Verified frozen candidate SHA-256: $actual"
 
+      - name: Check out hash-locked scanner requirements
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
