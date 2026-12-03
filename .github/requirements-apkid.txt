@@ -1,0 +1,6 @@
+# APKiD 3.2.0 and its sole runtime dependency, locked to PyPI wheel SHA-256 digests.
+# The workflow uses CPython 3.12 on ubuntu-24.04 (x86_64) and --only-binary=:all:.
+apkid==3.2.0 \
+    --hash=sha256:15654527ff9e1783ea3ac78e93e0b59e67fd411b735de9e3b7839f3e622ac9c3
+yara-python-dex==1.1.0 \
+    --hash=sha256:adb6af066d99e83be69d16eb9eab8d0c6dc869842b89fdd66607d83c141bc091
