@@ -1,0 +1,165 @@
+name: MindQuest Independent DEX Structural Validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_run_id:
+        description: "GitHub Actions run ID containing the signed MindQuest release candidate"
+        required: true
+        type: string
+      expected_apk_sha256_b64:
+        description: "Base64-encoded expected SHA-256 of the frozen V1 candidate"
+        required: true
+        type: string
+      source_commit_b64:
+        description: "Base64-encoded source commit used to build the signed candidate"
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  dex-validation:
+    name: Parse DEX files from the exact signed V1 candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      RELEASE_RUN_ID: ${{ inputs.release_run_id }}
+      EXPECTED_APK_SHA256_B64: ${{ inputs.expected_apk_sha256_b64 }}
+      SOURCE_COMMIT_B64: ${{ inputs.source_commit_b64 }}
+    steps:
+      - name: Validate candidate workflow run identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected_commit="$(printf '%s' "$SOURCE_COMMIT_B64" | base64 --decode)"
+          if ! [[ "$expected_commit" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Invalid source commit."
+            exit 1
+          fi
+          run_json="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RELEASE_RUN_ID")"
+          actual_commit="$(jq -r '.head_sha' <<<"$run_json")"
+          event="$(jq -r '.event' <<<"$run_json")"
+          conclusion="$(jq -r '.conclusion' <<<"$run_json")"
+          if [ "$event" != "workflow_dispatch" ] || [ "$conclusion" != "success" ]; then
+            echo "Candidate source run must be a successful workflow_dispatch run."
+            exit 1
+          fi
+          if [ "$actual_commit" != "$expected_commit" ]; then
+            echo "Candidate source commit mismatch."
+            echo "Expected: $expected_commit"
+            echo "Actual:   $actual_commit"
+            exit 1
+          fi
+          echo "Verified candidate run $RELEASE_RUN_ID at $actual_commit"
+
+      - name: Download frozen signed release candidate
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: mindquest-v1-signed-release-candidate
+          repository: ${{ github.repository }}
+          run-id: ${{ env.RELEASE_RUN_ID }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/mindquest-candidate
+
+      - name: Verify immutable APK SHA-256
+        id: candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t apks < <(find "$RUNNER_TEMP/mindquest-candidate" -type f -name '*.apk' -print)
+          if [ "${#apks[@]}" -ne 1 ]; then
+            echo "Expected exactly one APK; found ${#apks[@]}."
+            exit 1
+          fi
+          apk="${apks[0]}"
+          actual="$(sha256sum "$apk" | cut -d ' ' -f 1)"
+          expected="$(printf '%s' "$EXPECTED_APK_SHA256_B64" | base64 --decode)"
+          if ! [[ "$expected" =~ ^[0-9a-f]{64}$ ]] || [ "$actual" != "$expected" ]; then
+            echo "Candidate SHA-256 mismatch."
+            echo "Expected: $expected"
+            echo "Actual:   $actual"
+            exit 1
+          fi
+          echo "apk_path=$apk" >> "$GITHUB_OUTPUT"
+          echo "apk_sha256=$actual" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+        with:
+          packages: 'platform-tools'
+
+      - name: Install pinned Android build-tools
+        run: sdkmanager "build-tools;35.0.0"
+
+      - name: Extract and independently parse every DEX file
+        env:
+          APK_PATH: ${{ steps.candidate.outputs.apk_path }}
+          APK_SHA256: ${{ steps.candidate.outputs.apk_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/mindquest-dex-validation"
+          extracted="$RUNNER_TEMP/mindquest-dex-files"
+          dexdump="$ANDROID_HOME/build-tools/35.0.0/dexdump"
+          mkdir -p "$out" "$extracted"
+          test -x "$dexdump"
+          unzip -q "$APK_PATH" 'classes*.dex' -d "$extracted"
+          mapfile -t dex_files < <(find "$extracted" -type f -name 'classes*.dex' -print | sort -V)
+          if [ "${#dex_files[@]}" -eq 0 ]; then
+            echo "No DEX files found in candidate APK."
+            exit 1
+          fi
+          {
+            echo "# MindQuest V1 independent DEX structural validation"
+            echo
+            echo "- Candidate run: $RELEASE_RUN_ID"
+            echo "- Source commit: $(printf '%s' "$SOURCE_COMMIT_B64" | base64 --decode)"
+            echo "- APK SHA-256: $APK_SHA256"
+            echo "- Parser: Android SDK Build Tools 35.0.0 dexdump"
+            echo "- Scope: DEX format/header parsing and bytecode disassembly"
+            echo "- DEX files discovered: ${#dex_files[@]}"
+            echo
+          } > "$out/EVIDENCE.md"
+          for dex in "${dex_files[@]}"; do
+            name="$(basename "$dex")"
+            magic="$(od -An -tx1 -N8 "$dex" | tr -d ' \n')"
+            case "$magic" in
+              6465780a*) ;;
+              *)
+                echo "Unexpected DEX magic in $name: $magic"
+                exit 1
+                ;;
+            esac
+            sha="$(sha256sum "$dex" | cut -d ' ' -f 1)"
+            report="$out/$name.dexdump.txt"
+            "$dexdump" -f -h "$dex" > "$report"
+            test -s "$report"
+            if ! grep -q 'DEX' "$report"; then
+              echo "DEX parser output did not contain expected format metadata for $name."
+              exit 1
+            fi
+            {
+              echo "## $name"
+              echo
+              echo "- DEX SHA-256: $sha"
+              echo "- DEX magic: $magic"
+              echo "- Parser exit: success"
+              echo "- Parsed output: $name.dexdump.txt"
+              echo
+            } >> "$out/EVIDENCE.md"
+          done
+          echo "All ${#dex_files[@]} DEX file(s) parsed successfully."
+
+      - name: Upload independent DEX evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: mindquest-v1-independent-dex-validation
+          path: ${{ runner.temp }}/mindquest-dex-validation/
+          if-no-files-found: warn
+          retention-days: 30
