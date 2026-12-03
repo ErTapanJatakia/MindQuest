@@ -1,9 +1,6 @@
 name: MindQuest APK-Bound CycloneDX SBOM
 
 on:
-  pull_request:
-    paths:
-      - ".github/workflows/apk-bound-sbom.yml"
   workflow_dispatch:
     inputs:
       release_run_id:
