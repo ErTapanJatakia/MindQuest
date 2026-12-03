@@ -17,7 +17,7 @@ MindQuest is proprietary and offline-first. Game content/assets are bundled loca
 | G3 Dependencies inventoried/scanned | Gradle inventory; OSV, Trivy and source SBOM | Source SBOM is not APK-bound |
 | G4 Vulnerabilities can be reported | SECURITY.md private contact | Response SLA/private reporting feature need verification |
 | G5 Releases are controlled | Manual-only Android validation; signing/release require separate approval | Exact-main build, signing and RuStore checks pending |
-| G6 Privacy/accessibility risks addressed | Privacy Policy, Accessibility Statement and regression tests | Physical Android/TalkBack checks pending |
+| G6 Privacy/accessibility risks addressed | Privacy Policy, Accessibility Statement and regression tests | Android platform/assistive technology checks pending |
 
 ## Verification plan
 Run Web Validation on final candidate; review each scanner's findings; inspect dependency inventory/SBOM; build exact-main APK; inspect identity, permissions, exported components, assets and signing; perform emulator/physical tests including offline/accessibility; complete store disclosure review.
