@@ -1,0 +1,248 @@
+name: MindQuest APK-Bound CycloneDX SBOM
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/apk-bound-sbom.yml"
+  workflow_dispatch:
+    inputs:
+      release_run_id:
+        description: "GitHub Actions run ID containing the signed MindQuest release candidate"
+        required: true
+        type: string
+        default: "46992361466"
+      expected_apk_sha256_b64:
+        description: "Base64-encoded expected SHA-256 of the frozen V1 candidate"
+        required: true
+        type: string
+        default: "ZDAxMTE4MDk1YTk4ZjAwODg5NjlhOGU2MzRlNTI2YzM0NmI4OTNkMWRmYjU0YjQ3YzY2YmY2MmM4NGRmNDgxYg=="
+      source_commit_b64:
+        description: "Base64-encoded source commit used to build the signed candidate"
+        required: true
+        type: string
+        default: "ODNlMmIzOTBjZDUxZmQ1ZDNkNjg0YTY1MGRhOTY2YzZjMDRiZmJkNw=="
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  apk-bound-sbom:
+    name: Generate CycloneDX SBOM from exact signed APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      RELEASE_RUN_ID: ${{ inputs.release_run_id || '46992361466' }}
+      EXPECTED_APK_SHA256_B64: ${{ inputs.expected_apk_sha256_b64 || 'ZDAxMTE4MDk1YTk4ZjAwODg5NjlhOGU2MzRlNTI2YzM0NmI4OTNkMWRmYjU0YjQ3YzY2YmY2MmM4NGRmNDgxYg==' }}
+      SOURCE_COMMIT_B64: ${{ inputs.source_commit_b64 || 'ODNlMmIzOTBjZDUxZmQ1ZDNkNjg0YTY1MGRhOTY2YzZjMDRiZmJkNw==' }}
+    steps:
+      - name: Resolve exact candidate source commit
+        id: resolve-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_commit="$(printf '%s' "$SOURCE_COMMIT_B64" | base64 --decode)"
+          if ! [[ "$source_commit" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Invalid candidate source commit."
+            exit 1
+          fi
+          echo "source_commit=$source_commit" >> "$GITHUB_OUTPUT"
+
+      - name: Download frozen signed release candidate
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: mindquest-v1-signed-release-candidate
+          repository: ${{ github.repository }}
+          run-id: ${{ env.RELEASE_RUN_ID }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/mindquest-candidate
+
+      - name: Check out exact candidate source commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ steps.resolve-source.outputs.source_commit }}
+          path: source
+
+      - name: Verify exact APK identity
+        id: candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t apks < <(find "$RUNNER_TEMP/mindquest-candidate" -type f -name '*.apk' -print)
+          if [ "${#apks[@]}" -ne 1 ]; then
+            echo "Expected exactly one APK in the signed release artifact; found ${#apks[@]}."
+            exit 1
+          fi
+          apk="${apks[0]}"
+          actual="$(sha256sum "$apk" | cut -d ' ' -f 1)"
+          expected="$(printf '%s' "$EXPECTED_APK_SHA256_B64" | base64 --decode)"
+          if [ "$actual" != "$expected" ]; then
+            echo "Candidate SHA-256 mismatch."
+            echo "Expected: $expected"
+            echo "Actual:   $actual"
+            exit 1
+          fi
+          echo "apk_path=$apk" >> "$GITHUB_OUTPUT"
+          echo "apk_sha256=$actual" >> "$GITHUB_OUTPUT"
+
+      - name: Resolve exact release runtime dependency set from candidate lockfile
+        id: runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          lockfile="source/android/app/gradle.lockfile"
+          test -s "$lockfile"
+          awk -F= 'NF == 2 && $2 ~ /(^|,)releaseRuntimeClasspath(,|$)/ { print $1 }' "$lockfile" | sort -u > "$RUNNER_TEMP/mindquest-release-runtime-dependencies.txt"
+          cat > "$RUNNER_TEMP/mindquest-release-runtime-expected.txt" <<'EOF'
+          org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+          org.jetbrains:annotations:13.0
+          EOF
+          diff -u "$RUNNER_TEMP/mindquest-release-runtime-expected.txt" "$RUNNER_TEMP/mindquest-release-runtime-dependencies.txt"
+          echo "runtime_dependency_count=2" >> "$GITHUB_OUTPUT"
+          echo "Verified releaseRuntimeClasspath dependencies:"
+          cat "$RUNNER_TEMP/mindquest-release-runtime-dependencies.txt"
+
+      - name: Download and verify pinned OWASP blint binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          version="v4.0.1"
+          asset="blint-linux-amd64"
+          base="https://github.com/owasp-dep-scan/blint/releases/download/$version"
+          curl --fail --location --silent --show-error "$base/$asset" --output "$asset"
+          curl --fail --location --silent --show-error "$base/$asset.sha256" --output "$asset.sha256"
+          expected="$(awk 'NR == 1 { print $1 }' "$asset.sha256")"
+          actual="$(sha256sum "$asset" | cut -d ' ' -f 1)"
+          test -n "$expected"
+          if [ "$actual" != "$expected" ]; then
+            echo "blint binary checksum mismatch."
+            echo "Expected: $expected"
+            echo "Actual:   $actual"
+            exit 1
+          fi
+          chmod 0755 "$asset"
+          "./$asset" --help >/dev/null
+          echo "$RUNNER_TEMP/$asset" > "$RUNNER_TEMP/blint-path.txt"
+
+      - name: Generate deep post-build Android APK SBOM
+        env:
+          APK_PATH: ${{ steps.candidate.outputs.apk_path }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/mindquest-apk-sbom"
+          BLINT="$(cat "$RUNNER_TEMP/blint-path.txt")"
+          "$BLINT" sbom -i "$APK_PATH" -o "$RUNNER_TEMP/mindquest-apk-sbom/bom.cdx.json" --deep
+          test -s "$RUNNER_TEMP/mindquest-apk-sbom/bom.cdx.json"
+
+      - name: Bind SBOM to APK hash and reconcile release runtime dependencies
+        env:
+          APK_SHA256: ${{ steps.candidate.outputs.apk_sha256 }}
+          APK_RUN_ID: ${{ env.RELEASE_RUN_ID }}
+          SOURCE_COMMIT: ${{ steps.resolve-source.outputs.source_commit }}
+        run: |
+          set -euo pipefail
+          export RUNTIME_DEPS_FILE="$RUNNER_TEMP/mindquest-release-runtime-dependencies.txt"
+          node <<'NODE'
+          const fs = require("node:fs");
+          const path = process.env.RUNNER_TEMP + "/mindquest-apk-sbom/bom.cdx.json";
+          const bom = JSON.parse(fs.readFileSync(path, "utf8"));
+          if (bom.bomFormat !== "CycloneDX") throw new Error("Output is not CycloneDX.");
+          if (!bom.specVersion) throw new Error("CycloneDX specVersion is missing.");
+          if (!Array.isArray(bom.components)) throw new Error("CycloneDX components array is missing.");
+          bom.metadata ||= {};
+          bom.metadata.component ||= { type: "application", name: "MindQuest", version: "0.1.0" };
+          const root = bom.metadata.component;
+          root.hashes ||= [];
+          root.hashes = root.hashes.filter(h => h.alg !== "SHA-256");
+          root.hashes.push({ alg: "SHA-256", content: process.env.APK_SHA256 });
+          const deps = fs.readFileSync(process.env.RUNTIME_DEPS_FILE, "utf8").trim().split(/\r?\n/).filter(Boolean);
+          const depRefs = [];
+          for (const coordinate of deps) {
+            const [group, name, version] = coordinate.split(":");
+            if (!group || !name || !version) throw new Error("Invalid Gradle lock coordinate: " + coordinate);
+            const purl = "pkg:maven/" + group + "/" + name + "@" + version;
+            depRefs.push(purl);
+            if (!bom.components.some(c => c["bom-ref"] === purl || c.purl === purl)) {
+              bom.components.push({
+                type: "library",
+                "bom-ref": purl,
+                group,
+                name,
+                version,
+                scope: "required",
+                purl,
+                properties: [
+                  { name: "mindquest:dependency:source", value: "android/app/gradle.lockfile" },
+                  { name: "mindquest:dependency:configuration", value: "releaseRuntimeClasspath" },
+                  { name: "mindquest:dependency:source-commit", value: process.env.SOURCE_COMMIT }
+                ]
+              });
+            }
+          }
+          const appRef = root["bom-ref"] || root.purl;
+          if (!appRef) throw new Error("Application BOM reference is missing.");
+          bom.dependencies ||= [];
+          let appDependency = bom.dependencies.find(d => d.ref === appRef);
+          if (!appDependency) {
+            appDependency = { ref: appRef, dependsOn: [] };
+            bom.dependencies.push(appDependency);
+          }
+          appDependency.dependsOn = [...new Set([...(appDependency.dependsOn || []), ...depRefs])];
+          bom.metadata.properties ||= [];
+          const props = [
+            ["mindquest:artifact:sha256", process.env.APK_SHA256],
+            ["mindquest:artifact:workflow-run-id", process.env.APK_RUN_ID],
+            ["mindquest:artifact:source-commit", process.env.SOURCE_COMMIT],
+            ["mindquest:artifact:package-id", "com.mindquest.app"],
+            ["mindquest:artifact:version", "0.1.0"],
+            ["mindquest:sbom:scope", "post-build APK binary analysis reconciled with releaseRuntimeClasspath"],
+            ["mindquest:sbom:generator", "OWASP blint 4.0.1"]
+          ];
+          const names = new Set(props.map(([name]) => name));
+          bom.metadata.properties = bom.metadata.properties.filter(p => !names.has(p.name));
+          for (const [name, value] of props) bom.metadata.properties.push({ name, value });
+          fs.writeFileSync(path, JSON.stringify(bom, null, 2) + "\n");
+          console.log(JSON.stringify({
+            specVersion: bom.specVersion,
+            components: bom.components.length,
+            runtimeDependencies: depRefs,
+            rootComponent: root.name,
+            apkSha256: process.env.APK_SHA256
+          }, null, 2));
+          NODE
+          node -e 'const b=require(process.env.RUNNER_TEMP + "/mindquest-apk-sbom/bom.cdx.json"); if(b.bomFormat!=="CycloneDX" || !b.metadata.component.hashes.some(h=>h.alg==="SHA-256" && h.content===process.env.APK_SHA256)) process.exit(1);'
+
+      - name: Record SBOM and APK checksums
+        env:
+          APK_SHA256: ${{ steps.candidate.outputs.apk_sha256 }}
+          SOURCE_COMMIT: ${{ steps.resolve-source.outputs.source_commit }}
+        run: |
+          set -euo pipefail
+          SBOM="$RUNNER_TEMP/mindquest-apk-sbom/bom.cdx.json"
+          {
+            echo "# MindQuest V1 APK-bound SBOM evidence"
+            echo
+            echo "- Candidate workflow run: $RELEASE_RUN_ID"
+            echo "- Candidate source commit: $SOURCE_COMMIT"
+            echo "- Package: com.mindquest.app"
+            echo "- Version: 0.1.0 (version code 1)"
+            echo "- APK SHA-256: $APK_SHA256"
+            echo "- SBOM generator: OWASP blint 4.0.1"
+            echo "- SBOM scope: post-build Android APK binary analysis reconciled with releaseRuntimeClasspath"
+            echo "- Release runtime dependencies:"
+            sed 's/^/  - /' "$RUNNER_TEMP/mindquest-release-runtime-dependencies.txt"
+            echo "- CycloneDX spec version: $(node -p "require('$SBOM').specVersion")"
+            echo "- Component count: $(node -p "require('$SBOM').components.length")"
+            echo "- SBOM SHA-256: $(sha256sum "$SBOM" | cut -d ' ' -f 1)"
+            echo
+            echo "This hybrid inventory combines post-build DEX evidence with the exact candidate source commit's releaseRuntimeClasspath lockfile. It is bound to the APK SHA-256 above; review the raw callgraph and source dependency scope."
+          } > "$RUNNER_TEMP/mindquest-apk-sbom/EVIDENCE.md"
+
+      - name: Upload APK-bound SBOM and evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: mindquest-v1-apk-bound-sbom
+          path: ${{ runner.temp }}/mindquest-apk-sbom/
+          if-no-files-found: error
+          retention-days: 30
