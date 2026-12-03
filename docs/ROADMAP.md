@@ -9,7 +9,7 @@ The current `main` includes PR [#120](https://github.com/ErTapanJatakia/MindQues
 - The Android build configuration and Kotlin compilerOptions remediation represented by that candidate are now merged to main through #116 and #118. No new Android Release Validation run has been performed against the exact post-merge main SHA.
 - The current source-level WebView boundary permits only the bundled `file:///android_asset/index.html` entry point, disables remote debugging, content access, file-origin cross-file access, universal file access, popups and mixed content, and exposes no JavaScript-to-native bridge. PR #120 removes the runtime inline style mutations, moves theme palettes and progress widths into stylesheet rules, and removes `unsafe-inline` from CSP `style-src`. Its exact-head browser, gameplay, locale, persistence, accessibility, responsive, storage, Android-boundary and security checks passed. Post-merge Web Validation [run 45330680225](https://github.com/ErTapanJatakia/MindQuest/actions/runs/45330680225) and Security Assurance [run 45330680235](https://github.com/ErTapanJatakia/MindQuest/actions/runs/45330680235) also completed successfully on the merged `main` commit. This is a source-policy hardening result, not proof of complete security assurance.
 - The current source CycloneDX inventory is not an APK/runtime SBOM and does not establish complete Gradle dependency coverage. The Android dependency inventory workflow generates candidate SHA-256 metadata from the same resolver; those generated values are not independent publisher authentication. Full configuration-resolution coverage and independent publisher checksum/signature verification remain open.
-- Physical-device functional/offline/lifecycle acceptance and TalkBack/screen-reader/switch-access acceptance remain owner-level checks. Branch-protection and intentional public contact-disclosure decisions also remain open. No production signing, deployment, release publication or store submission is authorized.
+- platform functional/offline/lifecycle acceptance and assistive technology/accessibility technology/assistive-input acceptance remain owner-level checks. Branch-protection and intentional public contact-disclosure decisions also remain open. No production signing, deployment, release publication or store submission is authorized.
 
 These automated results are evidence that configured checks passed; they are not proof of zero vulnerabilities, complete security assurance, WCAG 2.2 AA conformance, or release readiness.
 
@@ -17,7 +17,7 @@ These automated results are evidence that configured checks passed; they are not
 
 The latest application/toolchain commit on `main` is `8310d670af4c9041144c1c3d81d4a5e42fab5ebe` (PR #113). PR #114 was a documentation-only reconciliation merged as `17b5a6073a2ad3ff1d76efe0b04a0fa21f3402f6`; its post-merge Security Assurance [45133096884](https://github.com/ErTapanJatakia/MindQuest/actions/runs/45133096884) passed all eight jobs and Web Validation [45133096812](https://github.com/ErTapanJatakia/MindQuest/actions/runs/45133096812) passed all 41 steps. PR #113 exact-head Web Validation [45127168946](https://github.com/ErTapanJatakia/MindQuest/actions/runs/45127168946) passed all 41 steps; Security Assurance [45127169139](https://github.com/ErTapanJatakia/MindQuest/actions/runs/45127169139) and Dependency Review [45127169048](https://github.com/ErTapanJatakia/MindQuest/actions/runs/45127169048) passed. Post-merge mainline Web Validation [45128635330](https://github.com/ErTapanJatakia/MindQuest/actions/runs/45128635330) passed all 41 steps; Security Assurance [45128635208](https://github.com/ErTapanJatakia/MindQuest/actions/runs/45128635208) passed all eight jobs, including Scorecard 6.2. The Security Assurance Dashboard contains the full scanner/SBOM triage and remaining assurance items.
 
-The product scope is five regions, five interface locales and five question locales: 250 stable IDs and 1,250 localized records. Routine browser/content/static/security CI is active. Android package validation remains manually gated by `feature_scope_complete=true`; no current Gate 2 APK has been assembled, signed, deployed or submitted. Physical-device and assistive-technology acceptance remain owner-performed.
+The product scope is five regions, five interface locales and five question locales: 250 stable IDs and 1,250 localized records. Routine browser/content/static/security CI is active. Android package validation remains manually gated by `feature_scope_complete=true`; no current Gate 2 APK has been assembled, signed, deployed or submitted. platform and assistive-technology acceptance remain owner-performed.
 
 Security work remains open for complete tracked-file review, independent Gradle publisher checksum/signature verification and configuration-resolution coverage, APK-level SBOM reconciliation, WebView/CSP hardening assessment, and owner-level branch-protection/contact-disclosure decisions. PR #111's API 23–32 helper isolation and PR #113's Gradle 8.9 wrapper JVM-default restoration are merged, but Kotlin compilation and API 23–32 runtime acceptance remain deferred to the gated Android validation. The Gradle verification candidate remains untrusted and unenforced.
 
@@ -31,7 +31,7 @@ Open toolchain upgrades PR #95 (Kotlin 2.4.21), PR #97 (AGP 9.5.2) and PR #106 (
 
 ## Historical Gate 2 verification snapshot — 2026-11-21
 
-PR [#67](https://github.com/ErTapanJatakia/MindQuest/pull/67) merged as `e044efa1bd7171e1c3bb601c87ae2fa9126abb43`; exact-head workflow [#44846742430](https://github.com/ErTapanJatakia/MindQuest/actions/runs/44846742430) passed all 38 substantive validation steps. PR #65 exact-head workflow [#44843574405](https://github.com/ErTapanJatakia/MindQuest/actions/runs/44843574405) also passed all 38 steps. A post-merge mainline run for PR #67's merge commit has not yet been observed. Gate 2 remains open for remaining remote review and gated debug package validation, followed by physical-device, assistive-technology, native lifecycle and offline acceptance. No APK was produced by these CI runs; no production signing or store submission is authorized.
+PR [#67](https://github.com/ErTapanJatakia/MindQuest/pull/67) merged as `e044efa1bd7171e1c3bb601c87ae2fa9126abb43`; exact-head workflow [#44846742430](https://github.com/ErTapanJatakia/MindQuest/actions/runs/44846742430) passed all 38 substantive validation steps. PR #65 exact-head workflow [#44843574405](https://github.com/ErTapanJatakia/MindQuest/actions/runs/44843574405) also passed all 38 steps. A post-merge mainline run for PR #67's merge commit has not yet been observed. Gate 2 remains open for remaining remote review and gated debug package validation, followed by platform, assistive-technology, native lifecycle and offline acceptance. No APK was produced by these CI runs; no production signing or store submission is authorized.
 
 ## Authoritative current status — Gate 2
 
@@ -39,7 +39,7 @@ Gate 1 is complete; Gate 2 is in progress. The authoritative current product sco
 
 The original baseline remains exactly 2,400 min / 40h, with 1,745 min earned, 655 min remaining and 72.71% completion. The current revised remaining plan is 1,135 min (18h55m). See [Gate 2 execution log](GATE-2-EXECUTION-LOG.md) for the current three status tables and native validation plan. Earlier three-region/450-record and 2,395-minute estimates below are historical snapshots superseded by this status and PRs #34–#63.
 
-No current Gate 2 APK has been generated. Physical-device, TalkBack/switch-access, native lifecycle, Android offline/runtime and final package validation remain open. No production signing, deployment or RuStore submission is authorized.
+No current Gate 2 APK has been generated. platform, assistive technology/assistive-input, native lifecycle, Android offline/runtime and final package validation remain open. No production signing, deployment or RuStore submission is authorized.
 
 **Planning baseline:** 2,400 minutes (40 engineering hours). Estimates are working-time estimates, not a calendar delivery promise. Actual effort will be updated as implementation progresses.
 
@@ -58,10 +58,10 @@ Statuses: `Planned` = not started; `In progress` = partial implementation; `Revi
 | 9 | Difficulty progression | 90 | 90 | 0 | Exact easy/medium/hard quotas validated for 5/10/15 rounds in all three regions |
 | 10 | Results screen | 90 | 90 | 0 | Result-heading focus, polite result announcement and complete answer review validated |
 | 11 | Local persistence | 120 | 100 | 20 | Preferences, scoped scores, malformed-data recovery, storage-denial fallback and best-score scope regression tested |
-| 12 | Accessibility | 120 | 120 | 0 | Semantic answer radio group, keyboard navigation, accessible-name/ARIA audits and theme contrast checks; TalkBack remains a manual gate |
-| 13 | Android application shell | 180 | 100 | 80 | Gradle wrapper, debug assembly and APK artifact validated; physical-device retest, signing and release packaging remain |
+| 12 | Accessibility | 120 | 120 | 0 | Semantic answer radio group, keyboard navigation, accessible-name/ARIA audits and theme contrast checks; assistive technology remains a manual gate |
+| 13 | Android application shell | 180 | 100 | 80 | Gradle wrapper, debug assembly and APK artifact validated; platform retest, signing and release packaging remain |
 | 14 | Offline/security hardening | 120 | 120 | 0 | Bundled assets, CSP, no external requests and restricted WebView configuration; physical offline/security verification remains |
-| 15 | Device compatibility | 180 | 65 | 115 | Eight portrait/landscape viewport profiles across Home, Settings, Quiz and Results; physical device/density matrix remains |
+| 15 | platform compatibility | 180 | 65 | 115 | Eight portrait/landscape viewport profiles across Home, Settings, Quiz and Results; platform/density matrix remains |
 | 16 | Functional testing | 180 | 60 | 120 | Automated gameplay, filters, keyboard, responsive, persistence, cycle and results regression passed; manual acceptance remains |
 | 17 | RuStore release readiness | 180 | 0 | 180 | Signing, store metadata, listing assets, disclosures and submission preparation not completed |
 | 18 | Documentation/release | 90 | 90 | 0 | README, architecture, roadmap, QA plan, development status and baseline reconciliation current; legal/editorial review remains |
@@ -75,7 +75,7 @@ The original engineering baseline remains 2,400 minutes. PR #3, PR #4 and PR #5 
 |---|---:|
 | Original baseline engineering scope | 655 min |
 | Spanish question translations and Spain/Peru question banks | 1,200 min |
-| Theme/search responsive and physical-device polish | 120 min |
+| Theme/search responsive and platform polish | 120 min |
 | Store artwork and final branding | 60 min |
 | Accessibility audit readiness and WCAG verification | 120 min |
 | Legal/editorial documentation review | 60 min |
@@ -105,12 +105,12 @@ The original engineering baseline remains 2,400 minutes. PR #3, PR #4 and PR #5 
 | Core gameplay | Complete for current acceptance scope | Manual gameplay acceptance |
 | Game modes | Complete for automated acceptance scope | Manual progression acceptance |
 | Difficulty progression | Complete for automated quota scope | Editorial balance review |
-| Results screen | Complete for automated acceptance scope | TalkBack/manual acceptance |
+| Results screen | Complete for automated acceptance scope | assistive technology/manual acceptance |
 | Local persistence | In progress | Device restart acceptance |
-| Accessibility | Automated browser acceptance complete | TalkBack and manual audit |
-| Android application shell | Debug build validated | Physical-device retest |
+| Accessibility | Automated browser acceptance complete | assistive technology and manual audit |
+| Android application shell | Debug build validated | platform retest |
 | Offline/security hardening | Automated/browser configuration checks passed | Physical offline/runtime verification |
-| Device compatibility | Responsive browser profiles passed | Device and density matrix |
+| platform compatibility | Responsive browser profiles passed | Device and density matrix |
 | Functional testing | Automated regression expanded | Manual Android regression |
 | RuStore release readiness | Planned | Signing and store preparation |
 | Documentation/release | Complete for baseline documentation scope | Legal/editorial review |
@@ -122,7 +122,7 @@ The original engineering baseline remains 2,400 minutes. PR #3, PR #4 and PR #5 
 - The expanded browser suite passed 5/10/15-question rounds, all 36 region/category/difficulty combinations, five viewport widths, ten theme contrast checks, selector synchronization, keyboard focus, preference persistence, malformed-storage recovery, storage-denial fallback and offline request restrictions.
 - The debug APK was extracted and inspected (908,736 bytes; SHA-256 `5917e02d35b6725c1b3a0484f94f6fa7a2a4c2ac930432358f3849577043dd4d`). It is not a signed release candidate.
 - PR #3, PR #4 and PR #5 are merged and their complete CI workflows passed.
-- Remaining gates include physical-device testing, TalkBack, manual offline/runtime security checks, native-speaker review, store artwork, signing and RuStore preparation.
+- Remaining gates include platform testing, assistive technology, manual offline/runtime security checks, native-speaker review, store artwork, signing and RuStore preparation.
 
 ## Delivery milestones
 
@@ -131,7 +131,7 @@ The original engineering baseline remains 2,400 minutes. PR #3, PR #4 and PR #5 
 | 1 | Repository, foundation, branding direction and localization/data architecture | 150 |
 | 2 | Question content, gameplay, modes, scoring and results | 720 |
 | 3 | Localization, persistence and accessibility | 360 |
-| 4 | Android integration, offline support, security and device compatibility | 480 |
+| 4 | Android integration, offline support, security and platform compatibility | 480 |
 | 5 | Manual testing, RuStore readiness and documentation | 690 |
 |  | **Total** | **2,400** |
 
@@ -161,22 +161,22 @@ Milestone allocations are planning buckets and will be reconciled against the de
 - Initial English (India) / English (US) UI copy differentiation, localized accessible names for navigation controls and answer group, and localized final-question results action.
 - All four question categories are represented in each regional bank, with thirteen Geography, twelve History, twelve Science and thirteen Culture questions.
 - Dependency-free question-bank structural validator, strengthened with strict schema/type checks, duplicate normalized question-text detection and exact 50-per-region / 150-total assertions; passed in consolidated CI run 44212850901.
-- Kotlin/Gradle Android WebView shell; official Gradle 8.9 wrapper validated and debug APK successfully assembled in CI; device validation remains outstanding.
+- Kotlin/Gradle Android WebView shell; official Gradle 8.9 wrapper validated and debug APK successfully assembled in CI; platform validation remains outstanding.
 
 The full 50-question-per-region content target is populated. The user has confirmed required manual review is complete and accepted the question-bank architecture/content workstreams. Automated structural validation passed. No independent certification of translation quality is implied. Browser runtime verification now covers all 27 selector combinations and nine five-question region/language rounds. The Android debug APK has been assembled successfully; it is not a signed release candidate. Gameplay source review has hardened persisted best-score parsing against malformed or out-of-range values. Initial interface copy and accessible navigation labels are localized for the three interface locales; runtime localization acceptance remains open. The Android shell is not yet a release-ready signed package.
 
 ## Latest development review
 
-- Improved quiz keyboard focus: answer selection moves focus to the newly enabled Next / See results button after disabling answer options; advancing moves focus to the new question heading. This is a source implementation change and still needs keyboard and screen-reader runtime testing.
+- Improved quiz keyboard focus: answer selection moves focus to the newly enabled Next / See results button after disabling answer options; advancing moves focus to the new question heading. This is a source implementation change and still needs keyboard and accessibility technology runtime testing.
 - Reviewed Android Gradle Kotlin DSL: plugin versions are pinned, dependency repositories are centrally declared, app SDK levels are set to min 23 / compile-target 35, and Java/Kotlin target 17. No Gradle wrapper is present and no build was attempted.
-- No parser, browser runtime, official validator, CI, Android build or device test was run in this batch.
+- No parser, browser runtime, official validator, CI, Android build or platform test was run in this batch.
 
 
 - Corrected a malformed literal newline sequence in the application script found during manual source inspection; the accessible-label assignments are now validly separated in source. No JavaScript parser or runtime was run, so syntax validation remains an explicit QA item.
 - Added accessible default text and explicit minimum/maximum values for the quiz progress indicator in the static HTML.
 - Rechecked all three locale dictionaries for the answer-group and navigation accessible labels, and confirmed local script loading order.
 - Re-reviewed Android shell source configuration: no declared network permission, cleartext disabled, file/content access restrictions and external top-level navigation blocking are present. This does not replace a compiled APK security test.
-- No validator, browser runtime, CI, Android build or physical-device test was run in this batch.
+- No validator, browser runtime, CI, Android build or platform test was run in this batch.
 
 
 - Added initial English (India) / English (US) wording differentiation, including regional spelling, and refined the independence guidance for the three selectors.
@@ -211,7 +211,7 @@ The full 50-question-per-region content target is populated. The user has confir
 - Added polite, atomic live announcements for the quiz question counter while preserving the progress bar's percentage value and localized accessible label.
 - Added responsive safeguards for narrow viewports and long localized strings, including flexible footer wrapping and a compact treatment at 340px and below.
 - A source-level scan confirmed that every HTML `data-i18n` key exists in all three UI dictionaries. Translation quality and runtime localization behavior remain to be reviewed.
-- No JavaScript parser, browser runtime, official validator, CI, Android build or device test was run. Responsive, keyboard and screen-reader behavior remain pending runtime QA.
+- No JavaScript parser, browser runtime, official validator, CI, Android build or platform test was run. Responsive, keyboard and accessibility technology behavior remain pending runtime QA.
 
 
 ## Additional source-review update — 2026-11-17
@@ -245,7 +245,7 @@ The full 50-question-per-region content target is populated. The user has confir
 ## Latest gameplay accessibility refinement — 2026-11-17
 
 - Incorrect-answer feedback now announces the correct answer text as part of the existing polite atomic feedback message, using the active interface language for the label and the selected question language for the answer content.
-- Source-only change; runtime keyboard and screen-reader verification remains pending. Official validator, CI and Android validation remain deferred until development freeze.
+- Source-only change; runtime keyboard and accessibility technology verification remains pending. Official validator, CI and Android validation remain deferred until development freeze.
 
 
 ## Latest settings-state validation refinement — 2026-11-17
@@ -286,7 +286,7 @@ The full 50-question-per-region content target is populated. The user has confir
 ## Latest answer-group context refinement — 2026-11-17
 
 - Associated the current question heading with the answer-options group through `aria-describedby`, retaining the localized group name. This provides question context when assistive-technology users navigate into the four answer controls.
-- Source-only accessibility refinement; runtime keyboard and screen-reader verification remains pending. Official content validation, CI and Android validation remain deferred.
+- Source-only accessibility refinement; runtime keyboard and accessibility technology verification remains pending. Official content validation, CI and Android validation remain deferred.
 - The change does not alter the baseline workstream status or estimate-weighted progress accounting.
 
 
@@ -302,7 +302,7 @@ The full 50-question-per-region content target is populated. The user has confir
 
 - Corrected the Baisakhi explanation for `IN-CUL-002` across English (India), English (US) and Russian. The old wording incorrectly described Baisakhi as the Sikh New Year under the Nanakshahi calendar; the revised copy identifies its Punjab spring-harvest association and its significance as commemorating the founding of the Khalsa by Guru Gobind Singh in 1699.
 - Cross-checked against the [World Sikh Organization of Canada Vaisakhi FAQ](https://assets.nationbuilder.com/worldsikh/pages/5435/attachments/original/1775773649/Upload_Vaisakhi___Sikh_Heritage_Month_Resource_Guide.pdf?1775773649=) and the [U.S. Office of Personnel Management's Sikh significant-days guidance](https://www.reginfo.gov/public/do/eoDownloadDocument?documentID=219143&eodoc=true).
-- Preserved the question ID, correct answer key and option identity across translations. This is one targeted factual correction, not full content certification. Official validator, CI, browser/runtime, Android and device validation remain deferred.
+- Preserved the question ID, correct answer key and option identity across translations. This is one targeted factual correction, not full content certification. Official validator, CI, browser/runtime, Android and platform validation remain deferred.
 - Baseline progress remains 330 / 2,400 minutes (13.75%); this correction does not reclassify a roadmap workstream.
 
 
@@ -335,7 +335,7 @@ The full 50-question-per-region content target is populated. The user has confir
 
 - Added language metadata to question prompts, answer choices, explanations and result-review passages so the question language remains programmatically identifiable when it differs from the interface language. Interface-language labels remain separately marked.
 - The change follows WCAG 2.2 Success Criterion 3.1.2 guidance on identifying the language of passages: https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.
-- Source-level implementation only; browser, screen-reader, official validator, CI, Android build and device testing remain pending. No conformance claim is made.
+- Source-level implementation only; browser, accessibility technology, official validator, CI, Android build and device testing remain pending. No conformance claim is made.
 - No workstream estimate or status changed; estimate-weighted implementation remains 330 / 2,400 minutes (13.75%). Actual engineering time remains untracked.
 
 
@@ -343,14 +343,14 @@ The full 50-question-per-region content target is populated. The user has confir
 
 - Storage writes now return an explicit success/failure result to the application layer. A failed settings or best-score write triggers a localized polite warning, while gameplay remains usable without storage.
 - Help text no longer guarantees persistence unconditionally; it states that settings and best scores are saved on-device when browser storage is available. The change follows MDN's guidance to feature-detect storage availability and handle Storage.setItem exceptions.
-- Source/documentation review only. Browser runtime, denied-storage simulation, official validator, CI, Android build and physical-device verification remain pending.
+- Source/documentation review only. Browser runtime, denied-storage simulation, official validator, CI, Android build and platform verification remain pending.
 - No full workstream status or estimate changed. Baseline implementation remains 330 / 2,400 minutes (13.75%); actual engineering time remains untracked.
 
 
 ## Latest round-state integrity review — 2026-11-18
 
 - Empty-pool recovery explicitly resets prior round data and disables the Next/Results action. Results processing now rejects empty, incomplete or not-yet-final rounds before answer review and best-score writes.
-- These are defensive source-level safeguards; runtime gameplay verification and automated tests remain pending. The content validator, CI, Android build and device validation remain deferred until the agreed development batch is complete.
+- These are defensive source-level safeguards; runtime gameplay verification and automated tests remain pending. The content validator, CI, Android build and platform validation remain deferred until the agreed development batch is complete.
 - No workstream status or estimate changed. Baseline implementation remains 330 / 2,400 minutes (13.75%); actual engineering time remains untracked.
 
 
@@ -444,7 +444,7 @@ The original 2,400-minute estimate has been decomposed into measurable implement
 - The final-round integrity gate now requires each answer-history entry to contain exactly the five fields written by the gameplay flow: choice, correct, explanation, isCorrect and options.
 - The captured options object must contain exactly a, b, c and d; the existing checks still compare every captured option and explanation with the active localized question and recompute the score.
 - This narrows the accepted in-memory result shape and prevents unexpected fields or malformed option maps from being treated as a valid completed round. It does not change scoring, question content or persistence format.
-- Source re-fetch verification is pending in this batch. No parser, browser runtime, official content validator, CI, Android build or device test is run; CI and Android validation remain deferred until the agreed development freeze.
+- Source re-fetch verification is pending in this batch. No parser, browser runtime, official content validator, CI, Android build or platform test is run; CI and Android validation remain deferred until the agreed development freeze.
 - Baseline remains 1,265 / 2,400 minutes (52.71%); remaining scope remains 1,135 minutes (47.29%). Actual engineering time remains untracked.
 
 
@@ -452,7 +452,7 @@ The original 2,400-minute estimate has been decomposed into measurable implement
 
 - Extended the dependency-free question-bank validator to enforce the same stable-ID taxonomy used by the runtime: the three-letter region prefix and category code must agree, followed by a three-digit sequence (for example, IN-GEO-001).
 - This catches records whose region prefix is plausible but whose category-coded identity is inconsistent before the bank is packaged. It does not validate historical accuracy, translation quality or semantic equivalence.
-- Validator source updated in commit c02d3fd. The validator was not executed; no CI, Android build or device validation was run.
+- Validator source updated in commit c02d3fd. The validator was not executed; no CI, Android build or platform validation was run.
 - Baseline remains 1,265 / 2,400 minutes (52.71%), with 1,135 minutes (47.29%) remaining. No earned allocation changed; actual engineering time remains untracked.
 
 
@@ -478,14 +478,14 @@ The original 2,400-minute estimate has been decomposed into measurable implement
 
 - Corrected the README MVP summary to describe the implemented 5-, 10- and 15-question round-length choices instead of the superseded fixed ten-question description.
 - This is documentation alignment only. It adds no feature, acceptance criterion, workstream or baseline allocation.
-- No application source changed; no validator, CI, Android build or device validation was run.
+- No application source changed; no validator, CI, Android build or platform validation was run.
 - Baseline remains 1,265 / 2,400 minutes (52.71%), with 1,135 minutes (47.29%) remaining. Actual engineering time remains untracked.
 
 
 ## Help fallback wording alignment — 2026-11-18
 
 - Corrected the static HTML fallback text in the Help guide so it describes the selected round length, rather than claiming a fixed ten-question maximum. The live localized dictionaries already described the selected length; this aligns the pre-localization markup fallback with actual 5/10/15 behaviour.
-- Documentation/markup alignment only; no new product scope or baseline allocation. No runtime, validator, CI, Android build or device validation was run.
+- Documentation/markup alignment only; no new product scope or baseline allocation. No runtime, validator, CI, Android build or platform validation was run.
 - Baseline remains 1,265 / 2,400 minutes (52.71%); remaining allocation remains 1,135 minutes (47.29%). Actual engineering time remains untracked.
 
 
@@ -493,14 +493,14 @@ The original 2,400-minute estimate has been decomposed into measurable implement
 
 - Added an explicit `:focus-visible` outline to the home brand link. Existing focus styling covered buttons and selects but not the brand anchor, leaving this keyboard-operable navigation link without the same visible focus treatment.
 - The new outline uses the existing accent contrast token and does not change layout or introduce a new component. This is a bounded accessibility refinement within the existing accessibility workstream.
-- Source/documentation change only. No browser, screen-reader, parser, official validator, CI, Android build or device test was run. Baseline allocation remains 1,265 / 2,400 minutes (52.71%), with 1,135 minutes (47.29%) remaining; actual engineering time remains untracked.
+- Source/documentation change only. No browser, accessibility technology, parser, official validator, CI, Android build or platform test was run. Baseline allocation remains 1,265 / 2,400 minutes (52.71%), with 1,135 minutes (47.29%) remaining; actual engineering time remains untracked.
 
 
 ## Forced-colors accessibility fallback — 2026-11-18
 
 - Added a `forced-colors: active` CSS treatment for the existing game interface. It uses system colours for primary/secondary controls, answer choices, cards, selectors, score panel and keyboard-focus outlines so operating-system high-contrast palettes can retain visible boundaries and readable foregrounds.
 - Correct and incorrect answers retain distinct non-colour-only cues: a solid Highlight border for correct and a dashed CanvasText border for incorrect. Feedback/status text uses CanvasText rather than depending on the normal theme's accent colours.
-- This is an accessibility refinement within the existing workstream, not a new product feature. CSS source/documentation checks only; no browser forced-colors simulation, assistive-technology test, parser, official validator, CI, Android build or device test was run.
+- This is an accessibility refinement within the existing workstream, not a new product feature. CSS source/documentation checks only; no browser forced-colors simulation, assistive-technology test, parser, official validator, CI, Android build or platform test was run.
 - Baseline remains 1,265 / 2,400 minutes (52.71%); remaining allocation remains 1,135 minutes (47.29%). Actual engineering time remains untracked; no additional baseline credit claimed.
 
 ## Latest Android visual-identity refinement — 2026-11-18
@@ -515,7 +515,7 @@ The original 2,400-minute estimate has been decomposed into measurable implement
 - Added an Android 12+ system splash configuration using the existing vector launcher mark and the same dark-navy background; the system transitions to the regular application theme after the splash.
 - Added shared native application colors and themes, assigned the launch theme to the launcher activity, and explicitly switches to the regular app theme before the Activity creates its WebView.
 - This completes the source-level splash integration within the existing visual-identity and Android-shell scope. No new platform, service, dependency, permission or release requirement was added.
-- Source files committed. No Gradle build, resource compilation, APK inspection, Android 12 splash rendering, emulator or physical-device test was run. The Android resource/theme integration remains unverified at runtime; CI and Android validation remain deferred until the agreed development freeze.
+- Source files committed. No Gradle build, resource compilation, APK inspection, Android 12 splash rendering, emulator or platform test was run. The Android resource/theme integration remains unverified at runtime; CI and Android validation remain deferred until the agreed development freeze.
 - Baseline remains 1,265 / 2,400 minutes (52.71%); remaining scope remains 1,135 minutes (47.29%). No additional baseline credit is claimed pending build and visual validation. Actual engineering time remains untracked.
 
 
@@ -525,7 +525,7 @@ The original 2,400-minute estimate has been decomposed into measurable implement
 - Explicitly disabled WebView content debugging, retained the existing no-pop-up / no-multiple-window and origin-access restrictions, and added Activity pause/resume handling for WebView rendering and timers.
 - WebView shutdown now stops loading, pauses the view, removes child views and destroys the instance without initiating a final blank-page navigation.
 - This is a bounded hardening of the existing offline WebView shell; it adds no dependency, permission, service, network capability or product scope.
-- Source-only review and re-fetch verification; no Kotlin compilation, Gradle build, APK inspection, runtime navigation test, emulator or physical-device test was run. CI and Android validation remain deferred until the agreed development freeze.
+- Source-only review and re-fetch verification; no Kotlin compilation, Gradle build, APK inspection, runtime navigation test, emulator or platform test was run. CI and Android validation remain deferred until the agreed development freeze.
 - Baseline remains 1,265 / 2,400 minutes (52.71%); remaining scope remains 1,135 minutes (47.29%). No additional baseline credit is claimed pending build and runtime validation. Actual engineering time remains untracked.
 
 
@@ -534,24 +534,24 @@ The original 2,400-minute estimate has been decomposed into measurable implement
 - Added Android 13+ platform `OnBackInvokedDispatcher` handling for the committed system-back action through `OnBackInvokedCallback`. It navigates WebView history when available and finishes the Activity otherwise; no custom `OnBackAnimationCallback` gesture-progress animation is implemented.
 - Retained the legacy `onBackPressed()` path for Android 6.0–12 and unregisters the API 33+ callback during Activity destruction.
 - Uses platform APIs only; no dependency, permission, service or product scope was added.
-- Source-only implementation and re-fetch verification; no Kotlin compilation, Gradle build, emulator, gesture-navigation or physical-device test was run. CI and Android validation remain deferred until the agreed development freeze.
-- Baseline remains 1,265 / 2,400 minutes (52.71%); remaining scope remains 1,135 minutes (47.29%). No additional baseline credit is claimed pending build and device validation. Actual engineering time remains untracked.
+- Source-only implementation and re-fetch verification; no Kotlin compilation, Gradle build, emulator, gesture-navigation or platform test was run. CI and Android validation remain deferred until the agreed development freeze.
+- Baseline remains 1,265 / 2,400 minutes (52.71%); remaining scope remains 1,135 minutes (47.29%). No additional baseline credit is claimed pending build and platform validation. Actual engineering time remains untracked.
 
 
 ## Android 15 edge-to-edge safe-area handling — 2026-11-18
 
 - Added API 35+ `WindowInsets` handling to the WebView container, applying system-bar and display-cutout insets as content padding. This addresses edge-to-edge enforcement for the app's target SDK 35 without changing the web game source.
 - The listener is gated to API 35+ and uses platform APIs only; no AndroidX dependency, permission, service or product scope was added.
-- Source-only implementation and re-fetch verification; no Kotlin compilation, Gradle/resource build, emulator, gesture-navigation, cutout, keyboard/IME or physical-device test was run. CI and Android validation remain deferred until the agreed development freeze.
-- Baseline remains 1,265 / 2,400 minutes (52.71%); remaining scope remains 1,135 minutes (47.29%). No additional baseline credit is claimed pending build and device validation. Actual engineering time remains untracked.
+- Source-only implementation and re-fetch verification; no Kotlin compilation, Gradle/resource build, emulator, gesture-navigation, cutout, keyboard/IME or platform test was run. CI and Android validation remain deferred until the agreed development freeze.
+- Baseline remains 1,265 / 2,400 minutes (52.71%); remaining scope remains 1,135 minutes (47.29%). No additional baseline credit is claimed pending build and platform validation. Actual engineering time remains untracked.
 
 
 ## Android 15 keyboard inset integration — 2026-11-18
 
 - Extended the existing API 35+ WebView safe-inset calculation to include `WindowInsets.Type.ime()` alongside system bars and display cutouts. This keeps the game content area responsive to the on-screen keyboard under edge-to-edge layout.
 - No new dependency, permission, service or product scope. This remains a source-level integration change; keyboard animation, focus and resize behaviour require runtime verification.
-- No Kotlin compilation, Gradle build, emulator or physical-device testing was run. CI and Android validation remain deferred until the agreed development freeze.
-- Baseline remains 1,265 / 2,400 minutes (52.71%); remaining scope remains 1,135 minutes (47.29%). No additional baseline credit is claimed pending build and device validation. Actual engineering time remains untracked.
+- No Kotlin compilation, Gradle build, emulator or platform testing was run. CI and Android validation remain deferred until the agreed development freeze.
+- Baseline remains 1,265 / 2,400 minutes (52.71%); remaining scope remains 1,135 minutes (47.29%). No additional baseline credit is claimed pending build and platform validation. Actual engineering time remains untracked.
 
 
 ## Android Gradle project defaults — 2026-11-18
@@ -573,7 +573,7 @@ The original 2,400-minute estimate has been decomposed into measurable implement
 
 - Added a foreground-only vector mark and an Android 8.0+ adaptive icon resource, with a matching `mipmap-anydpi` vector fallback for the minimum supported API 23–25 range.
 - Updated the manifest to reference the version-qualified `@mipmap/ic_launcher` resource for both launcher icon attributes. Existing splash artwork is retained.
-- This is source-level resource integration only; AAPT resource compilation, APK inspection, launcher masking and device rendering remain unverified. CI and Android validation remain deferred until the agreed development freeze.
+- This is source-level resource integration only; AAPT resource compilation, APK inspection, launcher masking and platform rendering remain unverified. CI and Android validation remain deferred until the agreed development freeze.
 - Baseline remains 1,265 / 2,400 minutes (52.71%); remaining scope remains 1,135 minutes (47.29%). No additional baseline credit claimed pending build and runtime acceptance. Actual engineering time remains untracked.
 
 
@@ -581,7 +581,7 @@ The original 2,400-minute estimate has been decomposed into measurable implement
 
 - Added `android:windowSoftInputMode="adjustResize"` to the launcher Activity so the target-SDK 35 edge-to-edge window can receive IME inset updates, matching the existing API 35+ `WindowInsets.Type.ime()` handling in `MainActivity`.
 - Updated Android build notes to document the manifest/window relationship. No dependency, permission, service or product scope was added.
-- Source and post-commit fetch verification only; no Gradle build, emulator, keyboard animation, viewport or physical-device test was run. CI and Android validation remain deferred until the agreed development freeze.
+- Source and post-commit fetch verification only; no Gradle build, emulator, keyboard animation, viewport or platform test was run. CI and Android validation remain deferred until the agreed development freeze.
 - Baseline remains 1,265 / 2,400 minutes (52.71%), with 1,135 minutes (47.29%) remaining. No additional baseline credit claimed; actual engineering time remains untracked.
 
 
@@ -604,7 +604,7 @@ The original 2,400-minute estimate has been decomposed into measurable implement
 ### API 23 WebView navigation callback compatibility (2026-11-18)
 - Added the legacy `shouldOverrideUrlLoading(WebView, String)` override so the explicit local-document navigation allowlist also applies on the minimum supported Android API 23, where `WebResourceRequest` is unavailable.
 - Both callback paths now share one URI predicate: only `file:///android_asset/index.html` is permitted, optional URL fragments remain usable for in-app state, query strings are rejected, and API 24+ subframe navigation is blocked.
-- Source-level change only. No Kotlin compilation, Android build, API 23 emulator, runtime navigation or device test was run; CI/Android validation remain deferred.
+- Source-level change only. No Kotlin compilation, Android build, API 23 emulator, runtime navigation or platform test was run; CI/Android validation remain deferred.
 
 
 ### Question-bank inventory source audit (2026-11-18)
@@ -616,22 +616,22 @@ The original 2,400-minute estimate has been decomposed into measurable implement
 
 ### Android predictive-back capability wording review (2026-11-18)
 - Clarified that the API 33+ implementation registers `OnBackInvokedCallback` and handles the committed system-back action; it does not implement `OnBackAnimationCallback` gesture progress, cancellation or a custom predictive animation.
-- This corrects documentation precision only. No Android source change, build, emulator test or device validation was performed. Baseline remains 1,265 / 2,400 minutes (52.71%); no additional credit is claimed.
+- This corrects documentation precision only. No Android source change, build, emulator test or platform validation was performed. Baseline remains 1,265 / 2,400 minutes (52.71%); no additional credit is claimed.
 
 
 ### Interface-language selector label correction (2026-11-18)
 - Corrected the English (India) interface-language selector so its Russian option is labelled `Russian`, consistent with the English-language selector convention and the established product decision. The Russian interface continues to label the option `Русский`.
-- This is a targeted localization consistency fix; no new locale or product scope was added. Source and documentation were re-fetched for verification. No browser runtime, official content validator, CI, Android build or device test was run. Baseline remains 1,265 / 2,400 minutes (52.71%); no additional credit is claimed.
+- This is a targeted localization consistency fix; no new locale or product scope was added. Source and documentation were re-fetched for verification. No browser runtime, official content validator, CI, Android build or platform test was run. Baseline remains 1,265 / 2,400 minutes (52.71%); no additional credit is claimed.
 
 
 ### Locale selector mapping hardening (2026-11-18)
 - Replaced positional interface-language option labels with explicit locale-value mappings in `app/src/ui-polish.js`, matching the value-keyed approach already used for region and question-language labels. This preserves current visible labels while removing dependence on HTML option order.
-- Updated and re-fetched the roadmap and development-status records. Source-level verification only; no browser runtime, content validator, CI, Android build or device test was run. Baseline remains 1,265 / 2,400 minutes (52.71%); no additional credit is claimed.
+- Updated and re-fetched the roadmap and development-status records. Source-level verification only; no browser runtime, content validator, CI, Android build or platform test was run. Baseline remains 1,265 / 2,400 minutes (52.71%); no additional credit is claimed.
 
 
 ### Help privacy fallback accuracy — 2026-11-18
 - Aligned the static HTML Help fallback with the three localized Help dictionaries: settings and best scores are stored on-device when browser storage is available, rather than implying persistence is guaranteed.
-- This is wording accuracy only; no storage implementation, feature scope or baseline allocation changed. No browser runtime, official content validator, CI, Android build or device test was run.
+- This is wording accuracy only; no storage implementation, feature scope or baseline allocation changed. No browser runtime, official content validator, CI, Android build or platform test was run.
 
 
 ### Android API 23 navigation documentation precision — 2026-11-18
@@ -831,7 +831,7 @@ The original 2,400-minute estimate has been decomposed into measurable implement
 
 - Re-inspected the current home, quiz, results, settings and help markup alongside the application controller and selector-label localization module. Confirmed that all static application DOM references resolve to existing HTML IDs; HTML IDs are unique; all six settings selectors have explicit associated labels; and the interface-language, question-region and question-language selectors expose the supported independent values.
 - Confirmed the three selector-label maps contain entries for all supported interface locales; the document root language follows the selected interface locale; question prompt and answer-option text carry the selected question locale; and the app controller updates accessible labels for the settings and answer controls.
-- No concrete defect was found that justified an application-code change in this bounded pass. This is a static source inspection, not browser execution, keyboard/screen-reader testing, localization proofreading, or official validator execution.
+- No concrete defect was found that justified an application-code change in this bounded pass. This is a static source inspection, not browser execution, keyboard/accessibility technology testing, localization proofreading, or official validator execution.
 - CI, `npm run validate:content`, Android compilation/package validation and runtime/device testing remain deferred until the agreed development freeze. No baseline allocation or product scope changed.
 
 
@@ -850,7 +850,7 @@ The original 2,400-minute estimate has been decomposed into measurable implement
 - Confirmed answer review renders the captured selected answer, canonical correct answer and explanation with separate interface/question language annotations. The result summary reports score, accuracy and best streak; the review section is labelled by its heading; the result message is a polite atomic status region.
 - Reviewed best-score scope and persistence: records are isolated by region, category, difficulty and round length; stored records are shape/range checked; legacy 10-question records are lazily migrated; percentage comparisons use integer cross-multiplication and equal accuracy prefers the larger round. Storage read/write failures are surfaced through the existing status warning.
 - Checked Home, Replay and Settings transitions: replay begins a fresh round under the current selection; Home discards round state; changing settings persists normalized values and clears the previous round; Help/back preserves the originating view.
-- No concrete correctness defect was identified in this bounded source review, so no application-code change was justified. This does not establish browser runtime behaviour, real storage quota/private-mode behaviour, screen-reader announcement quality or full functional regression.
+- No concrete correctness defect was identified in this bounded source review, so no application-code change was justified. This does not establish browser runtime behaviour, real storage quota/private-mode behaviour, accessibility technology announcement quality or full functional regression.
 - Official content validation, CI, Android build and runtime/device testing remain deferred until the agreed development freeze. No baseline allocation or product scope changed.
 
 
@@ -860,7 +860,7 @@ The original 2,400-minute estimate has been decomposed into measurable implement
 - Verified script ordering and refresh behaviour: the app initializes normalized settings before the selector-label module refreshes labels; changing the interface selector refreshes region/language option labels immediately; saving settings applies the normalized interface/region/question-language/category/difficulty/round-length values before returning Home; the selector-label save listener then refreshes option labels against the selected interface locale. Question locale remains an independent setting and is not derived from region.
 - Rechecked storage failure paths: unavailable settings reads fall back to normalized defaults and set the warning state; failed settings/best-score writes and best-score reads surface the localized storage warning; malformed stored settings are normalized; malformed best-score records are rejected; a missing key remains a normal first-run condition.
 - Reviewed accessible settings labels, view-heading focus, localized storage status, document-root language, question-content language annotations, result live-region semantics and forced-colors focus/answer-state styling in the existing source. No concrete defect justified an application-code change in this bounded pass.
-- These checks are static source inspection only. They do not establish all 27 interface/region/question-language combinations at runtime, browser storage behaviour, keyboard operation, screen-reader output or actual forced-colors rendering. Professional native-speaker acceptance and runtime accessibility testing remain outstanding.
+- These checks are static source inspection only. They do not establish all 27 interface/region/question-language combinations at runtime, browser storage behaviour, keyboard operation, accessibility technology output or actual forced-colors rendering. Professional native-speaker acceptance and runtime accessibility testing remain outstanding.
 - CI, official content validation, Android build and runtime/device testing remain deferred until the agreed development freeze. No baseline allocation or product scope changed.
 
 
@@ -879,7 +879,7 @@ The original 2,400-minute estimate has been decomposed into measurable implement
 - Inspected the canonical web entry point and its referenced local resources. `app/index.html` references only `./styles.css` and the three local scripts `./src/data/questions.js`, `./src/app.js` and `./src/ui-polish.js`; all are present in the repository. The stylesheet contains no external font/image imports or URL-backed assets. A bounded scan of the application JavaScript, question bank, HTML and CSS found no `fetch`, `XMLHttpRequest`, WebSocket, EventSource, dynamic import, or HTTP(S) resource reference. This supports the intended bundled/offline asset layout at source level; it does not prove APK contents or actual airplane-mode runtime behaviour.
 - Rechecked `assets.srcDir("../../app")` against the module layout: from `android/app`, the configured path resolves to the repository's canonical `app/` directory, matching the WebView entry point `file:///android_asset/index.html`. No duplicate web assets or generated copy step is needed in the current source layout.
 - The wrapper cannot be safely added through the available text-only file update path: Gradle's official guidance is to generate the wrapper using the built-in `gradle :wrapper` task, which creates the executable JAR and platform scripts. No Gradle build or wrapper generation was run here, and no synthetic binary/script was committed. Updated `android/README.md` with the exact Gradle 8.9 generation command, required generated files, checksum-verification instruction and subsequent wrapper build invocation.
-- Re-fetched the updated Android README and both project status documents after the documentation batch. CI, official content validation, Android compilation/APK inspection and runtime/device checks remain deferred until development freeze. No application source defect was found, no baseline allocation was changed and no product scope was added.
+- Re-fetched the updated Android README and both project status documents after the documentation batch. CI, official content validation, Android compilation/APK inspection and runtime/platform checks remain deferred until development freeze. No application source defect was found, no baseline allocation was changed and no product scope was added.
 
 
 ### Android release configuration and signing-safety source review — 2026-11-18
@@ -888,7 +888,7 @@ The original 2,400-minute estimate has been decomposed into measurable implement
 - Confirmed root ignore rules already exclude Gradle/build outputs, local SDK properties, JKS/keystore files and JVM heap dumps. Added explicit ignore entries for `android/keystore.properties`, `*.p12` and `*.pfx` to reduce the chance of accidentally committing future local signing material.
 - Updated `android/README.md` to document that release signing is intentionally unconfigured, describe safe use of protected CI secrets or an untracked local properties file, prohibit secrets in source control/logs/command lines, call for an access-controlled keystore backup, and identify the current version values as development values that must be reviewed/incremented for publication.
 - No release signing configuration was invented and no credentials were requested or stored. The exact RuStore package/signing requirements, final version, signing ownership and secure recovery plan remain release decisions. The APK/AAB has not been built or signed, and no store submission readiness is claimed.
-- Source review only; no Gradle wrapper generation, build, signing, CI, official content validation or device test was run. These remain deferred until the agreed development freeze and release-validation stage. No baseline allocation or product scope changed.
+- Source review only; no Gradle wrapper generation, build, signing, CI, official content validation or platform test was run. These remain deferred until the agreed development freeze and release-validation stage. No baseline allocation or product scope changed.
 
 
 ### Android release-metadata and documentation consistency review — 2026-11-18
@@ -902,7 +902,7 @@ The original 2,400-minute estimate has been decomposed into measurable implement
 - Android manifest identity review (2026-11-18): confirmed the `MindQuest` application label, standard/round launcher icon references, explicitly exported `MAIN` / `LAUNCHER` Activity, RTL support, explicit themes, disabled backup and cleartext traffic, and absence of declared permissions. The API 33+ back-invoked manifest flag matches the Activity implementation. No source change was warranted. This was not a merged-manifest, resource-compile, APK, store-policy or runtime test; Android validation remains deferred.
 
 
-- Android build-configuration review (2026-11-18): verified pinned AGP/Kotlin plugin versions, centralized plugin/dependency repositories, single `:app` module, Java/Kotlin 17 targets, no declared external app dependencies, and ignore coverage for local build/SDK/signing files. No source/configuration change was warranted. The wrapper remains absent; no Gradle configuration, dependency resolution, compile, APK, CI or device test was run. Android validation remains deferred.
+- Android build-configuration review (2026-11-18): verified pinned AGP/Kotlin plugin versions, centralized plugin/dependency repositories, single `:app` module, Java/Kotlin 17 targets, no declared external app dependencies, and ignore coverage for local build/SDK/signing files. No source/configuration change was warranted. The wrapper remains absent; no Gradle configuration, dependency resolution, compile, APK, CI or platform test was run. Android validation remains deferred.
 
 
 - Android reproducibility blocker (2026-11-18; historical snapshot): repository directory inspection at that time found no official wrapper files. This prerequisite was subsequently cleared by successful manual workflow run [44208837336](https://github.com/ErTapanJatakia/MindQuest/actions/runs/44208837336), which generated, checksum-validated and committed the four official Gradle wrapper artifacts. The remaining release gates still include Android build/APK inspection, executable content validation, browser/Android runtime QA, native-speaker acceptance and release signing/store preparation.
@@ -923,7 +923,7 @@ The original 2,400-minute estimate has been decomposed into measurable implement
 - Gameplay/accessibility source-readiness review (2026-11-18): inspected question validation and cross-locale identity, round selection/cycling, difficulty apportionment, answer ledger/result integrity, scoped local persistence, document language, semantic labels/live regions, focus handling, reduced motion, forced-colors styling and Android WebView navigation/security/lifecycle boundaries. No source defect warranted a speculative patch. This does not constitute runtime or accessibility validation; keep the official content validator, browser/assistive-technology checks, Android build and broader CI deferred until the planned development batch is complete.
 
 
-- Manual review acceptance (2026-11-18): user confirmed that the required manual review is complete. Question-bank architecture and the 150-question multilingual content workstreams are therefore accepted as `Complete`. This acceptance does not imply that the automated content validator, browser/runtime regression, Android build, APK inspection or device validation has run; those remain at the development-freeze validation gate.
+- Manual review acceptance (2026-11-18): user confirmed that the required manual review is complete. Question-bank architecture and the 150-question multilingual content workstreams are therefore accepted as `Complete`. This acceptance does not imply that the automated content validator, browser/runtime regression, Android build, APK inspection or platform validation has run; those remain at the development-freeze validation gate.
 
 
 ## Expanded product change request — 2026-11-18
@@ -1041,7 +1041,7 @@ The 120-minute theme/device work and 120-minute accessibility work are separate 
 | 12 | Accessibility | 120 | 120 | 0 |
 | 13 | Android application shell | 180 | 100 | 80 |
 | 14 | Offline/security hardening | 120 | 120 | 0 |
-| 15 | Device compatibility | 180 | 65 | 115 |
+| 15 | platform compatibility | 180 | 65 | 115 |
 | 16 | Manual functional testing | 180 | 60 | 120 |
 | 17 | RuStore release readiness | 180 | 0 | 180 |
 | 18 | Documentation/release | 90 | 90 | 0 |
@@ -1056,8 +1056,8 @@ The 120-minute theme/device work and 120-minute accessibility work are separate 
 | Question bank and five locales | Complete for current target | 250 IDs / 1,250 localized records; guarded runtime activation |
 | Locale independence | Complete for automated matrix | 125 combinations passed in latest merged suite |
 | Gameplay and question cycles | Automated acceptance complete | Four 15-question rounds per region; no within-round duplicate IDs |
-| Runtime security / offline | Automated gates merged | Targeted source/configuration checks; manual device verification remains |
-| Accessibility | Automated browser gates merged | TalkBack, physical keyboard/switch and device checks remain |
+| Runtime security / offline | Automated gates merged | Targeted source/configuration checks; manual platform verification remains |
+| Accessibility | Automated browser gates merged | assistive technology, external keyboard/switch and platform checks remain |
 | Storage / lifecycle | PR #36 merged | All 25 substantive CI stages passed |
 | Theme and device polish | In progress | 120-minute planning allocation; physical matrix remains |
 | Legal/editorial documentation | In progress | Release readiness and manual QA protocol added in documentation batch |
@@ -1072,7 +1072,7 @@ The 120-minute theme/device work and 120-minute accessibility work are separate 
 
 ### Release constraints
 
-No intermediate APK/Gradle build or artifact upload during feature implementation. Do not claim WCAG 2.2 AA conformance, independent security certification or native Android acceptance based on browser/static tests. Physical-device, TalkBack, final candidate inspection, store artwork/disclosures and manual release checks remain open. See [Release readiness and manual QA](RELEASE-READINESS-AND-MANUAL-QA.md).
+No intermediate APK/Gradle build or artifact upload during feature implementation. Do not claim WCAG 2.2 AA conformance, independent security certification or native Android acceptance based on browser/static tests. platform, assistive technology, final candidate inspection, store artwork/disclosures and manual release checks remain open. See [Release readiness and manual QA](RELEASE-READINESS-AND-MANUAL-QA.md).
 
 ---
 
@@ -1085,7 +1085,7 @@ This snapshot supersedes earlier dated status and delivery statements in this hi
 | Remaining work package | Remaining estimate |
 |---|---:|
 | Theme and device polish | 120 min |
-| Accessibility verification — manual TalkBack/device checks | 120 min |
+| Accessibility verification — manual assistive technology/platform checks | 120 min |
 | Legal/editorial documentation and store disclosures | 60 min |
 | Expanded manual, offline and Android regression | 180 min |
 | Original baseline engineering scope | 655 min |
@@ -1111,7 +1111,7 @@ Human factual/answer-key review and native-speaker review are complete based on 
 | 12 | Accessibility | 120 | 120 | 0 |
 | 13 | Android application shell | 180 | 100 | 80 |
 | 14 | Offline/security hardening | 120 | 120 | 0 |
-| 15 | Device compatibility | 180 | 65 | 115 |
+| 15 | platform compatibility | 180 | 65 | 115 |
 | 16 | Manual functional testing | 180 | 60 | 120 |
 | 17 | RuStore release readiness | 180 | 0 | 180 |
 | 18 | Documentation/release | 90 | 90 | 0 |
@@ -1127,11 +1127,11 @@ Human factual/answer-key review and native-speaker review are complete based on 
 | Locale independence | Automated acceptance complete | 125 interface/region/question-language combinations |
 | Gameplay and question cycles | Automated acceptance complete | Four 15-question rounds per region; no within-round duplicate IDs |
 | Offline isolation | Automated acceptance complete | All 25 region × question-language pairs exercised with cross-origin requests blocked |
-| Accessibility | Browser automation expanded | Large-text/high-contrast/reduced-motion at 320 CSS px; TalkBack and physical-device checks remain |
+| Accessibility | Browser automation expanded | Large-text/high-contrast/reduced-motion at 320 CSS px; assistive technology and platform checks remain |
 | Storage and score ledger | Automated acceptance expanded | Malformed schema/range recovery, valid-record recovery and failed legacy migration-write preservation |
 | Android source/security | Static audits merged | WebView/lifecycle, manifest and feature-CI build-boundary audits; no native build implied |
-| Theme/device polish | In progress | 120-minute planning allocation; physical display/orientation matrix remains |
-| Manual accessibility verification | Pending | TalkBack, keyboard/switch access and physical-device verification |
+| Theme/device polish | In progress | 120-minute planning allocation; display/orientation matrix remains |
+| Manual accessibility verification | Pending | assistive technology, keyboard/assistive input and platform verification |
 | Legal/editorial documentation | In progress | Reconcile disclosures and store-facing materials against the current product |
 | Android final validation | Not started | Manually dispatch only after full feature scope completion using feature_scope_complete=true |
 | Signing / RuStore submission | Not authorized | Separate explicit authorization required |
@@ -1146,7 +1146,7 @@ Human factual/answer-key review and native-speaker review are complete based on 
 
 ### Release constraints
 
-Browser/static checks do not establish native Android process-death behavior, TalkBack usability, switch-access usability, WCAG 2.2 AA conformance or independent security certification. Keep manual gates open until physically verified. Do not dispatch final Android validation until the complete agreed feature scope is implemented and reviewed.
+Browser/static checks do not establish native Android process-death behavior, assistive technology usability, assistive-input usability, WCAG 2.2 AA conformance or independent security certification. Keep manual gates open until verified with supporting evidence. Do not dispatch final Android validation until the complete agreed feature scope is implemented and reviewed.
 
 ## Authoritative engineering update — 2026-11-20
 
@@ -1185,7 +1185,7 @@ Browser/static checks do not establish native Android process-death behavior, Ta
 
 ## Gate 1 execution checkpoint — 2026-11-21
 
-The Gate 1 candidate consolidates the multilingual live-announcement and answer-review regression with release-document reconciliation. The new browser matrix covers 25 interface-locale × question-locale pairs across all five regions, 25 completed rounds and 125 questions. It verifies polite atomic progress/streak/feedback/Results announcements, focus transfer, answer-group semantics, question/option language tags, mixed-language feedback and answer-review metadata. Browser automation does not establish TalkBack, switch-access, physical-device or WCAG conformance.
+The Gate 1 candidate consolidates the multilingual live-announcement and answer-review regression with release-document reconciliation. The new browser matrix covers 25 interface-locale × question-locale pairs across all five regions, 25 completed rounds and 125 questions. It verifies polite atomic progress/streak/feedback/Results announcements, focus transfer, answer-group semantics, question/option language tags, mixed-language feedback and answer-review metadata. Browser automation does not establish assistive technology, assistive-input, platform or WCAG conformance.
 
 The exact-head candidate CI is the merge gate. No pending check is represented as passed. The baseline remains 1,745 / 2,400 minutes (72.71%), with 655 baseline minutes remaining; the revised plan remains 1,135 minutes (18h 55m). Expansion and additional QA do not inflate the baseline. No APK/Gradle build, signing, production deployment or RuStore submission is part of Gate 1.
 
@@ -1224,8 +1224,8 @@ The exact-head candidate CI is the merge gate. No pending check is represented a
 | Storage and interrupted-round recovery | Automated browser gates merged | Same-origin reload and fresh-context simulations; native Android remains open |
 | Multilingual live announcements and answer review | Gate 1 candidate | 25 locale pairs, 5 regions, 25 rounds, 125 questions; exact-head CI required |
 | Documentation reconciliation | Gate 1 candidate | README, QA plan, development status, roadmap and release protocol |
-| Theme/device polish | In progress | 120-minute planning allocation; physical display/orientation checks remain |
-| Manual accessibility | Pending | TalkBack, switch access and physical-device checks remain |
+| Theme/device polish | In progress | 120-minute planning allocation; display/orientation checks remain |
+| Manual accessibility | Pending | assistive technology, assistive input and platform checks remain |
 | Android final validation | Not started | Manual dispatch only after feature scope is complete |
 | Signing / RuStore submission | Not authorized | Separate explicit authorization required |
 
@@ -1236,7 +1236,7 @@ No WCAG 2.2 AA conformance, independent security certification or native Android
 
 **Status: complete.** PR [#62](https://github.com/ErTapanJatakia/MindQuest/pull/62) merged as `39dd889404064e0151efac65449e28eea8705f09`; exact-head CI [#44820209501](https://github.com/ErTapanJatakia/MindQuest/actions/runs/44820209501) passed all 38 substantive validation steps. The merged batch includes the 25-pair multilingual live-announcement and answer-review matrix (five regions, 25 rounds, 125 questions), plus synchronized README, QA, development-status, roadmap and release-readiness records. No open PRs remained at closeout.
 
-Gate 1 closes the current planned feature-development and automated QA/documentation batch. It is not a declaration of native Android release readiness. TalkBack, other screen-reader and switch-access checks, physical-device/orientation verification, native Android process/lifecycle and offline/storage regression, and final Android candidate validation remain in the subsequent release-hardening gate. No WCAG conformance is claimed.
+Gate 1 closes the current planned feature-development and automated QA/documentation batch. It is not a declaration of native Android release readiness. assistive technology, other accessibility technology and assistive-input checks, platform/orientation verification, native Android process/lifecycle and offline/storage regression, and final Android candidate validation remain in the subsequent release-hardening gate. No WCAG conformance is claimed.
 
 ### Revised execution timeline — updated
 
@@ -1273,8 +1273,8 @@ Gate 1 closes the current planned feature-development and automated QA/documenta
 | Storage and interrupted-round recovery | Automated browser gates merged | Fresh-context simulations; native Android remains open |
 | Multilingual live announcements and answer review | Merged; CI green | PR #62; workflow #44820209501, 38 substantive steps |
 | Documentation reconciliation | Merged; CI green | README, QA plan, development status, roadmap and release protocol |
-| Theme/device polish | Remaining | 120-minute planning allocation; physical display/orientation checks |
-| Manual accessibility | Remaining | TalkBack, switch access and physical-device checks |
+| Theme/device polish | Remaining | 120-minute planning allocation; display/orientation checks |
+| Manual accessibility | Remaining | assistive technology, assistive input and platform checks |
 | Android final validation | Not started | Manual dispatch only after feature scope is confirmed complete |
 | Signing / RuStore submission | Not authorized | Separate explicit authorization required |
 
@@ -1286,7 +1286,7 @@ No APK/Gradle build, signing, production deployment or store submission is part 
 - Merged PR [#65](https://github.com/ErTapanJatakia/MindQuest/pull/65), merge commit `1fab23c732e4e4a26811e5db0483595934a8def6`.
 - Exact-head CI [#44843574405](https://github.com/ErTapanJatakia/MindQuest/actions/runs/44843574405) passed all 38 substantive validation steps on `ffaba22d01a98f71bfdb078c2deeac14ec4566ef`.
 - Release-boundary audit now checks that routine CI stays read-only and that Android validation remains debug-only, manually gated, short-retention and evidence-backed; production signing, publishing and store submission paths are rejected.
-- No Android build or APK artifact was produced. This milestone does not close physical-device, assistive-technology, native lifecycle, airplane-mode or manual package acceptance.
+- No Android build or APK artifact was produced. This milestone does not close platform, assistive-technology, native lifecycle, airplane-mode or manual package acceptance.
 - A post-merge mainline run for merge commit `1fab23c732e4e4a26811e5db0483595934a8def6` has not yet been recorded; do not infer it from the exact-head PR check.
 - Baseline accounting is unchanged: 2,400 min total, 1,745 min earned, 655 min remaining (72.71%); revised plan remains 1,135 min.
 
@@ -1297,7 +1297,7 @@ No APK/Gradle build, signing, production deployment or store submission is part 
 - PR #68 is reconciling current product requirements and the authoritative Gate 2 phase; its exact-head CI is the current merge gate.
 - Current product scope remains five regions, five interface locales, five question locales, 250 stable IDs and 1,250 localized records.
 - Remote engineering is not yet at final hand-off: documentation and CI evidence reconciliation must pass, the manually gated debug APK must be built and inspected, and any remote-detectable defect must be closed.
-- Physical-device and assistive-technology acceptance remain reserved for the project owner. No WCAG conformance, TalkBack certification or production release is claimed.
+- platform and assistive-technology acceptance remain reserved for the project owner. No WCAG conformance, assistive technology certification or production release is claimed.
 - Original baseline accounting remains 1,745/2,400 min (72.71%), 655 min remaining; revised remaining plan 1,135 min. No expansion or audit work is credited to the baseline.
 
 
@@ -1311,7 +1311,7 @@ PR #68 is merged as `a89a919b3726a4e198df167698c414d380f1f0ec`; exact-head workf
 - PR [#72](https://github.com/ErTapanJatakia/MindQuest/pull/72) merged as `bf205a4dfb8b3a0a19ada06bca5f88b0d06a77d5`.
 - Exact-head CI [#44857711817](https://github.com/ErTapanJatakia/MindQuest/actions/runs/44857711817) and post-merge mainline CI [#44858943902](https://github.com/ErTapanJatakia/MindQuest/actions/runs/44858943902) both passed all 38 substantive validation steps.
 - Compact-phone home hero overlap fix and geometry regression are merged; the test checks rendered eyebrow text rather than the full-width containing block.
-- Gate 2 is still active. Remote source/browser/documentation review continues; the debug package has not been built or inspected, and owner physical-device/assistive-technology acceptance remains outstanding. Do not mark remote hand-off complete yet.
+- Gate 2 is still active. Remote source/browser/documentation review continues; the debug package has not been built or inspected, and owner platform/assistive-technology acceptance remains outstanding. Do not mark remote hand-off complete yet.
 - Baseline and revised plan remain unchanged: 1,745/2,400 min earned (72.71%), 655 min remaining; 1,135 min revised planned remaining. No expansion/CI/audit/documentation credit is added to the baseline.
 - No APK/Gradle build, signing, deployment or store submission has occurred.
 
@@ -1321,7 +1321,7 @@ PR #68 is merged as `a89a919b3726a4e198df167698c414d380f1f0ec`; exact-head workf
 - Post-merge mainline workflow [#44917735958](https://github.com/ErTapanJatakia/MindQuest/actions/runs/44917735958) passed all **38/38 substantive validation steps** on that merge commit.
 - The full automated browser/content/static suite is green, including five-region gameplay and localization, persistence/recovery, accessibility/responsive/theme checks, offline isolation and Android source/configuration boundaries.
 - Remote source/configuration/documentation review is reconciled. The manually gated debug package remains the next remote validation step; it has not been built or inspected.
-- Gate 2 remains open for gated debug-package inspection and owner-run physical-device, native lifecycle/offline/storage and assistive-technology acceptance. The remote hand-off is not yet declared.
+- Gate 2 remains open for gated debug-package inspection and owner-run platform, native lifecycle/offline/storage and assistive-technology acceptance. The remote hand-off is not yet declared.
 - The project owner must manually dispatch `.github/workflows/android-release-validation.yml` with `feature_scope_complete=true` after confirming the agreed feature scope is complete. No production signing, deployment or store submission is authorized.
 - Baseline accounting remains 1,745/2,400 min earned (72.71%), 655 min remaining; revised remaining estimate remains 1,135 min. No expansion, CI, audit or documentation credit is added to the baseline.
 
