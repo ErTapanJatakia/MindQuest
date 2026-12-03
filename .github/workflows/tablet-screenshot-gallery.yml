@@ -1,4 +1,4 @@
-name: MindQuest Tablet Screenshot Gallery
+name: MindQuest RuStore Screenshot Gallery
 
 on:
   workflow_dispatch:
@@ -8,31 +8,47 @@ permissions:
 
 jobs:
   screenshot-gallery:
-    name: Generate tablet and Russian interface screenshots
+    name: Generate 30 phone and 30 tablet listing screenshots
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
       - name: Set up Node.js 22
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: "22"
-
       - name: Install pinned browser test dependency
         run: npm ci --ignore-scripts
-
       - name: Install Chromium
         run: npx playwright install chromium
-
-      - name: Generate screenshot gallery
+      - name: Generate 60 screenshot gallery
         run: node scripts/tablet-screenshot-gallery.mjs
-
-      - name: Upload screenshot gallery
+      - name: Validate gallery inventory and dimensions
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFile, stat } from "node:fs/promises";
+          import { PNG } from "pngjs";
+          import { readdir } from "node:fs/promises";
+          const root = "artifacts/rustore-screenshots";
+          const manifest = JSON.parse(await readFile(`${root}/gallery-manifest.json`, "utf8"));
+          const phone = manifest.screenshots.filter(x => x.device === "phone");
+          const tablet = manifest.screenshots.filter(x => x.device === "tablet");
+          if (phone.length !== 30 || tablet.length !== 30) throw new Error("Expected exactly 30 screenshots per device class");
+          for (const item of manifest.screenshots) {
+            const file = `${root}/${item.filename}`;
+            const bytes = await readFile(file);
+            const png = PNG.sync.read(bytes);
+            const expected = item.device === "phone" ? [432,768] : [1280,800];
+            if (png.width !== expected[0] || png.height !== expected[1]) throw new Error(`Wrong dimensions: ${item.filename} ${png.width}x${png.height}`);
+            if ((await stat(file)).size > 3 * 1024 * 1024) throw new Error(`RuStore size limit exceeded: ${item.filename}`);
+          }
+          console.log("Validated 30 portrait phone + 30 landscape tablet PNGs; dimensions and 3 MB limit passed.");
+          NODE
+      - name: Upload RuStore screenshot gallery
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: mindquest-tablet-screenshots
-          path: artifacts/tablet-gallery/
+          name: mindquest-rustore-60-screenshots
+          path: artifacts/rustore-screenshots/
           if-no-files-found: error
           retention-days: 14
