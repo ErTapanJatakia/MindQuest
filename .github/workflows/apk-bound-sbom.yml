@@ -1,0 +1,151 @@
+name: MindQuest APK-Bound CycloneDX SBOM
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/apk-bound-sbom.yml"
+  workflow_dispatch:
+    inputs:
+      release_run_id:
+        description: "GitHub Actions run ID containing the signed MindQuest release candidate"
+        required: true
+        type: string
+        default: "46992361466"
+      expected_apk_sha256:
+        description: "Expected SHA-256 of the frozen V1 candidate"
+        required: true
+        type: string
+        default: "d01118095a98f0088969a8e634e526c346b893d1dfb54b47c66bf62c84df481b"
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  apk-bound-sbom:
+    name: Generate CycloneDX SBOM from exact signed APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      RELEASE_RUN_ID: ${{ inputs.release_run_id || '46992361466' }}
+      EXPECTED_APK_SHA256: ${{ inputs.expected_apk_sha256 || 'd01118095a98f0088969a8e634e526c346b893d1dfb54b47c66bf62c84df481b' }}
+    steps:
+      - name: Download frozen signed release candidate
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: mindquest-v1-signed-release-candidate
+          repository: ${{ github.repository }}
+          run-id: ${{ env.RELEASE_RUN_ID }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/mindquest-candidate
+
+      - name: Verify exact APK identity
+        id: candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t apks < <(find "$RUNNER_TEMP/mindquest-candidate" -type f -name '*.apk' -print)
+          if [ "${#apks[@]}" -ne 1 ]; then
+            echo "Expected exactly one APK in the signed release artifact; found ${#apks[@]}."
+            exit 1
+          fi
+          apk="${apks[0]}"
+          actual="$(sha256sum "$apk" | cut -d ' ' -f 1)"
+          if [ "$actual" != "$EXPECTED_APK_SHA256" ]; then
+            echo "Candidate SHA-256 mismatch."
+            echo "Expected: $EXPECTED_APK_SHA256"
+            echo "Actual:   $actual"
+            exit 1
+          fi
+          echo "apk_path=$apk" >> "$GITHUB_OUTPUT"
+          echo "apk_sha256=$actual" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "24"
+
+      - name: Install pinned CycloneDX generator
+        run: |
+          npm install --global --no-audit --no-fund @cyclonedx/cdxgen@13.8.0
+          cdxgen --version
+
+      - name: Generate post-build Android APK SBOM
+        env:
+          APK_PATH: ${{ steps.candidate.outputs.apk_path }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/mindquest-apk-sbom"
+          cdxgen -t android --lifecycle post-build -o "$RUNNER_TEMP/mindquest-apk-sbom/bom.cdx.json" "$APK_PATH"
+          test -s "$RUNNER_TEMP/mindquest-apk-sbom/bom.cdx.json"
+
+      - name: Bind SBOM metadata to exact APK hash and validate CycloneDX structure
+        env:
+          APK_SHA256: ${{ steps.candidate.outputs.apk_sha256 }}
+          APK_RUN_ID: ${{ env.RELEASE_RUN_ID }}
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require("node:fs");
+          const path = process.env.RUNNER_TEMP + "/mindquest-apk-sbom/bom.cdx.json";
+          const bom = JSON.parse(fs.readFileSync(path, "utf8"));
+          if (bom.bomFormat !== "CycloneDX") throw new Error("Output is not CycloneDX.");
+          if (!bom.specVersion) throw new Error("CycloneDX specVersion is missing.");
+          if (!Array.isArray(bom.components)) throw new Error("CycloneDX components array is missing.");
+          bom.metadata ||= {};
+          bom.metadata.component ||= { type: "application", name: "MindQuest", version: "0.1.0" };
+          const root = bom.metadata.component;
+          root.hashes ||= [];
+          root.hashes = root.hashes.filter(h => h.alg !== "SHA-256");
+          root.hashes.push({ alg: "SHA-256", content: process.env.APK_SHA256 });
+          bom.metadata.properties ||= [];
+          const props = [
+            ["mindquest:artifact:sha256", process.env.APK_SHA256],
+            ["mindquest:artifact:workflow-run-id", process.env.APK_RUN_ID],
+            ["mindquest:artifact:package-id", "com.mindquest.app"],
+            ["mindquest:artifact:version", "0.1.0"],
+            ["mindquest:sbom:scope", "post-build Android APK binary analysis"],
+            ["mindquest:sbom:generator", "CycloneDX cdxgen 13.8.0"]
+          ];
+          const names = new Set(props.map(([name]) => name));
+          bom.metadata.properties = bom.metadata.properties.filter(p => !names.has(p.name));
+          for (const [name, value] of props) bom.metadata.properties.push({ name, value });
+          fs.writeFileSync(path, JSON.stringify(bom, null, 2) + "\n");
+          console.log(JSON.stringify({
+            specVersion: bom.specVersion,
+            components: bom.components.length,
+            rootComponent: root.name,
+            apkSha256: process.env.APK_SHA256
+          }, null, 2));
+          NODE
+          node -e 'const b=require(process.env.RUNNER_TEMP + "/mindquest-apk-sbom/bom.cdx.json"); if(b.bomFormat!=="CycloneDX" || !b.metadata.component.hashes.some(h=>h.alg==="SHA-256" && h.content===process.env.APK_SHA256)) process.exit(1);'
+
+      - name: Record SBOM and APK checksums
+        env:
+          APK_SHA256: ${{ steps.candidate.outputs.apk_sha256 }}
+        run: |
+          set -euo pipefail
+          SBOM="$RUNNER_TEMP/mindquest-apk-sbom/bom.cdx.json"
+          {
+            echo "# MindQuest V1 APK-bound SBOM evidence"
+            echo
+            echo "- Candidate workflow run: $RELEASE_RUN_ID"
+            echo "- Package: com.mindquest.app"
+            echo "- Version: 0.1.0 (version code 1)"
+            echo "- APK SHA-256: $APK_SHA256"
+            echo "- SBOM generator: CycloneDX cdxgen 13.8.0"
+            echo "- SBOM scope: post-build Android APK binary analysis"
+            echo "- CycloneDX spec version: $(node -p "require('$SBOM').specVersion")"
+            echo "- Component count: $(node -p "require('$SBOM').components.length")"
+            echo "- SBOM SHA-256: $(sha256sum "$SBOM" | cut -d ' ' -f 1)"
+            echo
+            echo "The SBOM metadata component is bound to the exact APK SHA-256 above. This is a binary-analysis inventory, not a claim that source-level and binary-level inventories are interchangeable."
+          } > "$RUNNER_TEMP/mindquest-apk-sbom/EVIDENCE.md"
+
+      - name: Upload APK-bound SBOM and evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: mindquest-v1-apk-bound-sbom
+          path: ${{ runner.temp }}/mindquest-apk-sbom/
+          if-no-files-found: error
+          retention-days: 30
