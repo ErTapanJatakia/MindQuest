@@ -11,16 +11,16 @@ on:
         required: true
         type: string
         default: "46992361466"
-      expected_apk_sha256:
-        description: "Expected SHA-256 of the frozen V1 candidate"
+      expected_apk_sha256_b64:
+        description: "Base64-encoded expected SHA-256 of the frozen V1 candidate"
         required: true
         type: string
-        default: "d01118095a98f0088969a8e634e526c346b893d1dfb54b47c66bf62c84df481b"
-      source_commit:
-        description: "Source commit used to build the signed candidate"
+        default: "ZDAxMTE4MDk1YTk4ZjAwODg5NjlhOGU2MzRlNTI2YzM0NmI4OTNkMWRmYjU0YjQ3YzY2YmY2MmM4NGRmNDgxYg=="
+      source_commit_b64:
+        description: "Base64-encoded source commit used to build the signed candidate"
         required: true
         type: string
-        default: "83e2b390cd51fd5d3d684a650da966c6c04bfbd7"
+        default: "ODNlMmIzOTBjZDUxZmQ1ZDNkNjg0YTY1MGRhOTY2YzZjMDRiZmJkNw=="
 
 permissions:
   actions: read
@@ -33,9 +33,21 @@ jobs:
     timeout-minutes: 30
     env:
       RELEASE_RUN_ID: ${{ inputs.release_run_id || '46992361466' }}
-      EXPECTED_APK_SHA256: ${{ inputs.expected_apk_sha256 || 'd01118095a98f0088969a8e634e526c346b893d1dfb54b47c66bf62c84df481b' }}
-      SOURCE_COMMIT: ${{ inputs.source_commit || '83e2b390cd51fd5d3d684a650da966c6c04bfbd7' }}
+      EXPECTED_APK_SHA256_B64: ${{ inputs.expected_apk_sha256_b64 || 'ZDAxMTE4MDk1YTk4ZjAwODg5NjlhOGU2MzRlNTI2YzM0NmI4OTNkMWRmYjU0YjQ3YzY2YmY2MmM4NGRmNDgxYg==' }}
+      SOURCE_COMMIT_B64: ${{ inputs.source_commit_b64 || 'ODNlMmIzOTBjZDUxZmQ1ZDNkNjg0YTY1MGRhOTY2YzZjMDRiZmJkNw==' }}
     steps:
+      - name: Resolve exact candidate source commit
+        id: resolve-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_commit="$(printf '%s' "$SOURCE_COMMIT_B64" | base64 --decode)"
+          if ! [[ "$source_commit" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Invalid candidate source commit."
+            exit 1
+          fi
+          echo "source_commit=$source_commit" >> "$GITHUB_OUTPUT"
+
       - name: Download frozen signed release candidate
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
@@ -48,7 +60,7 @@ jobs:
       - name: Check out exact candidate source commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: ${{ env.SOURCE_COMMIT }}
+          ref: ${{ steps.resolve-source.outputs.source_commit }}
           path: source
 
       - name: Verify exact APK identity
@@ -63,7 +75,8 @@ jobs:
           fi
           apk="${apks[0]}"
           actual="$(sha256sum "$apk" | cut -d ' ' -f 1)"
-          if [ "$actual" != "$EXPECTED_APK_SHA256" ]; then
+          expected="$(printf '%s' "$EXPECTED_APK_SHA256_B64" | base64 --decode)"
+          if [ "$actual" != "$expected" ]; then
             echo "Candidate SHA-256 mismatch."
             echo "Expected: $EXPECTED_APK_SHA256"
             echo "Actual:   $actual"
@@ -126,7 +139,7 @@ jobs:
         env:
           APK_SHA256: ${{ steps.candidate.outputs.apk_sha256 }}
           APK_RUN_ID: ${{ env.RELEASE_RUN_ID }}
-          SOURCE_COMMIT: ${{ env.SOURCE_COMMIT }}
+          SOURCE_COMMIT: ${{ steps.resolve-source.outputs.source_commit }}
         run: |
           set -euo pipefail
           export RUNTIME_DEPS_FILE="$RUNNER_TEMP/mindquest-release-runtime-dependencies.txt"
