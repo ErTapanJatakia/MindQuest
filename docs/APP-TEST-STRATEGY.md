@@ -13,7 +13,7 @@
 Use the repository's Web Validation and Security Assurance workflows. Run them against the final source candidate and record exact commit SHA, jobs, artifacts and findings. The Gradle dependency inventory supplements, but does not replace, APK validation.
 
 ## Device-only coverage
-TalkBack, Switch Access, Android system UI, gesture navigation, actual device WebView behavior, battery/low-memory conditions and RuStore installation/upgrade behavior require a real Android device or suitable emulator. No result may be marked passed until executed and recorded.
+assistive technology, assistive input, Android system UI, gesture navigation, target environment WebView behavior, battery/low-memory conditions and RuStore installation/upgrade behavior require a target Android environment or suitable emulator. No result may be marked passed until executed and recorded.
 
 ## Exit criteria
-All applicable tests pass; unresolved findings have approved dispositions; exact-main APK and package identity are verified; manual device/accessibility acceptance is recorded; release SBOM and signer are correlated; and the owner separately approves signing and RuStore submission.
+All applicable tests pass; unresolved findings have approved dispositions; exact-main APK and package identity are verified; manual platform/accessibility acceptance is recorded; release SBOM and signer are correlated; and the owner separately approves signing and RuStore submission.
