@@ -121,7 +121,7 @@ jobs:
             echo "- Source commit: $(printf '%s' "$SOURCE_COMMIT_B64" | base64 --decode)"
             echo "- APK SHA-256: $APK_SHA256"
             echo "- Parser: Android SDK Build Tools 35.0.0 dexdump"
-            echo "- Scope: DEX format/header parsing and bytecode disassembly"
+            echo "- Scope: DEX checksum verification, format/header parsing and bytecode disassembly"
             echo "- DEX files discovered: ${#dex_files[@]}"
             echo
           } > "$out/EVIDENCE.md"
@@ -137,9 +137,10 @@ jobs:
             esac
             sha="$(sha256sum "$dex" | cut -d ' ' -f 1)"
             report="$out/$name.dexdump.txt"
-            "$dexdump" -f -h "$dex" > "$report"
+            "$dexdump" -c "$dex"
+            "$dexdump" -f -h -d "$dex" > "$report"
             test -s "$report"
-            if ! grep -q 'DEX' "$report"; then
+            if ! grep -qi 'DEX file header' "$report"; then
               echo "DEX parser output did not contain expected format metadata for $name."
               exit 1
             fi
