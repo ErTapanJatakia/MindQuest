@@ -32,4 +32,4 @@ Suggested secret names for a future signed-release workflow:
 Do not create or populate these secrets until the owner has generated and securely backed up the MindQuest-specific keystore. Never paste secret values into an issue, PR, workflow input, or conversation.
 
 ## Release boundary
-Production signing, publishing, RuStore submission and release require separate explicit approval. Before distribution, verify the exact package identity, version, signing certificate and APK digest; inspect the merged manifest and permissions; reconcile an APK-bound SBOM; complete manual MobSF assessment; and pass device acceptance. A successful debug validation is not a substitute for these release gates.
+Production signing, publishing, RuStore submission and release require separate explicit approval. Before distribution, verify the exact package identity, version, signing certificate and APK digest; inspect the merged manifest and permissions; reconcile an APK-bound SBOM; complete manual MobSF assessment; and pass platform validation. A successful debug validation is not a substitute for these release gates.

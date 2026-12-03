@@ -27,10 +27,10 @@ This follows established project-controls practice: use quantifiable work-packag
 | 9 | Difficulty progression | 90 | 90 | 0 | Exact easy/medium/hard quotas validated for 5/10/15 rounds in all three regions |
 | 10 | Results screen | 90 | 90 | 0 | Result-heading focus, polite result announcement and complete per-question answer review validated |
 | 11 | Local persistence | 120 | 100 | 20 | Preferences, scoped scores, malformed-data recovery, storage-denial fallback and best-score scope regression tested; device restart remains |
-| 12 | Accessibility | 120 | 120 | 0 | Focus management, live regions, modal splash, semantic answer radio group, arrow/Home/End keyboard behavior, accessible-name and ARIA-reference audits, theme text/focus contrast checks implemented; manual TalkBack acceptance remains separate |
-| 13 | Android application shell | 180 | 100 | 80 | Gradle wrapper, debug assembly and APK artifact validated; physical-device retest, signing and release packaging remain |
+| 12 | Accessibility | 120 | 120 | 0 | Focus management, live regions, modal splash, semantic answer radio group, arrow/Home/End keyboard behavior, accessible-name and ARIA-reference audits, theme text/focus contrast checks implemented; manual assistive technology acceptance remains separate |
+| 13 | Android application shell | 180 | 100 | 80 | Gradle wrapper, debug assembly and APK artifact validated; platform retest, signing and release packaging remain |
 | 14 | Offline/security hardening | 120 | 120 | 0 | Bundled assets, CSP, no external requests and restricted WebView configuration; physical offline/security verification remains separate |
-| 15 | Device compatibility | 180 | 65 | 115 | Responsive browser checks cover eight portrait/landscape profiles across Home, Settings, Quiz and Results; physical device/density matrix remains |
+| 15 | platform compatibility | 180 | 65 | 115 | Responsive browser checks cover eight portrait/landscape profiles across Home, Settings, Quiz and Results; platform/density matrix remains |
 | 16 | Functional testing | 180 | 60 | 120 | Automated gameplay, filters, keyboard, responsive, persistence, question-cycle and results regression passed; manual Android and assistive-technology acceptance remains |
 | 17 | RuStore release readiness | 180 | 0 | 180 | Signing, store metadata, listing assets, disclosures and submission preparation not completed |
 | 18 | Documentation/release | 90 | 90 | 0 | README, architecture, roadmap, QA plan, development status and baseline reconciliation are current; legal/editorial review remains separate |
@@ -49,7 +49,7 @@ This follows established project-controls practice: use quantifiable work-packag
 | Actual engineering time logged | Not tracked |
 | Workstreams with no baseline minutes remaining | 9 |
 
-**Important:** earned minutes are weighted baseline allocations for evidenced deliverables, not actual labour time. PR #3, #4 and #5 are accepted and reconciled. Manual device, TalkBack and store acceptance are not implied by automated browser coverage.
+**Important:** earned minutes are weighted baseline allocations for evidenced deliverables, not actual labour time. PR #3, #4 and #5 are accepted and reconciled. manual platform, assistive technology and store acceptance are not implied by automated browser coverage.
 
 
 ## Credit rules going forward
@@ -64,7 +64,7 @@ This follows established project-controls practice: use quantifiable work-packag
 
 ## Verification limitations
 
-This was a repository/documentation reconciliation, not a new execution of the application. No browser runtime, official question-bank validator, CI, Android build, emulator, physical-device test, screen-reader test or RuStore submission was performed.
+This was a repository/documentation reconciliation, not a new execution of the application. No browser runtime, official question-bank validator, CI, Android build, emulator, platform test, accessibility technology test or RuStore submission was performed.
 
 
 ## Consolidated validation evidence — 2026-11-18
@@ -76,7 +76,7 @@ This was a repository/documentation reconciliation, not a new execution of the a
 - Android SDK setup, Gradle wrapper checksum validation and `assembleDebug` passed. A debug APK was uploaded as workflow artifact `mindquest-debug-apk` (888,611 bytes; artifact expires 2026-12-02).
 - The first Android build exposed an invalid `android:postSplashScreenTheme` framework attribute in `values-v31/styles.xml`; it was removed in commit `9f32f049e8133ba874bd4ad69cbb149a87530561`, and the subsequent consolidated build passed.
 - CI implementation commits: `830fad1` (browser test command), `625059c` (browser smoke suite), `4b3135e` (consolidated workflow), `9bc7daf` (lockfile-free Node setup), `870b8b6` (Ubuntu 24.04 runners), `72c5959` (Android platform-tools setup), and `73c7a40` (Chromium runner dependency adjustment).
-- Evidence-based credit added: 20 minutes to independent localization, 25 minutes to core gameplay and 35 minutes to the Android application shell. This reflects newly executed runtime/build acceptance evidence, not actual labour time. No manual functional-QA, device, screen-reader, security runtime, signing or release credit is claimed.
+- Evidence-based credit added: 20 minutes to independent localization, 25 minutes to core gameplay and 35 minutes to the Android application shell. This reflects newly executed runtime/build acceptance evidence, not actual labour time. No manual functional-QA, device, accessibility technology, security runtime, signing or release credit is claimed.
 - Updated implementation progress: 1,345 / 2,400 minutes = **56.04%**; remaining baseline 1,055 minutes. Actual engineering time remains untracked.
 
 
@@ -86,8 +86,8 @@ This was a repository/documentation reconciliation, not a new execution of the a
 - Successful workflow: [MindQuest Validation #44307367081](https://github.com/ErTapanJatakia/MindQuest/actions/runs/44307367081), head `3cbc4c417ab4fd6cd85b8c7556c90cf3febb7a58`. Both Android debug assembly and browser/content/static jobs passed.
 - Added and verified 5/10/15-question rounds, all 36 region/category/difficulty filter combinations, five viewport widths, ten theme contrast pairs, selector synchronization, keyboard focus, malformed-storage recovery, storage-denial fallback, persistence and blocked external connections.
 - The PR #2 debug APK was extracted and inspected. Size: 908,736 bytes. SHA-256: `5917e02d35b6725c1b3a0484f94f6fa7a2a4c2ac930432358f3849577043dd4d`. It is not production-signed and is not a release candidate.
-- Evidence-based credit reconciled: 200 minutes across foundation (10), visual identity (5), home (5), localization (5), core gameplay (15), game modes (15), difficulty (5), results (5), local persistence (10), accessibility (35), offline/security (35), device compatibility (20), automated functional testing (20), and documentation (15).
-- No manual device, TalkBack, native-speaker, security runtime, signing or RuStore release credit is claimed.
+- Evidence-based credit reconciled: 200 minutes across foundation (10), visual identity (5), home (5), localization (5), core gameplay (15), game modes (15), difficulty (5), results (5), local persistence (10), accessibility (35), offline/security (35), platform compatibility (20), automated functional testing (20), and documentation (15).
+- No manual platform, assistive technology, native-speaker, security runtime, signing or RuStore release credit is claimed.
 - Updated baseline: 1,545 / 2,400 minutes = **64.38%**; remaining baseline 855 minutes. Actual engineering hours remain untracked.
 
 

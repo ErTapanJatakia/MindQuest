@@ -29,7 +29,7 @@ The MindQuest documents are rewritten for MindQuest's own architecture, product,
 | Build/test instructions and coding standards | BUILD-AND-TEST-INSTRUCTIONS.md and CODING-STANDARDS.md | Node/browser + Kotlin Android build model; cloud-only validation |
 | Repository QA and automation architecture | REPOSITORY-QA-POLICY.md and REPOSITORY-AUTOMATION-ARCHITECTURE.md | Mapped to actual MindQuest GitHub workflows |
 | Regression test review | REGRESSION-TEST-REVIEW.md | Covers gameplay, storage, locale, accessibility and WebView regressions |
-| Android implementation and device acceptance | ANDROID-IMPLEMENTATION.md and ANDROID-DEVICE-ACCEPTANCE.md | Rewritten for MindQuest Kotlin/WebView shell, package identity and API boundaries |
+| Android implementation and platform validation | ANDROID-IMPLEMENTATION.md and ANDROID-platform-validation.md | Rewritten for MindQuest Kotlin/WebView shell, package identity and API boundaries |
 | Accessibility and user guide | ACCESSIBILITY-REVIEW.md, ACCESSIBILITY.md and USER-GUIDE.md | Adapted to MindQuest's five locales, ten themes and puzzle/trivia interaction |
 | Release policy, signing and verification | RELEASE-POLICY.md, ANDROID-RELEASE-SIGNING.md and RELEASE-VERIFICATION.md | Rewritten for RuStore-first distribution and separate owner approvals |
 | Third-party notices and dependency licences | THIRD-PARTY-NOTICES.md and DEPENDENCY-LICENSE-REGISTER.md | Inventory remains pending package-level licence review |

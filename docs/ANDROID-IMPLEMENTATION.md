@@ -21,4 +21,4 @@ MindQuest packages a local HTML/CSS/JavaScript game in a minimal Kotlin Android 
 - API-specific platform APIs are isolated to avoid loading unsupported classes on older Android releases.
 
 ## Validation boundary
-Static audits check source/configuration only. They do not compile Kotlin, assemble APKs, invoke Android framework callbacks, verify runtime navigation or replace emulator/physical-device testing. Exact-main Android validation and device acceptance remain release gates.
+Static audits check source/configuration only. They do not compile Kotlin, assemble APKs, invoke Android framework callbacks, verify runtime navigation or replace emulator/platform testing. Exact-main Android validation and platform validation remain release gates.

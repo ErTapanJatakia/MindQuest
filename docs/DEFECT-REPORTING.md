@@ -5,7 +5,7 @@ Use the repository's GitHub Issues page: https://github.com/ErTapanJatakia/MindQ
 
 Include:
 - MindQuest version and source/build identifier if known;
-- device model, Android version and WebView version;
+- environment details, Android version and WebView version;
 - interface language, question region and question language;
 - concise expected and actual behavior;
 - reproduction steps and frequency;

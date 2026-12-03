@@ -14,7 +14,7 @@ MindQuest's intended first distribution channel is RuStore. GitHub may support s
 1. Complete agreed feature scope and code review.
 2. Complete web/content/security validation.
 3. Complete exact-main Android build and package inspection.
-4. Complete emulator and physical-device acceptance, including accessibility/offline checks.
+4. Complete runtime acceptance, including accessibility/offline checks.
 5. Review SBOM, dependency licences, scanner findings and disclosures.
 6. Obtain explicit owner approval for production signing.
 7. Obtain explicit owner approval for RuStore upload/submission.

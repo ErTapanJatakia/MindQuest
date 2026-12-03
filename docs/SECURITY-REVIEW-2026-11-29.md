@@ -25,7 +25,7 @@
 
 ## Findings and release limitations
 1. **Exact-main Android build not evidenced.** Existing candidate APK is from an earlier SHA, not ba79f7e. Exact-main build and package validation remain pending.
-2. **Android runtime/device QA pending.** Emulator and physical-device behavior, TalkBack, switch access, lifecycle, IME, insets, offline behavior and storage recovery need candidate-build testing.
+2. **Android runtime/device QA pending.** runtime behavior, assistive technology, assistive input, lifecycle, IME, insets, offline behavior and storage recovery need candidate-build testing.
 3. **Scanner findings require disposition.** Workflow success is not a zero-finding result. Retain the above contextual triage and re-evaluate after code changes.
 4. **APK-bound SBOM pending.** Current source SBOM and Gradle inventory are not bound to an exact release APK.
 5. **Repository enforcement settings unverified.** Rulesets endpoint returned []; branch protection read failed with 403; MFA and Security-tab settings were not exposed. Scorecard also detected no branch protection.
@@ -33,7 +33,7 @@
 7. **Proprietary licence eligibility.** OSPS-LE-02.01 and LE-02.02 apply at Level 1, 2 and 3 and are unmet. Best Practices Badge is FLOSS-specific; no formal eligibility or badge claim is made.
 
 ## Overall conclusion
-MindQuest has useful source-level and automated assurance, but it is **not yet RuStore release-ready**. Remaining work: exact-main Android validation, manual/device acceptance, Security-page setting verification, dependency scan coverage, scanner finding triage, APK-bound SBOM/signing evidence and final owner approvals.
+MindQuest has useful source-level and automated assurance, but it is **not yet RuStore release-ready**. Remaining work: exact-main Android validation, manual/platform validation, Security-page setting verification, dependency scan coverage, scanner finding triage, APK-bound SBOM/signing evidence and final owner approvals.
 
 ## Evidence references
 - Security Assurance: https://github.com/ErTapanJatakia/MindQuest/actions/runs/46172457948

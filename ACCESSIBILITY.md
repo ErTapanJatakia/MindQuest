@@ -30,9 +30,9 @@ The presence of source-level support does not guarantee that every combination w
 
 ## Known limitations and verification
 
-Automated browser regression currently covers keyboard navigation and focus transitions, accessible names and ARIA references, live-region semantics, language metadata, large-text/high-contrast/reduced-motion behavior at compact widths, and contrast measurements for ten themes across twelve viewport profiles. These results are limited to the tested browser configurations and do not establish conformance. The remaining acceptance work for this release is physical Android verification with TalkBack and other supported screen readers, switch-access operation, and device-specific focus, text-scaling, contrast and layout behavior. Those checks must be recorded against the exact candidate build.
+Automated browser regression currently covers keyboard navigation and focus transitions, accessible names and ARIA references, live-region semantics, language metadata, large-text/high-contrast/reduced-motion behavior at compact widths, and contrast measurements for ten themes across twelve viewport profiles. These results are limited to the tested browser configurations and do not establish conformance. The remaining acceptance work for this release is Android platform verification with assistive technology and other supported screen readers, assistive-input operation, and platform-specific focus, text-scaling, contrast and layout behavior. Those checks must be recorded against the exact candidate build.
 
-Please report barriers with the device model, Android/browser version, assistive technology, steps to reproduce, and (if possible) a description of the affected screen. Do not include sensitive personal information in a report.
+Please report barriers with the environment details, Android/browser version, assistive technology, steps to reproduce, and (if possible) a description of the affected screen. Do not include sensitive personal information in a report.
 
 ## Feedback and remediation
 

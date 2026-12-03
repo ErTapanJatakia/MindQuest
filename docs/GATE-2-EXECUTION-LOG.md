@@ -15,12 +15,12 @@ The current `main` commit is `de326addb89a635adcce034aadc3edb6c1f768e7` (signatu
 2. Configure the four documented repository secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`. Never place secret values in source, logs, artifacts or chat.
 3. Run the gated signed-release workflow only when both `feature_scope_complete=true` and `release_signing_authorized=true` are deliberately supplied and the secrets are configured. Verify the resulting APK signature, certificate fingerprint, package identity, manifest and digest.
 4. Reconcile an SBOM against the exact signed APK and complete the manual MobSF assessment.
-5. Complete physical Android device, offline, lifecycle, TalkBack and Switch Access acceptance against the exact candidate. If minSdk 23 is retained, address API 23–25 compatibility coverage as required by the device-acceptance plan.
+5. Complete Android platform device, offline, lifecycle, assistive technology and assistive input acceptance against the exact candidate. If minSdk 23 is retained, address API 23–25 compatibility coverage as required by the platform-validation plan.
 6. Resolve the Code Scanning and Dependabot alert inventory from an authoritative GitHub view. The current connected GitHub interface has not provided those alert endpoints; successful SARIF/workflow checks must not be represented as proof that the open-alert inventory is empty. The previously observed Java CodeQL WebView JavaScript finding remains documented with a narrow source-level disposition and compensating controls.
 7. Prepare RuStore listing metadata, artwork, age-rating/content responses and accurate privacy disclosures based on the exact candidate.
 8. Obtain explicit owner authorization before any store submission or publication.
 
-No production signing, release publication or RuStore submission has been performed or authorized by this record. These automated results do not establish zero vulnerabilities, device acceptance, WCAG conformance or store readiness.
+No production signing, release publication or RuStore submission has been performed or authorized by this record. These automated results do not establish zero vulnerabilities, platform validation, WCAG conformance or store readiness.
 
 ---
 
@@ -35,7 +35,7 @@ The current `main` includes PR [#120](https://github.com/ErTapanJatakia/MindQues
 - The Android build configuration and Kotlin compilerOptions remediation represented by that candidate are now merged to main through #116 and #118. No new Android Release Validation run has been performed against the exact post-merge main SHA.
 - The current source-level WebView boundary permits only the bundled `file:///android_asset/index.html` entry point, disables remote debugging, content access, file-origin cross-file access, universal file access, popups and mixed content, and exposes no JavaScript-to-native bridge. PR #120 removes the runtime inline style mutations, moves theme palettes and progress widths into stylesheet rules, and removes `unsafe-inline` from CSP `style-src`. Its exact-head browser, gameplay, locale, persistence, accessibility, responsive, storage, Android-boundary and security checks passed. Post-merge Web Validation [run 45330680225](https://github.com/ErTapanJatakia/MindQuest/actions/runs/45330680225) and Security Assurance [run 45330680235](https://github.com/ErTapanJatakia/MindQuest/actions/runs/45330680235) also completed successfully on the merged `main` commit. This is a source-policy hardening result, not proof of complete security assurance.
 - The current source CycloneDX inventory is not an APK/runtime SBOM and does not establish complete Gradle dependency coverage. The Android dependency inventory workflow generates candidate SHA-256 metadata from the same resolver; those generated values are not independent publisher authentication. Full configuration-resolution coverage and independent publisher checksum/signature verification remain open.
-- Physical-device functional/offline/lifecycle acceptance and TalkBack/screen-reader/switch-access acceptance remain owner-level checks. Branch-protection and intentional public contact-disclosure decisions also remain open. No production signing, deployment, release publication or store submission is authorized.
+- platform functional/offline/lifecycle acceptance and assistive technology/accessibility technology/assistive-input acceptance remain owner-level checks. Branch-protection and intentional public contact-disclosure decisions also remain open. No production signing, deployment, release publication or store submission is authorized.
 
 These automated results are evidence that configured checks passed; they are not proof of zero vulnerabilities, complete security assurance, WCAG 2.2 AA conformance, or release readiness.
 
@@ -47,7 +47,7 @@ Post-merge mainline Web Validation [45128635330](https://github.com/ErTapanJatak
 
 PR #111's API 23–32 class-verification remediation and PR #113's official Gradle wrapper JVM-default restoration are merged. The Android configuration remains application ID `com.mindquest.app`, minSdk 23, compileSdk/targetSdk 35, Java/Kotlin 17, AGP 8.7.3, Kotlin plugin 2.0.21 and Gradle 8.9.
 
-Current product scope is five regions, five interface locales and five question locales: 250 stable question IDs and 1,250 localized records. The Android release-validation workflow remains manually gated by `feature_scope_complete=true`. It has not been dispatched; no current Gate 2 APK has been assembled or inspected. Do not infer Kotlin compilation, merged-manifest or APK-level security from browser/static CI. Physical-device, TalkBack/screen-reader and switch-access acceptance remain project-owner tasks. No production signing, release publication, deployment or store submission is authorized.
+Current product scope is five regions, five interface locales and five question locales: 250 stable question IDs and 1,250 localized records. The Android release-validation workflow remains manually gated by `feature_scope_complete=true`. It has not been dispatched; no current Gate 2 APK has been assembled or inspected. Do not infer Kotlin compilation, merged-manifest or APK-level security from browser/static CI. platform, assistive technology/accessibility technology and assistive-input acceptance remain project-owner tasks. No production signing, release publication, deployment or store submission is authorized.
 
 Security assurance remains open for complete tracked-file source review, independent Gradle artifact checksum/signature verification and configuration-resolution coverage, APK-level SBOM reconciliation, WebView/CSP hardening assessment, and owner-level branch-protection/contact-disclosure decisions. Generated Gradle verification metadata remains untrusted and unenforced.
 
@@ -63,7 +63,7 @@ Open toolchain upgrade proposals PR #95 (Kotlin 2.4.21), PR #97 (AGP 9.5.2) and 
 - Post-merge mainline workflow [#44851298170](https://github.com/ErTapanJatakia/MindQuest/actions/runs/44851298170) was triggered on the merge commit and is pending at the time of this update; do not report it as passed until its conclusion is observed.
 - PR #68 reconciles current five-region/five-locale scope, accessibility evidence boundaries and documentation/policy push-trigger coverage. It does not modify runtime application code or build an APK.
 - The latest remote batch is extending the manually gated debug-package inspection to verify APK min/target SDK metadata (23/35) and enforce a 30-minute validation-job timeout. The workflow remains manual, debug-only and gated by `feature_scope_complete=true`.
-- Gate 2 remains open for remote engineering closeout, debug-package inspection and project-owner physical-device/assistive-technology acceptance. No production signing, deployment or store submission is authorized.
+- Gate 2 remains open for remote engineering closeout, debug-package inspection and project-owner platform/assistive-technology acceptance. No production signing, deployment or store submission is authorized.
 
 ---
 
@@ -71,7 +71,7 @@ Last updated: 2026-11-23
 
 ## Current decision
 
-Gate 1 is complete. Gate 2 is **in progress** and is limited to release-candidate preparation, Android package validation, physical-device acceptance, assistive-technology checks, and native lifecycle/offline/storage verification. The PR #64 merge commit `c18b549651a243d59bef076216fe3335d368ab1f` has now passed its post-merge mainline workflow [#44836387831](https://github.com/ErTapanJatakia/MindQuest/actions/runs/44836387831): all 38 substantive validation steps succeeded.
+Gate 1 is complete. Gate 2 is **in progress** and is limited to release-candidate preparation, Android package validation, platform acceptance, assistive-technology checks, and native lifecycle/offline/storage verification. The PR #64 merge commit `c18b549651a243d59bef076216fe3335d368ab1f` has now passed its post-merge mainline workflow [#44836387831](https://github.com/ErTapanJatakia/MindQuest/actions/runs/44836387831): all 38 substantive validation steps succeeded.
 
 The latest confirmed mainline closeout is PR [#64](https://github.com/ErTapanJatakia/MindQuest/pull/64), merged as `c18b549651a243d59bef076216fe3335d368ab1f`. Its exact-head PR workflow [#44831721965](https://github.com/ErTapanJatakia/MindQuest/actions/runs/44831721965) passed all 38 substantive validation steps. The post-merge main workflow [#44836387831](https://github.com/ErTapanJatakia/MindQuest/actions/runs/44836387831) also passed all 38 substantive validation steps.
 
@@ -108,19 +108,19 @@ The 72.71% figure describes only the original engineering baseline. It is not an
 |---|---|---|
 | Project foundation | Gate 1 complete | Gate 2 evidence closeout |
 | Visual identity | Ten themes implemented | Final device/display polish; store artwork is later release preparation |
-| Home screen | Core experience implemented | Physical display and orientation acceptance |
+| Home screen | Core experience implemented | display and orientation acceptance |
 | Independent localization | Five interface locales, five regions and five question locales | Native Android persistence and mixed-language acceptance |
 | Question-bank architecture | Complete | Preserve guarded activation |
 | Question content | 250 IDs / 1,250 localized records complete | No content expansion planned in Gate 2 |
 | Core gameplay | Automated regression complete | Native-device round and recovery checks |
 | Game modes | 5/10/15-question browser regression complete | Native-device confirmation |
 | Difficulty progression | Automated quotas and filter matrix complete | Native-device confirmation |
-| Results screen | Automated review and announcement regression complete | TalkBack review |
+| Results screen | Automated review and announcement regression complete | assistive technology review |
 | Local persistence | Browser/fresh-context recovery complete | Android process-death and restart verification |
-| Accessibility | Automated keyboard, semantic, focus, reflow and theme checks complete | TalkBack and switch-access checks on device |
+| Accessibility | Automated keyboard, semantic, focus, reflow and theme checks complete | assistive technology and assistive-input checks in the target environment |
 | Android application shell | Static source/configuration audits pass | Manually gated debug package inspection and installation |
-| Offline/security hardening | Browser and static checks pass | Airplane-mode and runtime network observation on device |
-| Device compatibility | Twelve browser viewport profiles covered | Physical device, density, orientation and inset matrix |
+| Offline/security hardening | Browser and static checks pass | Airplane-mode and runtime network observation in the target environment |
+| platform compatibility | Twelve browser viewport profiles covered | platform, density, orientation and inset matrix |
 | Functional testing | Gate 1 automated suite green | Manual Android functional regression |
 | RuStore release readiness | Not started | Separate release preparation and authorization |
 | Documentation/release | Gate 1 closeout merged | Maintain current Gate 2 evidence |
@@ -145,7 +145,7 @@ The current Android shell source audit checks and passes for:
 - Manifest backup disabled, cleartext disabled, no declared permissions or additional Android components.
 - Package ID `com.mindquest.app`, min SDK 23, target SDK 35, Java/Kotlin 17, pinned Android Gradle Plugin 8.7.3, Kotlin plugin 2.0.21 and Gradle 8.9 wrapper.
 
-These are static source/configuration checks, not Kotlin compilation, runtime Android security testing or physical-device evidence.
+These are static source/configuration checks, not Kotlin compilation, runtime Android security testing or platform evidence.
 
 ### Candidate workflow hardening
 
@@ -159,16 +159,16 @@ The manually dispatched workflow `.github/workflows/android-release-validation.y
 
 This workflow does not sign a release APK, deploy the application or submit to RuStore. It must not be dispatched until all agreed feature work and pre-build review are complete.
 
-## Physical Android acceptance — pending
+## Android platform acceptance — pending
 
 These checks require an actual Android device and must not be inferred from browser viewport tests or static source audits.
 
-1. Install and launch the exact Gate 2 debug validation artifact; record device model, Android version, display size/density, package/version and APK SHA-256.
+1. Install and launch the exact Gate 2 debug validation artifact; record platform configuration, Android version, display size/density, package/version and APK SHA-256.
 2. Test portrait/landscape, display scaling, large text, cutouts, status/navigation bars and keyboard resizing.
 3. Complete 5-, 10- and 15-question rounds, answer review, streaks, replay and all independent language/region selectors.
 4. Exercise app background/foreground, Activity recreation, process termination and relaunch. Confirm preferences and best scores persist and interrupted rounds are not recorded as completed scores.
 5. Test a clean install and all core flows in airplane mode; observe app-originated network traffic separately from OS traffic.
-6. Complete TalkBack end-to-end, including splash, selectors, answer selection, feedback, progress, results and review. Assess switch-access navigation where supported.
+6. Complete assistive technology end-to-end, including splash, selectors, answer selection, feedback, progress, results and review. Assess assistive-input navigation where supported.
 7. Verify large text, high contrast, reduced motion, forced-colors-equivalent system behavior and visible focus.
 8. Record each result with steps, expected/actual behavior, device/OS/accessibility versions and evidence. Leave any unperformed check open.
 
@@ -178,7 +178,7 @@ These checks require an actual Android device and must not be inferred from brow
 - No APK/Gradle validation until the agreed feature scope is complete and reviewed and the manually dispatched workflow is explicitly confirmed with `feature_scope_complete=true`.
 - A debug validation APK is not a release candidate.
 - No production signing, production deployment or RuStore submission without separate explicit authorization.
-- Do not claim WCAG 2.2 AA conformance, TalkBack certification, penetration-test completion or store approval from these checks.
+- Do not claim WCAG 2.2 AA conformance, assistive technology certification, penetration-test completion or store approval from these checks.
 
 ## Defect protocol
 
@@ -190,7 +190,7 @@ Capture exact reproduction steps and evidence; classify application defect, test
 
 - PR #64 is merged; exact-head CI #44831721965 and post-merge mainline CI #44836387831 both passed all 38 substantive validation steps.
 - The post-merge run completed browser/gameplay, locale and storage persistence, accessibility, responsive/theme, offline, fail-closed content, Android build-boundary, Android WebView/lifecycle and Android manifest checks.
-- This is the first fully green mainline result after the Gate 2 workflow-hardening merge. It does not build an APK and does not close physical-device, TalkBack/switch-access, native process-death, Android offline-runtime or manual package-acceptance items.
+- This is the first fully green mainline result after the Gate 2 workflow-hardening merge. It does not build an APK and does not close platform, assistive technology/assistive-input, native process-death, Android offline-runtime or manual package-acceptance items.
 - The release workflow remains deliberately manual and gated. The `feature_scope_complete=true` input must only be used after the agreed implementation scope has been reviewed. The connected GitHub integration cannot dispatch this workflow; it must be started from the repository Actions page.
 - The debug validation workflow is additionally protected by a static CI audit against production signing, release assembly, publishing and store submission. No signing, deployment or store submission is authorized.
 
@@ -202,7 +202,7 @@ Capture exact reproduction steps and evidence; classify application defect, test
 - The audit now guards against release assembly/signing/publishing paths, enforces read-only repository permissions for routine feature CI, retains the 14-day debug-artifact retention boundary, and checks debug-only package evidence including package/version identity, permissions, bundled offline assets and APK SHA-256.
 - This PR changed audit/documentation only; it did not modify runtime app code or question content and did not build an APK.
 - PR #65 exact-head success does not itself establish a post-merge mainline run on `1fab23c732e4e4a26811e5db0483595934a8def6`; that evidence must be recorded only after the corresponding run is observed.
-- Gate 2 remains in progress. Physical installation/display/orientation, TalkBack and switch access, native process-death/storage recovery, airplane-mode runtime observation and manual candidate-package acceptance remain outstanding.
+- Gate 2 remains in progress. Physical installation/display/orientation, assistive technology and assistive input, native process-death/storage recovery, airplane-mode runtime observation and manual candidate-package acceptance remain outstanding.
 - No APK/Gradle build, production signing, deployment or RuStore submission has been performed or authorized.
 
 
@@ -214,7 +214,7 @@ Capture exact reproduction steps and evidence; classify application defect, test
 - The PR #67 workflow is exact-head PR evidence. A post-merge mainline run on `e044efa1bd7171e1c3bb601c87ae2fa9126abb43` has not been observed; do not claim one passed.
 - PR #67 is documentation-only. It does not build an APK, execute Gradle or close native/physical acceptance.
 - The CI push path filter is being expanded to include project documentation and policy files so future docs-only main-branch changes receive the same required regression suite after merge.
-- Gate 2 remains open for final remote review and debug-package validation, followed by project-owner physical Android and assistive-technology acceptance. No signing, deployment or store submission is authorized.
+- Gate 2 remains open for final remote review and debug-package validation, followed by project-owner Android platform and assistive-technology acceptance. No signing, deployment or store submission is authorized.
 
 
 ## Latest verified Gate 2 checkpoint — PR #72 (2026-11-21)
@@ -224,7 +224,7 @@ Capture exact reproduction steps and evidence; classify application defect, test
 - Post-merge mainline CI [#44858943902](https://github.com/ErTapanJatakia/MindQuest/actions/runs/44858943902) passed all 38 substantive validation steps on the merge commit.
 - The compact-phone hero overlap correction and actual rendered-text geometry regression are now merged and green. The regression remains enabled across the 12 responsive profiles.
 - The remote status checkpoint is documented in [Gate 2 remote engineering status](GATE-2-REMOTE-ENGINEERING-STATUS-2026-11-21.md).
-- Gate 2 remains open: no debug APK has been built/inspected; physical-device, TalkBack/switch-access, native process-death/storage and airplane-mode runtime acceptance remain outstanding. The remote hand-off has not yet been declared.
+- Gate 2 remains open: no debug APK has been built/inspected; platform, assistive technology/assistive-input, native process-death/storage and airplane-mode runtime acceptance remain outstanding. The remote hand-off has not yet been declared.
 - No APK/Gradle build, production signing, deployment or RuStore submission occurred in this batch. No release authorization is inferred.
 
 ## Post-PR #73 mainline closeout — 2026-11-21
@@ -234,7 +234,7 @@ Capture exact reproduction steps and evidence; classify application defect, test
 - Final passing steps include question exhaustion/cycle restart/replay, persistence and site-data reset, fresh-context preferences and interrupted-round recovery, multilingual live announcements and answer review, keyboard focus isolation, Android build-boundary, WebView/lifecycle source and manifest security audits.
 - Remote source/configuration and disclosure review reconfirmed the Android package identity/version and SDK configuration, local-only WebView boundaries, disabled backup/cleartext, no declared manifest permissions, and privacy/accessibility limitations.
 - The manually gated debug APK workflow has not been dispatched or executed. No APK/Gradle build, artifact inspection, signing, deployment or store submission has occurred.
-- Gate 2 remains open pending gated debug-package build/inspection and project-owner physical-device, native lifecycle/offline/storage and assistive-technology acceptance. No remote hand-off is declared yet.
+- Gate 2 remains open pending gated debug-package build/inspection and project-owner platform, native lifecycle/offline/storage and assistive-technology acceptance. No remote hand-off is declared yet.
 - To run the package validation after the agreed feature scope is confirmed complete, the project owner must manually dispatch `.github/workflows/android-release-validation.yml` with `feature_scope_complete=true`. The connected GitHub integration has no workflow-dispatch action.
 
 

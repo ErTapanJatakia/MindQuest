@@ -64,9 +64,9 @@ The Kotlin/AGP/Gradle major-version Dependabot proposals are held together as a 
 
 Routine GitHub Actions validation is active and covers content structure, syntax, browser gameplay, localization, accessibility semantics, persistence, responsive behavior, offline isolation, source security audits, Android manifest/WebView source boundaries, dependency scanning and SBOM generation.
 
-The Android APK validation workflow is separate, manually dispatched and gated by `feature_scope_complete=true`. Do not run it until the agreed feature scope is confirmed complete. Browser/static CI does not prove Kotlin compilation, APK integrity, native lifecycle behavior, physical-device compatibility, TalkBack/switch-access acceptance, WCAG conformance, penetration-test completion or store approval.
+The Android APK validation workflow is separate, manually dispatched and gated by `feature_scope_complete=true`. Do not run it until the agreed feature scope is confirmed complete. Browser/static CI does not prove Kotlin compilation, APK integrity, native lifecycle behavior, platform compatibility, assistive technology/assistive-input acceptance, WCAG conformance, penetration-test completion or store approval.
 
-Physical-device and assistive-technology acceptance are performed by the project owner against the exact candidate APK. Production signing, release publication, deployment and store submission require separate explicit authorization.
+platform and assistive-technology acceptance are performed by the project owner against the exact candidate APK. Production signing, release publication, deployment and store submission require separate explicit authorization.
 
 ## Engineering guardrails
 
