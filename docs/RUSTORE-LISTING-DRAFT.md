@@ -1,0 +1,147 @@
+# MindQuest — RuStore Listing Draft (V1)
+
+**Status:** Draft for owner review; not approved for store submission  
+**Prepared:** 3 December 2026  
+**Binary target:** Frozen signed V1 candidate, package `com.mindquest.app`, versionCode `1`, versionName `0.1.0`  
+**Binary SHA-256:** `edb1140b22141d2b92166faee81585578fd6880eb60f944b56226677f8d89d72`
+
+This document is proposed listing copy and a metadata checklist. It is not a RuStore submission and does not settle the platform's age-rating or content questionnaire.
+
+## 1. Proposed listing identity
+
+| Field | Draft |
+|---|---|
+| App name | MindQuest — Мозговой вызов |
+| Name length | 27 characters (within 30-character limit) |
+| Category | Games — Quiz / Trivia (confirm exact RuStore category taxonomy) |
+| Short description (English) | A free offline trivia challenge across five regions and five languages. |
+| Short description (Russian) | Бесплатная офлайн-викторина: пять регионов и пять языков. |
+| Tags (up to five) | Trivia; Quiz; Puzzle; Education; Offline |
+| Developer contact | ertapanjatakia@yandex.com |
+| Privacy policy | https://github.com/ErTapanJatakia/MindQuest/blob/main/PRIVACY-POLICY.md |
+| Website | https://linktr.ee/ertapanjatakia |
+
+The Russian copy is a draft and needs native-speaker editorial review before submission. Verify the app-name character count and all field limits in the live RuStore console before saving.
+
+## 2. Detailed description — English draft
+
+**Stay Curious. Outsmart the Ordinary.**
+
+Give your mind a quick daily challenge with MindQuest, a free, offline-first trivia and puzzle game.
+
+Explore five question-bank regions:
+- India
+- Russia
+- United States
+- Spain
+- Peru
+
+Choose how you want to play. Interface language, question region and question language are independent settings, so you can, for example, use an English interface with questions about Russia in Russian.
+
+**Five interface and question languages**
+- English (India)
+- English (United States)
+- Russian
+- Spanish (Spain)
+- Spanish (Peru)
+
+**Make each round your own**
+- Choose 5, 10 or 15 questions per round
+- Select a region, category and difficulty
+- Explore Geography, History, Science and Culture
+- Get answer feedback and review explanations after a round
+- Track your streak and locally saved best scores
+- Personalise the experience with ten colour themes
+- Use large-text, high-contrast and reduced-motion settings
+
+**Play offline**
+Question content and application assets are bundled with the app. Ordinary gameplay does not require an internet connection, an account or a cloud profile.
+
+MindQuest is free to use and does not include in-app purchases, subscriptions or advertising in the current V1 design.
+
+Questions and translations are maintained as a regional, multilingual question bank. The game is designed for learning and entertainment; players should independently verify facts where accuracy is important.
+
+## 3. Подробное описание — русский черновик
+
+**Будь любознателен. Думай шире.**
+
+MindQuest — бесплатная офлайн-викторина с вопросами и интеллектуальными заданиями. Проверьте свои знания, выбирайте темы и открывайте новые факты в удобном темпе.
+
+**Пять регионов вопросов**
+- Индия
+- Россия
+- США
+- Испания
+- Перу
+
+**Пять языков интерфейса и вопросов**
+- Английский (Индия)
+- Английский (США)
+- Русский
+- Испанский (Испания)
+- Испанский (Перу)
+
+Язык интерфейса, регион вопросов и язык вопросов настраиваются независимо друг от друга. Например, можно использовать русский интерфейс и отвечать на вопросы об Индии на английском языке.
+
+**Настройте каждый раунд**
+- Выбирайте раунды из 5, 10 или 15 вопросов
+- Настраивайте регион, категорию и сложность
+- Изучайте географию, историю, науку и культуру
+- Получайте обратную связь после ответа и просматривайте разбор ответов
+- Следите за серией правильных ответов и лучшими результатами
+- Выбирайте одну из десяти цветовых тем
+- Используйте настройки крупного текста, высокой контрастности и уменьшения анимации
+
+**Играйте без подключения к интернету**
+Вопросы и необходимые ресурсы приложения входят в состав приложения. Для обычной игры не нужны учётная запись, облачный профиль или подключение к интернету.
+
+В текущей версии MindQuest бесплатен: без рекламы, подписок и встроенных покупок.
+
+Игра предназначена для обучения и развлечения. Если точность факта имеет практическое значение, рекомендуем дополнительно проверять информацию по надёжным источникам.
+
+Russian wording requires native-speaker editorial approval. Confirm terminology, punctuation and store-market suitability before publication.
+
+## 4. Console decisions still required
+
+| Field | Proposed handling | Release status |
+|---|---|---|
+| Category | Games / Quiz or Trivia | Confirm exact console option |
+| Age rating | Determine from actual question content and RuStore questionnaire | Open; do not guess |
+| Content markings | Answer every current console question truthfully | Open |
+| Search tags | Use up to five tags above if available | Verify taxonomy |
+| Countries/territories | Confirm desired distribution availability | Owner decision |
+| Developer contact | Use the listed email; confirm inbox is monitored | Confirm |
+| Privacy/data safety | Declare local preferences and best scores; no account/backend/ads/analytics in V1 design; reconcile console choices with actual APK | Open |
+| Russian listing | Native-speaker review | Open |
+| English listing | Owner review | Open |
+
+## 5. Store media production checklist
+
+RuStore listing media is not yet included in this draft. Prepare and validate separately:
+
+- [ ] App icon: PNG/JPG, 512 × 512 px, at most 3 MB, full-bleed background.
+- [ ] At least three phone screenshots for the phone listing; each PNG/JPG and at most 3 MB.
+- [ ] Ensure screenshots show the actual frozen V1 interface and do not contain mock features, unsupported claims or system UI.
+- [ ] Check screenshot dimensions against RuStore's current limits (mobile maximum 2160 × 3840 px).
+- [ ] If tablet screenshots are supplied, include at least three for that device type and keep each at most 5 MB.
+- [ ] Prepare Russian and/or English screenshot captions; have Russian text reviewed.
+- [ ] Do not use WCAG/W3C conformance marks or imply independent accessibility certification in listing media.
+
+## 6. Critical binary/listing consistency review
+
+The source HTML currently contains a splash-screen WCAG 2.2 AA badge/link. The product requirements document says not to display or imply a conformance badge without a valid evaluation. This is a material consistency issue: the exact frozen candidate's shipped UI must be checked against that requirement before the candidate can be called upload-ready. Do not imply WCAG 2.2 AA conformance in the store listing. Any change to the app UI would require a new release candidate, new signing and a complete re-verification; documentation-only changes do not alter the frozen APK.
+
+## 7. Upload-ready checklist
+
+- [ ] Owner approves final English and Russian copy.
+- [ ] Russian copy receives native-speaker review.
+- [ ] RuStore category, age rating, content markings and availability are confirmed in the console.
+- [ ] Icon and required screenshots are prepared and pass format/size/dimension checks.
+- [ ] Privacy/data-safety declarations are reconciled with the exact uploaded APK.
+- [ ] The splash-screen conformance badge inconsistency is resolved in the release candidate or explicitly assessed and corrected before upload.
+- [ ] Exact APK SHA-256, package, version and signing certificate are verified against the file selected for upload.
+- [ ] Signed candidate artifact and evidence are preserved before the recorded 17 December 2026 artifact expiry.
+- [ ] Final required CI and repository security-inventory review are complete.
+- [ ] Owner authorizes RuStore upload and submission.
+
+**Readiness statement:** This is a usable metadata draft, not an upload-ready release package. The APK, media, console declarations and the UI conformance-badge inconsistency remain subject to the gates above.
