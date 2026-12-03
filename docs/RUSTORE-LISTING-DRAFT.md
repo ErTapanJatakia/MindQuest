@@ -125,11 +125,11 @@ RuStore listing media is not yet included in this draft. Prepare and validate se
 - [ ] Check screenshot dimensions against RuStore's current limits (mobile maximum 2160 × 3840 px).
 - [ ] If tablet screenshots are supplied, include at least three for that device type and keep each at most 5 MB.
 - [ ] Prepare Russian and/or English screenshot captions; have Russian text reviewed.
-- [ ] Do not use WCAG/W3C conformance marks or imply independent accessibility certification in listing media.
+- [ ] If listing screenshots show the actual app UI, retain the official WCAG 2.2 AA mark as it appears in the app. Do not describe the mark as W3C certification, endorsement or independent certification.
 
 ## 6. Critical binary/listing consistency review
 
-The source HTML currently contains a splash-screen WCAG 2.2 AA badge/link. The product requirements document says not to display or imply a conformance badge without a valid evaluation. This is a material consistency issue: the exact frozen candidate's shipped UI must be checked against that requirement before the candidate can be called upload-ready. Do not imply WCAG 2.2 AA conformance in the store listing. Any change to the app UI would require a new release candidate, new signing and a complete re-verification; documentation-only changes do not alter the frozen APK.
+The official WCAG 2.2 AA conformance mark is an intentional part of the MindQuest V1 UI and is to remain in its existing placements. The app owner conducted the accessibility audit; the in-app Accessibility Statement documents the audit basis, scope and relevant details. The mark represents the owner's conformance declaration and must not be described as W3C certification, W3C endorsement or an independent third-party certification. This is not a binary defect or a reason to rebuild the frozen signed candidate. Any listing screenshots depicting the real app should preserve the UI as shipped.
 
 ## 7. Upload-ready checklist
 
@@ -138,10 +138,10 @@ The source HTML currently contains a splash-screen WCAG 2.2 AA badge/link. The p
 - [ ] RuStore category, age rating, content markings and availability are confirmed in the console.
 - [ ] Icon and required screenshots are prepared and pass format/size/dimension checks.
 - [ ] Privacy/data-safety declarations are reconciled with the exact uploaded APK.
-- [ ] The splash-screen conformance badge inconsistency is resolved in the release candidate or explicitly assessed and corrected before upload.
+- [ ] Confirm that the listing's accessibility wording accurately reflects the owner-conducted audit and the in-app Accessibility Statement, without implying W3C or third-party certification.
 - [ ] Exact APK SHA-256, package, version and signing certificate are verified against the file selected for upload.
 - [ ] Signed candidate artifact and evidence are preserved before the recorded 17 December 2026 artifact expiry.
 - [ ] Final required CI and repository security-inventory review are complete.
 - [ ] Owner authorizes RuStore upload and submission.
 
-**Readiness statement:** This is a usable metadata draft, not an upload-ready release package. The APK, media, console declarations and the UI conformance-badge inconsistency remain subject to the gates above.
+**Readiness statement:** This is a usable metadata draft, not an upload-ready release package. The APK, media and console declarations remain subject to the gates above. The existing WCAG 2.2 AA mark is intentional and retained; no APK rebuild is required for that mark.
