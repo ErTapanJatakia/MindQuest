@@ -64,7 +64,7 @@ The listing should explain the five supported interface locales and five questio
 - Screenshots must show real, current functionality, avoid Android/system UI and unsupported claims, and match app orientation.
 - Screenshot text should be Russian or English under the current moderation guidance.
 
-A review of the current `main` repository tree found no PNG/JPG/WebP listing-media files. This does not rule out assets held outside the repository; the final listing media still needs to be assembled and checked against the specifications above.
+The listing media is maintained outside the repository: the owner has confirmed that the compliant 512 × 512 icon is ready for direct RuStore-console upload. A validated GitHub Actions artifact contains 30 phone portrait PNGs (432 × 768) and 30 tablet landscape PNGs (1280 × 800), all below 3 MB. The ZIP SHA-256 is `b617708e2d534b339162d4ba2e5b2fce0b51b8c310abdcd5dca14283b06fa22c`; artifact ID `15751076506` expires 17 December 2026. The captures are browser-rendered views of the bundled app UI, not Android system screenshots. The owner must still select the final images and upload the icon/media in RuStore.
 
 ## 5. Privacy, content and moderation
 
@@ -92,9 +92,9 @@ RuStore's documentation states that processed files remain available for 14 days
 
 ## 8. MindQuest release gates
 
-- [ ] Final Russian/English store title, short description and detailed description reviewed.
+- [ ] Final Russian/English store title, short description and detailed description reviewed; Russian copy still needs native-speaker editorial approval.
 - [ ] Category, age rating, content markings, search tags and developer contact finalised.
-- [ ] Compliant 512 × 512 mobile icon and at least three compliant phone screenshots prepared; tablet screenshots if tablet media is supplied.
+- [x] Media assets prepared: owner-confirmed 512 × 512 icon; 30 validated phone screenshots and 30 validated tablet screenshots. Final console upload and image selection remain open.
 - [ ] Store privacy/data-safety declarations reconciled against the exact frozen candidate and privacy policy.
 - [ ] Exact uploaded APK digest, package, version and signing certificate independently verified.
 - [ ] Live GitHub WebView CodeQL alert disposition and complete Code Scanning/Dependabot inventory verified; connector access to the full alert inventory has not been established.
