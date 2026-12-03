@@ -1,22 +1,20 @@
 name: MindQuest APKID Release Candidate Triage
 
 on:
-  pull_request:
-    paths:
-      - ".github/workflows/apkid-release-candidate-triage.yml"
-      - ".github/requirements-apkid.txt"
   workflow_dispatch:
     inputs:
       release_run_id:
         description: "GitHub Actions run ID containing the signed MindQuest release candidate"
         required: true
         type: string
-        default: "46992361466"
       expected_apk_sha256_b64:
         description: "Base64-encoded expected SHA-256 of the frozen V1 candidate"
         required: true
         type: string
-        default: "ZDAxMTE4MDk1YTk4ZjAwODg5NjlhOGU2MzRlNTI2YzM0NmI4OTNkMWRmYjU0YjQ3YzY2YmY2MmM4NGRmNDgxYg=="
+      source_commit_b64:
+        description: "Base64-encoded source commit used to build the signed candidate"
+        required: true
+        type: string
 
 permissions:
   actions: read
@@ -28,9 +26,33 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      RELEASE_RUN_ID: ${{ inputs.release_run_id || '46992361466' }}
-      EXPECTED_APK_SHA256_B64: ${{ inputs.expected_apk_sha256_b64 || 'ZDAxMTE4MDk1YTk4ZjAwODg5NjlhOGU2MzRlNTI2YzM0NmI4OTNkMWRmYjU0YjQ3YzY2YmY2MmM4NGRmNDgxYg==' }}
+      RELEASE_RUN_ID: ${{ inputs.release_run_id }}
+      EXPECTED_APK_SHA256_B64: ${{ inputs.expected_apk_sha256_b64 }}
+      SOURCE_COMMIT_B64: ${{ inputs.source_commit_b64 }}
     steps:
+      - name: Validate candidate workflow run identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected_commit="$(printf '%s' "$SOURCE_COMMIT_B64" | base64 --decode)"
+          run_json="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RELEASE_RUN_ID")"
+          actual_commit="$(jq -r '.head_sha' <<<"$run_json")"
+          event="$(jq -r '.event' <<<"$run_json")"
+          conclusion="$(jq -r '.conclusion' <<<"$run_json")"
+          if [ "$event" != "workflow_dispatch" ] || [ "$conclusion" != "success" ]; then
+            echo "Candidate source run must be a successful workflow_dispatch run."
+            exit 1
+          fi
+          if [ "$actual_commit" != "$expected_commit" ]; then
+            echo "Candidate source commit mismatch."
+            echo "Expected: $expected_commit"
+            echo "Actual:   $actual_commit"
+            exit 1
+          fi
+          echo "Verified candidate source run $RELEASE_RUN_ID at commit $actual_commit"
+
       - name: Download frozen signed release candidate
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
@@ -90,6 +112,7 @@ jobs:
             echo "# MindQuest V1 APKiD triage"
             echo
             echo "- Candidate run ID: $RELEASE_RUN_ID"
+            echo "- Candidate source commit: $(printf '%s' "$SOURCE_COMMIT_B64" | base64 --decode)"
             echo "- Candidate SHA-256: ${{ steps.candidate.outputs.apk_sha256 }}"
             echo "- Scanner: APKiD 3.2.0 (hash-locked dependencies)"
             echo "- Scope: static APK heuristic identification only"
