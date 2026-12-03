@@ -70,7 +70,15 @@ jobs:
           base="https://github.com/owasp-dep-scan/blint/releases/download/$version"
           curl --fail --location --silent --show-error "$base/$asset" --output "$asset"
           curl --fail --location --silent --show-error "$base/$asset.sha256" --output "$asset.sha256"
-          sha256sum --check "$asset.sha256"
+          expected="$(awk 'NR == 1 { print $1 }' "$asset.sha256")"
+          actual="$(sha256sum "$asset" | cut -d ' ' -f 1)"
+          test -n "$expected"
+          if [ "$actual" != "$expected" ]; then
+            echo "blint binary checksum mismatch."
+            echo "Expected: $expected"
+            echo "Actual:   $actual"
+            exit 1
+          fi
           chmod 0755 "$asset"
           "./$asset" --version
           echo "$RUNNER_TEMP/$asset" > "$RUNNER_TEMP/blint-path.txt"
