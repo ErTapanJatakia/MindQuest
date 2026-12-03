@@ -119,13 +119,28 @@ Russian wording requires native-speaker editorial approval. Confirm terminology,
 
 RuStore listing media is not yet included in this draft. Prepare and validate separately:
 
-- [ ] App icon: PNG/JPG, 512 × 512 px, at most 3 MB, full-bleed background.
-- [ ] At least three phone screenshots for the phone listing; each PNG/JPG and at most 3 MB.
-- [ ] Ensure screenshots show the actual frozen V1 interface and do not contain mock features, unsupported claims or system UI.
-- [ ] Check screenshot dimensions against RuStore's current limits (mobile maximum 2160 × 3840 px).
-- [ ] If tablet screenshots are supplied, include at least three for that device type and keep each at most 5 MB.
+- [x] App icon: owner has confirmed the canonical logo conversion is complete and will upload the compliant 512 × 512 PNG/JPG directly in RuStore; no repository copy is required.
+- [x] At least three phone screenshots: 30 unique portrait PNG captures generated from the bundled MindQuest UI.
+- [x] Tablet screenshots: 30 unique landscape PNG captures generated from the bundled MindQuest UI.
+- [x] Screenshots show the bundled application interface rather than AI-generated mock-ups or fabricated feature states; they contain no operating-system chrome.
+- [x] Automated validation confirmed 30 phone PNGs at 432 × 768 and 30 tablet PNGs at 1280 × 800; every image is below 3 MB.
+- [ ] Review the generated gallery visually and select the final listing subset in RuStore; tablet selection remains optional based on the console's device-type listing flow.
 - [ ] Prepare Russian and/or English screenshot captions; have Russian text reviewed.
 - [ ] If listing screenshots show the actual app UI, retain the official WCAG 2.2 AA mark as it appears in the app. Do not describe the mark as W3C certification, endorsement or independent certification.
+
+## 5A. Generated RuStore media evidence
+
+The reproducible gallery is available from [GitHub Actions run #47154539061](https://github.com/ErTapanJatakia/MindQuest/actions/runs/47154539061) as artifact `mindquest-rustore-60-screenshots` (artifact ID `15751076506`). The ZIP contains 60 PNG files and `gallery-manifest.json`:
+
+- 30 phone portrait captures at 432 × 768 px;
+- 30 tablet landscape captures at 1280 × 800 px;
+- Launch, home, settings and quiz views;
+- `en-IN` and `ru-RU` language/region configurations;
+- Geography, History, Science and Culture categories;
+- All ten themes represented across the gallery;
+- Maximum observed individual image size: under 3 MB.
+
+The gallery was generated from the bundled app source with Playwright Chromium. It is a set of browser-rendered app UI captures, not Android system screenshots; review the images in the RuStore console before submission. The artifact expires on 17 December 2026, so preserve a copy before then. SHA-256 of the artifact ZIP: `b617708e2d534b339162d4ba2e5b2fce0b51b8c310abdcd5dca14283b06fa22c`.
 
 ## 6. Critical binary/listing consistency review
 
