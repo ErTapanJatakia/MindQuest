@@ -20,8 +20,8 @@ const server = createServer(async (request, response) => {
 });
 
 const locales = [
-  { code: "en-IN", region: "IN", themes: ["obsidian","midnight","aurora","ocean","forest","ember","royal","rose"] },
-  { code: "ru-RU", region: "RU", themes: ["midnight","aurora","ocean","forest","ember","royal","rose","sand"] }
+  { code: "en-IN", region: "IN", themes: ["obsidian","midnight","aurora","ocean","forest","ember","royal"] },
+  { code: "ru-RU", region: "RU", themes: ["ocean","forest","ember","royal","rose","sand","paper"] }
 ];
 const categories = ["Geography","History","Science","Culture"];
 const records = [];
