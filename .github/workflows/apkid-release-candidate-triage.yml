@@ -11,11 +11,11 @@ on:
         required: true
         type: string
         default: "46992361466"
-      expected_apk_sha256:
-        description: "Expected SHA-256 of the frozen V1 candidate"
+      expected_apk_sha256_b64:
+        description: "Base64-encoded expected SHA-256 of the frozen V1 candidate"
         required: true
         type: string
-        default: "d01118095a98f0088969a8e634e526c346b893d1dfb54b47c66bf62c84df481b"
+        default: "ZDAxMTE4MDk1YTk4ZjAwODg5NjlhOGU2MzRlNTI2YzM0NmI4OTNkMWRmYjU0YjQ3YzY2YmY2MmM4NGRmNDgxYg=="
 
 permissions:
   actions: read
@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 15
     env:
       RELEASE_RUN_ID: ${{ inputs.release_run_id || '46992361466' }}
-      EXPECTED_APK_SHA256: ${{ inputs.expected_apk_sha256 || 'd01118095a98f0088969a8e634e526c346b893d1dfb54b47c66bf62c84df481b' }}
+      EXPECTED_APK_SHA256_B64: ${{ inputs.expected_apk_sha256_b64 || 'ZDAxMTE4MDk1YTk4ZjAwODg5NjlhOGU2MzRlNTI2YzM0NmI4OTNkMWRmYjU0YjQ3YzY2YmY2MmM4NGRmNDgxYg==' }}
     steps:
       - name: Download frozen signed release candidate
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
@@ -51,9 +51,10 @@ jobs:
           fi
           apk="${apks[0]}"
           actual="$(sha256sum "$apk" | cut -d ' ' -f 1)"
-          if [ "$actual" != "$EXPECTED_APK_SHA256" ]; then
+          expected="$(printf '%s' "$EXPECTED_APK_SHA256_B64" | base64 --decode)
+          if [ "$actual" != "$expected" ]; then
             echo "Candidate SHA-256 mismatch."
-            echo "Expected: $EXPECTED_APK_SHA256"
+            echo "Expected: $expected"
             echo "Actual:   $actual"
             exit 1
           fi
