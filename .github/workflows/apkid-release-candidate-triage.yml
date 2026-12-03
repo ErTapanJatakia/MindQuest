@@ -51,7 +51,7 @@ jobs:
           fi
           apk="${apks[0]}"
           actual="$(sha256sum "$apk" | cut -d ' ' -f 1)"
-          expected="$(printf '%s' "$EXPECTED_APK_SHA256_B64" | base64 --decode)
+          expected="$(printf '%s' "$EXPECTED_APK_SHA256_B64" | base64 --decode)"
           if [ "$actual" != "$expected" ]; then
             echo "Candidate SHA-256 mismatch."
             echo "Expected: $expected"
