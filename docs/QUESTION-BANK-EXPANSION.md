@@ -50,7 +50,7 @@ Routine CI also runs browser/gameplay, persistence, offline isolation, accessibi
 
 ## Android and release boundary
 
-**No Android APK is to be assembled as part of routine feature-development or security-assurance work.** The separate Android validation workflow remains manually gated by `feature_scope_complete=true` and must be dispatched only after the complete agreed feature scope is implemented and reviewed. Physical-device, TalkBack/screen-reader and switch-access acceptance remain owner-performed against the exact candidate build. Production signing, publication and store submission require separate authorization.
+**No Android APK is to be assembled as part of routine feature-development or security-assurance work.** The separate Android validation workflow remains manually gated by `feature_scope_complete=true` and must be dispatched only after the complete agreed feature scope is implemented and reviewed. platform, assistive technology/accessibility technology and assistive-input acceptance remain owner-performed against the exact candidate build. Production signing, publication and store submission require separate authorization.
 
 ## Historical note
 
