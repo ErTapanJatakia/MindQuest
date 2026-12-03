@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - ".github/workflows/apkid-release-candidate-triage.yml"
+      - ".github/requirements-apkid.txt"
   workflow_dispatch:
     inputs:
       release_run_id:
@@ -67,9 +68,9 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install pinned APKiD scanner
+      - name: Install hash-locked APKiD scanner
         run: |
-          python -m pip install --disable-pip-version-check --no-cache-dir "apkid==3.2.0"
+          python -m pip install --disable-pip-version-check --no-cache-dir --require-hashes --only-binary=:all: -r .github/requirements-apkid.txt
           apkid --help
 
       - name: Run APKiD heuristic scan
@@ -85,7 +86,7 @@ jobs:
             echo
             echo "- Candidate run ID: $RELEASE_RUN_ID"
             echo "- Candidate SHA-256: ${{ steps.candidate.outputs.apk_sha256 }}"
-            echo "- Scanner: APKiD 3.2.0"
+            echo "- Scanner: APKiD 3.2.0 (hash-locked dependencies)"
             echo "- Scope: static APK heuristic identification only"
             echo
             echo "## Interpretation guardrails"
