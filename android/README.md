@@ -64,7 +64,7 @@ The WebView needs local file access to load `file:///android_asset/index.html`. 
 
 - For API 35 and newer, the WebView applies system-bar and display-cutout insets as content padding. This keeps the game interface inside the safe visible area while retaining the platform edge-to-edge window behaviour.
 - The inset listener is only installed on API 35+, matching the target-SDK edge-to-edge enforcement boundary. No AndroidX dependency or permission is added.
-- Rendering around gesture navigation, three-button navigation, cutouts and keyboard/IME remains subject to runtime device validation.
+- Rendering around gesture navigation, three-button navigation, cutouts and keyboard/IME remains subject to runtime platform validation.
 
 
 - The same API 35+ safe-inset calculation includes the on-screen keyboard (IME), so the WebView's usable area can respond when Android displays the keyboard.
@@ -104,4 +104,4 @@ The web/content CI now runs `npm run audit:android-webview` when Android sources
 - API 35+ insets account for system bars, display cutouts and the IME.
 - Application ID, min/target SDK, Gradle plugin versions, Gradle wrapper distribution and canonical asset source remain pinned.
 
-This is a static source/configuration audit. It does not compile Kotlin, run Gradle, assemble an APK, inspect a binary, exercise Android framework callbacks or replace emulator/physical-device validation. The final Android workflow remains deferred until the feature scope is complete.
+This is a static source/configuration audit. It does not compile Kotlin, run Gradle, assemble an APK, inspect a binary, exercise Android framework callbacks or replace emulator/platform validation. The final Android workflow remains deferred until the feature scope is complete.
