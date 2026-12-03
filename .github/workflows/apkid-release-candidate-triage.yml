@@ -68,7 +68,7 @@ jobs:
 
       - name: Install pinned APKiD scanner
         run: |
-          python -m pip install --disable-pip-version-check --no-cache-dir "apkid==2.1.5"
+          python -m pip install --disable-pip-version-check --no-cache-dir "apkid==3.2.0"
           apkid --help
 
       - name: Run APKiD heuristic scan
@@ -84,7 +84,7 @@ jobs:
             echo
             echo "- Candidate run ID: $RELEASE_RUN_ID"
             echo "- Candidate SHA-256: ${{ steps.candidate.outputs.apk_sha256 }}"
-            echo "- Scanner: APKiD 2.1.5"
+            echo "- Scanner: APKiD 3.2.0"
             echo "- Scope: static APK heuristic identification only"
             echo
             echo "## Interpretation guardrails"
