@@ -122,16 +122,25 @@ try {
       }
     }
 
-    // A second settings position makes the full preference set visible without cropping.
+    // Bottom settings views expose accessibility and round-length controls.
+    for (const [index, locale] of locales.entries()) {
+      const page = await newApp(...dimensions);
+      await dismissSplash(page);
+      await configure(page, locale, { roundLength: index === 0 ? "10" : "15", theme: index === 0 ? "paper" : "sand" });
+      await page.locator("#settings-open").click();
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      await capture(page, device, `${String(28 + index).padStart(2,"0")}-settings-${locale.code}-accessibility-and-round.png`,
+        `${locale.code} settings — accessibility controls and ${index === 0 ? "10" : "15"}-question round`, locale.code);
+      await page.close();
+    }
     {
       const locale = locales[1];
       const page = await newApp(...dimensions);
       await dismissSplash(page);
-      await configure(page, locale);
+      await configure(page, locale, { category: "Science", difficulty: "hard", theme: "sand", roundLength: "15" });
       await page.locator("#settings-open").click();
-      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-      await capture(page, device, "30-settings-ru-RU-accessibility-and-round.png",
-        "Russian settings — accessibility controls and round length", locale.code);
+      await capture(page, device, "30-settings-ru-RU-science-hard.png",
+        "Russian settings — Science category, hard difficulty, Desert Sand theme, 15-question round", locale.code);
       await page.close();
     }
   }
