@@ -46,7 +46,7 @@ The expanded Spain and Peru content is activated only after guarded structural v
 
 ## Themes and presentation
 
-The application includes ten themes. Theme selection must persist locally, apply consistently across every view and state, maintain readable contrast, and remain usable in forced-colors and reduced-motion settings. Automated regression covers the ten-theme responsive accessibility matrix. Physical display rendering and device-specific appearance remain subject to device acceptance.
+The application includes ten themes. Theme selection must persist locally, apply consistently across every view and state, maintain readable contrast, and remain usable in forced-colors and reduced-motion settings. Automated regression covers the ten-theme responsive accessibility matrix. display rendering and platform-specific appearance remain subject to platform validation.
 
 ## Accessibility and policy surfaces
 
@@ -55,7 +55,7 @@ The application includes ten themes. Theme selection must persist locally, apply
 - Provide an Accessibility Statement link on applicable policy/help surfaces.
 - Do not display or imply a WCAG/W3C conformance badge or logo as proof of compliance without a valid evaluation.
 - Browser automation covers keyboard navigation, focus order, semantic answer controls, accessible names, ARIA references, language metadata, live-region semantics, responsive large-text/high-contrast/reduced-motion states and theme contrast cases.
-- Physical Android assistive-technology acceptance (including TalkBack and switch access) remains a separate manual release gate.
+- Android platform assistive-technology acceptance (including assistive technology and assistive input) remains a separate manual release gate.
 - Do not claim WCAG 2.2 AA conformance or assistive-technology certification based solely on automated tests.
 
 ## Launch experience
@@ -68,7 +68,7 @@ On each cold application launch, show the branded splash experience with the log
 - All 125 independent selector combinations are tested.
 - Browser regression, offline-isolation, security source audits and Android manifest checks pass on the exact candidate commit.
 - Theme contrast, keyboard navigation and browser accessibility regression pass.
-- Physical Android, TalkBack/switch-access and native lifecycle acceptance are completed by the project owner.
+- Android platform, assistive technology/assistive-input and native lifecycle acceptance are completed by the project owner.
 - Privacy and accessibility documents accurately describe the exact shipped build.
-- The final debug validation APK is inspected for package identity/version, manifest permissions, bundled offline assets and SHA-256 before device acceptance.
+- The final debug validation APK is inspected for package identity/version, manifest permissions, bundled offline assets and SHA-256 before platform validation.
 - Production signing, release publication and RuStore submission require separate explicit authorization.
