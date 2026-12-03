@@ -1,15 +1,15 @@
 # MindQuest V1 post-merge evidence reconciliation — 2026-12-03
 
-**Scope:** Evidence refresh after merging PRs #146 and #147. Documentation-only; no application source, signed APK, signing material or release artifact was changed.
+**Scope:** Evidence refresh after merging PRs #146–#150 and inspecting the latest mainline security artifacts. Documentation-only; no application source, signed APK, signing material or release artifact is changed by this record.
 
 ## Consolidated repository state
 
-- Main commit: `6d2eb1c96af2df348f05e545d395282fe9b96d2a`
-- PR #146 (APKiD triage): merged.
-- PR #147 (APK-bound CycloneDX SBOM): merged.
-- Open pull requests: zero.
-- [Web Validation #530](https://github.com/ErTapanJatakia/MindQuest/actions/runs/47017137415): completed successfully.
-- [Security Assurance #253](https://github.com/ErTapanJatakia/MindQuest/actions/runs/47017137373): completed successfully. CodeQL Java/Kotlin, CodeQL JavaScript/TypeScript, Trivy, DevSkim, OSV and OpenSSF Scorecard jobs succeeded.
+- Main commit: `8a3428ab5d57551e781f95dea949e5f768bb4c4f` (PR #150 merge; GPG signature verified).
+- PRs #146 (APKiD triage), #147 (APK-bound CycloneDX SBOM), #148 (post-merge evidence reconciliation), #149 (RuStore requirements reconciliation) and #150 (public release documentation cleanup): merged.
+- Open pull requests: zero at the time of this refresh.
+- [Web Validation #539](https://github.com/ErTapanJatakia/MindQuest/actions/runs/47031411899): completed successfully on the current main commit.
+- [Security Assurance #260](https://github.com/ErTapanJatakia/MindQuest/actions/runs/47031412014): completed successfully on the current main commit. CodeQL Java/Kotlin, CodeQL JavaScript/TypeScript, Trivy, DevSkim, OSV and OpenSSF Scorecard jobs succeeded.
+- PR #150 exact-head checks also succeeded: [Web Validation](https://github.com/ErTapanJatakia/MindQuest/actions/runs/47027931428), [Security Assurance](https://github.com/ErTapanJatakia/MindQuest/actions/runs/47027931362), [Dependency Review](https://github.com/ErTapanJatakia/MindQuest/actions/runs/47027931104) and [Android Dependency Inventory](https://github.com/ErTapanJatakia/MindQuest/actions/runs/47027931031).
 
 ## Exact signed candidate identity
 
@@ -19,7 +19,34 @@
 - Candidate source commit: `83e2b390cd51fd5d3d684a650da966c6c04bfbd7`
 - APK SHA-256: `d01118095a98f0088969a8e634e526c346b893d1dfb54b47c66bf62c84df481b`
 
-The candidate remains frozen. The documentation changes do not rebuild or re-sign it.
+The candidate remains frozen. These documentation changes do not rebuild or re-sign it.
+
+## Latest mainline security artifact inspection
+
+Artifacts from Security Assurance run [47031412014](https://github.com/ErTapanJatakia/MindQuest/actions/runs/47031412014) were downloaded and their SARIF contents inspected:
+
+| Scanner | SARIF result count |
+|---|---:|
+| CodeQL Java/Kotlin | 1 |
+| CodeQL JavaScript/TypeScript | 0 |
+| Microsoft DevSkim | 0 |
+| Trivy filesystem | 0 |
+| OSV Scanner | 0 |
+
+The OSV job log confirms that three dependency lockfiles and 216 package entries were scanned, with zero vulnerabilities reported by that scan.
+
+### Outstanding CodeQL Java/Kotlin result
+
+- Rule: `java/android/websettings-javascript-enabled`
+- Location: `android/app/src/main/java/com/mindquest/app/MainActivity.kt:34`
+- SARIF message: JavaScript execution enabled in WebView.
+- SARIF security-severity metadata: 7.8; warning level; medium precision.
+- The SARIF result has no `suppressions` entry. The explanatory source comment does not remove the finding from the analysis output.
+- This is an observed result in the latest SARIF artifact. It does not, by itself, establish the current state of the separate GitHub Security alert record.
+
+The WebView is used for the bundled offline game entry point. Source review confirmed that remote navigation is blocked, file/content access is disabled, universal access from file URLs is disabled, JavaScript/native bridging is absent, popup/multiple-window support is disabled, mixed content is blocked, and WebView debugging is disabled. The bundled HTML applies a restrictive local-content policy; a static scan of `app/src/app.js` found no matches for common dynamic-HTML or dynamic-code sinks including `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval`, `new Function`, `srcdoc` or `javascript:`.
+
+These controls reduce exposure but do not make the CodeQL result disappear or prove the absence of every WebView attack path. JavaScript remains necessary for the current game UI. Do not suppress or dismiss the finding merely to obtain a green dashboard. A defensible residual-risk disposition remains a release gate; any proposed source hardening must preserve gameplay and would require a new signed candidate if application code changes.
 
 ## Latest APK-bound CycloneDX artifact
 
@@ -57,16 +84,16 @@ APKiD's DEX YARA-module issue remains a scanner-coverage limitation. It is not a
 
 | Gate | Current status |
 |---|---|
-| Consolidated main CI | Passed |
-| Open PRs | Zero |
+| Current mainline Web Validation and Security Assurance | Passed |
+| Open PRs | Zero at this refresh |
 | Signed candidate identity and signature | Previously verified; candidate remains frozen |
 | MobSF static score | 100/100, Grade A, Low Risk; static-only result |
 | APKiD Resources Confusion | Explained false positive for this exact APK |
 | APKiD DEX YARA coverage | Limitation remains |
 | APK-bound SBOM | Generated, independently inspected, hash-bound |
-| WebView JavaScript CodeQL alert | Intentional use and compensating controls documented; live alert state / final disposition not verified |
+| WebView JavaScript CodeQL finding | One result remains in latest Java/Kotlin SARIF; residual-risk disposition required |
+| Full GitHub Code Scanning / Dependabot alert inventory | Not verified; SARIF scan outputs are not a substitute for the full alert inventory |
 | MobSF exported-component discrepancy | Manifest inventory reconciled; scanner's underlying reason unknown |
-| Full GitHub Code Scanning / Dependabot alert inventory | Not verified |
 | Exact-hash malware reputation / sandbox checks | Not completed; no indexed public search results are not a clean verdict |
 | RuStore listing and submission | Pending |
 
