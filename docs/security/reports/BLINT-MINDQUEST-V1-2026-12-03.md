@@ -3,24 +3,32 @@
 ## Artifact identity
 
 - Signed candidate workflow run: [46992361466](https://github.com/ErTapanJatakia/MindQuest/actions/runs/46992361466)
+- Candidate source commit: `83e2b390cd51fd5d3d684a650da966c6c04bfbd7`
 - APK SHA-256: `d01118095a98f0088969a8e634e526c346b893d1dfb54b47c66bf62c84df481b`
-- Binary SBOM workflow run: [47004758127](https://github.com/ErTapanJatakia/MindQuest/actions/runs/47004758127)
-- SBOM artifact: `mindquest-v1-apk-bound-sbom` (artifact ID `15671456011`)
+- Binary SBOM workflow run: [47005129751](https://github.com/ErTapanJatakia/MindQuest/actions/runs/47005129751)
+- SBOM artifact: `mindquest-v1-apk-bound-sbom` (artifact ID `15671074006`)
 - Generator: OWASP blint 4.0.1, checksum-verified standalone release
 - SBOM format: CycloneDX 1.7
-- SBOM SHA-256: `67b711a58493969ac46acbea64a0d1b8bd3f99e0edc3c065f4599c50e4e2f93b`
+- SBOM SHA-256: `d132a876c55a3c0fafc8a289c7dbddce340c6fe9c75a4dc5b41fb6ad4800fee9`
 - DEX callgraph SHA-256: `494c4d2f53c102b4d70495428107bd55fe44bd878ca7040e2426fab8471c8b3d`
 
-The workflow downloaded the original signed release artifact and verified its APK SHA-256 before scanning. The SBOM root application component carries the same SHA-256 and the original candidate workflow run ID. No APK rebuild or re-signing occurred.
+The workflow downloaded the original signed release artifact and verified its APK SHA-256 before scanning. It checked out the exact source commit used to build the APK, verified the release runtime dependency set from that commit's Gradle lockfile, and bound the CycloneDX root application component to the APK hash and candidate run ID. No APK rebuild or re-signing occurred.
 
-## Binary inventory coverage
+## Reconciled binary and runtime inventory
 
-- CycloneDX root application: `pkg:android/com.mindquest.app@0.1.0`
-- One binary-derived component was identified: `classes.dex`.
-- DEX identity evidence confidence: 0.2, based on binary analysis.
-- Deep DEX analysis produced a callgraph with 12,626 nodes and 32,377 edges.
+The final CycloneDX BOM contains three components:
 
-This is useful post-build evidence, but it is not a complete third-party dependency inventory. Android binaries may have stripped library metadata and merged libraries into DEX. Keep this binary-derived SBOM alongside the source/Gradle dependency inventory; do not interpret the single DEX component as proof that the APK has no third-party code.
+| Component | Version | Evidence |
+|---|---:|---|
+| `classes.dex` | `0.1.0` | Detected by deep post-build DEX analysis |
+| `org.jetbrains.kotlin:kotlin-stdlib` | `2.4.21` | Exact candidate source commit's `releaseRuntimeClasspath` lockfile |
+| `org.jetbrains:annotations` | `13.0` | Exact candidate source commit's `releaseRuntimeClasspath` lockfile |
+
+The Gradle lockfile check verified that these are the two and only two entries marked for `releaseRuntimeClasspath` in the candidate source commit. The DEX callgraph includes Kotlin runtime classes and JetBrains annotation symbols, which is consistent with the resolved runtime set.
+
+The DEX callgraph contains 12,626 nodes and 32,377 edges. The broad source/repository SBOM remains a separate artifact because it includes build, lint, test and workflow dependencies; it must not be mistaken for the app runtime inventory.
+
+This is a reconciled APK-bound inventory, not a claim that binary analysis alone can recover every original library boundary after code merging and metadata stripping.
 
 ## Blint behavioural indicators
 
@@ -52,11 +60,12 @@ Blint catalogued an `HttpURLConnection` service reference. The DEX callgraph exp
 |---|---|
 | Exact APK hash binding | Verified |
 | CycloneDX structure | Valid CycloneDX 1.7 |
+| Candidate source commit binding | Verified |
+| Release runtime dependency set | Two exact Gradle-locked components reconciled |
 | Deep DEX callgraph | Generated |
 | WebView JavaScript indicator | Expected behaviour; compensating controls documented; alert disposition remains separate |
 | Kotlin reflection indicator | Attributed to Kotlin runtime paths |
 | HTTP service reference | Kotlin standard-library capability; no app-origin caller identified |
-| Third-party dependency completeness | Not established by binary SBOM alone |
 | Malware reputation / sandbox analysis | Still required |
 
 This report is limited to the exact APK SHA-256 above. It is not a malware-free verdict, independent certification, or RuStore acceptance statement.
