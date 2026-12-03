@@ -1,6 +1,6 @@
 # GitHub Security Page and Repository Security Controls — MindQuest
 
-**Review date:** 2026-11-29
+**Review date:** 2026-12-03
 
 ## Purpose
 Map GitHub Security tab and repository-level controls required before RuStore distribution. A workflow or policy document does not prove the corresponding repository setting is enabled.
@@ -10,8 +10,8 @@ Map GitHub Security tab and repository-level controls required before RuStore di
 | Control | Status | Evidence / note |
 |---|---|---|
 | Vulnerability reporting contact | Met | SECURITY.md publishes cyber.litigation.advisor@gmail.com |
-| Security Assurance workflow | Met | CodeQL, Semgrep, MobSFscan, DevSkim, Trivy, OSV, Scorecard and source SBOM |
-| Dependency inventory | Partial | Current-main Gradle inventory exists; complete JS and APK correlation pending |
+| Security Assurance workflow | Met | CodeQL, Semgrep, DevSkim, Trivy, OSV, Scorecard and source SBOM |
+| Dependency inventory | Partial | Current-main Gradle inventory exists; APK-bound binary SBOM correlation is being completed |
 | Mainline scanner run | Met (execution) | Run 46172457948 on ba79f7e completed successfully |
 | Private vulnerability reporting feature | Unverified | Security tab setting not readable by current integration |
 | Dependabot alerts | Unverified | Alerts API unavailable to this review |
@@ -24,8 +24,7 @@ Map GitHub Security tab and repository-level controls required before RuStore di
 | Required checks / reviews | Unverified | Must be read from repository Settings |
 | Privileged MFA | Unverified | Account-level settings not exposed |
 
-
-## Release-candidate static assessment update — 2026-12-02
+## Release-candidate static assessment update — 2026-12-03
 
 | Evidence | Result | Scope / disposition |
 |---|---|---|
@@ -34,13 +33,16 @@ Map GitHub Security tab and repository-level controls required before RuStore di
 | Secure findings / hotspots | 2 / 0 | Includes tapjacking-prevention capability (MSTG-PLATFORM-9) |
 | Malware permission matches | 0/25 | MobSF permission heuristic inventory |
 | Other common permission matches | 0/44 | MobSF permission heuristic inventory |
-| APKID | Manual triage pending | `Resources Confusion` heuristic; unknown DEX compiler/YARA messages are not confirmed vulnerabilities |
+| APKiD 3.2.0 — Resources Confusion | Explained false positive for this APK | Rule counts raw path-string occurrences; four distinct resource XML paths are repeated across the resource table and signing metadata, producing 12 matches |
+| APKiD DEX YARA issue | Scanner coverage limitation | DEX was identified but not recognised by APKiD's YARA module; not a malware verdict or a clean DEX assessment |
 | Exported components | Reconciliation pending | MobSF reports zero exported components; compare with the release workflow's MAIN/LAUNCHER-only manifest evidence |
 
 - Candidate APK SHA-256: `d01118095a98f0088969a8e634e526c346b893d1dfb54b47c66bf62c84df481b`.
-- Detailed privacy-redacted report archive: [MobSF MindQuest v1 assessment](security/reports/MOBSF-MINDQUEST-V1-2026-12-02.md).
+- Detailed MobSF report archive: [MobSF MindQuest v1 assessment](security/reports/MOBSF-MINDQUEST-V1-2026-12-02.md).
+- APKiD scan evidence: [workflow run 47004192266](https://github.com/ErTapanJatakia/MindQuest/actions/runs/47004192266).
+- Manual APKiD rule and package-structure triage: [APKiD MindQuest V1 report](security/reports/APKID-MINDQUEST-V1-2026-12-03.md).
 - Assessment is static only; it does not establish dynamic testing, malware sandbox execution, independent certification or store acceptance.
-- Remaining follow-up: APKiD heuristic triage, exported-component reconciliation, APK-bound SBOM reconciliation, separate exact-hash malware checks and current Security-tab alert review.
+- Remaining follow-up: exported-component reconciliation, APK-bound SBOM and source inventory reconciliation, exact-hash malware checks and current Security-tab alert review.
 - The owner-supplied PDF contains personal contact/certificate attributes; the public archive intentionally excludes those values.
 
 ## Required Security-page review
