@@ -1,0 +1,106 @@
+name: MindQuest APKID Release Candidate Triage
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/apkid-release-candidate-triage.yml"
+  workflow_dispatch:
+    inputs:
+      release_run_id:
+        description: "GitHub Actions run ID containing the signed MindQuest release candidate"
+        required: true
+        type: string
+        default: "46992361466"
+      expected_apk_sha256:
+        description: "Expected SHA-256 of the frozen V1 candidate"
+        required: true
+        type: string
+        default: "d01118095a98f0088969a8e634e526c346b893d1dfb54b47c66bf62c84df481b"
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  apkid-triage:
+    name: Scan exact signed V1 candidate with APKiD
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      RELEASE_RUN_ID: ${{ inputs.release_run_id || '46992361466' }}
+      EXPECTED_APK_SHA256: ${{ inputs.expected_apk_sha256 || 'd01118095a98f0088969a8e634e526c346b893d1dfb54b47c66bf62c84df481b' }}
+    steps:
+      - name: Download frozen signed release candidate
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: mindquest-v1-signed-release-candidate
+          repository: ${{ github.repository }}
+          run-id: ${{ env.RELEASE_RUN_ID }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/mindquest-candidate
+
+      - name: Identify candidate and verify immutable SHA-256
+        id: candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t apks < <(find "$RUNNER_TEMP/mindquest-candidate" -type f -name '*.apk' -print)
+          if [ "${#apks[@]}" -ne 1 ]; then
+            echo "Expected exactly one APK in the signed release artifact; found ${#apks[@]}."
+            exit 1
+          fi
+          apk="${apks[0]}"
+          actual="$(sha256sum "$apk" | cut -d ' ' -f 1)"
+          if [ "$actual" != "$EXPECTED_APK_SHA256" ]; then
+            echo "Candidate SHA-256 mismatch."
+            echo "Expected: $EXPECTED_APK_SHA256"
+            echo "Actual:   $actual"
+            exit 1
+          fi
+          echo "apk_path=$apk" >> "$GITHUB_OUTPUT"
+          echo "apk_sha256=$actual" >> "$GITHUB_OUTPUT"
+          echo "Verified frozen candidate SHA-256: $actual"
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned APKiD scanner
+        run: |
+          python -m pip install --disable-pip-version-check --no-cache-dir "apkid==2.1.5"
+          apkid --help
+
+      - name: Run APKiD heuristic scan
+        env:
+          APK_PATH: ${{ steps.candidate.outputs.apk_path }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/mindquest-apkid"
+          apkid "$APK_PATH" | tee "$RUNNER_TEMP/mindquest-apkid/apkid-human-readable.txt"
+          apkid --json "$APK_PATH" > "$RUNNER_TEMP/mindquest-apkid/apkid-results.json"
+          {
+            echo "# MindQuest V1 APKiD triage"
+            echo
+            echo "- Candidate run ID: $RELEASE_RUN_ID"
+            echo "- Candidate SHA-256: ${{ steps.candidate.outputs.apk_sha256 }}"
+            echo "- Scanner: APKiD 2.1.5"
+            echo "- Scope: static APK heuristic identification only"
+            echo
+            echo "## Interpretation guardrails"
+            echo
+            echo "APKiD signatures are heuristic indicators, not vulnerability or malware verdicts. Any result requires manual validation against the APK structure and build provenance. A clean result does not establish malware-free status."
+            echo
+            echo "## Raw scanner output"
+            echo
+            echo 'See the attached human-readable and JSON scanner outputs.'
+          } > "$RUNNER_TEMP/mindquest-apkid/README.md"
+
+      - name: Upload APKiD evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: mindquest-v1-apkid-triage
+          path: ${{ runner.temp }}/mindquest-apkid/
+          if-no-files-found: warn
+          retention-days: 30
