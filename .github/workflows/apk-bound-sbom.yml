@@ -1,26 +1,20 @@
 name: MindQuest APK-Bound CycloneDX SBOM
 
 on:
-  pull_request:
-    paths:
-      - ".github/workflows/apk-bound-sbom.yml"
   workflow_dispatch:
     inputs:
       release_run_id:
         description: "GitHub Actions run ID containing the signed MindQuest release candidate"
         required: true
         type: string
-        default: "46992361466"
       expected_apk_sha256_b64:
         description: "Base64-encoded expected SHA-256 of the frozen V1 candidate"
         required: true
         type: string
-        default: "ZDAxMTE4MDk1YTk4ZjAwODg5NjlhOGU2MzRlNTI2YzM0NmI4OTNkMWRmYjU0YjQ3YzY2YmY2MmM4NGRmNDgxYg=="
       source_commit_b64:
         description: "Base64-encoded source commit used to build the signed candidate"
         required: true
         type: string
-        default: "ODNlMmIzOTBjZDUxZmQ1ZDNkNjg0YTY1MGRhOTY2YzZjMDRiZmJkNw=="
 
 permissions:
   actions: read
@@ -32,9 +26,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      RELEASE_RUN_ID: ${{ inputs.release_run_id || '46992361466' }}
-      EXPECTED_APK_SHA256_B64: ${{ inputs.expected_apk_sha256_b64 || 'ZDAxMTE4MDk1YTk4ZjAwODg5NjlhOGU2MzRlNTI2YzM0NmI4OTNkMWRmYjU0YjQ3YzY2YmY2MmM4NGRmNDgxYg==' }}
-      SOURCE_COMMIT_B64: ${{ inputs.source_commit_b64 || 'ODNlMmIzOTBjZDUxZmQ1ZDNkNjg0YTY1MGRhOTY2YzZjMDRiZmJkNw==' }}
+      RELEASE_RUN_ID: ${{ inputs.release_run_id }}
+      EXPECTED_APK_SHA256_B64: ${{ inputs.expected_apk_sha256_b64 }}
+      SOURCE_COMMIT_B64: ${{ inputs.source_commit_b64 }}
     steps:
       - name: Resolve exact candidate source commit
         id: resolve-source
