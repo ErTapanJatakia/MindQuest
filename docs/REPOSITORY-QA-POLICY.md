@@ -11,7 +11,7 @@ Define minimum validation evidence for source and release changes.
 5. Android manifest and WebView source audits.
 6. Security scanners and dependency analysis.
 7. Exact-main Android package validation.
-8. Emulator and physical-device acceptance.
+8. Emulator and platform acceptance.
 
 ## Pull request acceptance
 Changes must include relevant tests, documentation updates, security/privacy/accessibility impact and review of workflow output. Scanner findings require a recorded disposition, not merely a green job.
