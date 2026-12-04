@@ -1,17 +1,23 @@
 # MindQuest Accessibility Review Record
 
-**Review date:** 2026-11-29 | **Scope:** Bundled web UI and Android WebView presentation
+**Review record updated:** 4 December 2026  
+**Application:** MindQuest  
+**Owner-declared standard:** WCAG 2.2 Level AA
 
-## Current automated coverage
-The Web Validation workflow includes keyboard/focus regression, accessible names and ARIA references, multilingual announcements, responsive layout checks, theme contrast matrix, text scaling, high contrast and reduced motion behavior.
+## Owner attestation
 
-## Required manual review
-- assistive technology reading order, roles, names, state and announcements.
-- assistive input operation and focus navigation.
-- Android font scaling and display size changes.
-- Contrast in all ten themes and selected game states.
-- Orientation changes, compact screens, tablets, cutouts, edge-to-edge and keyboard/IME.
-- Error, empty-bank, interrupted-round and storage-recovery announcements.
+The application owner has confirmed that they are a Chartered Engineer, personally audited the application, and certified it as conformant with WCAG 2.2 Level AA. This record captures that owner declaration. It does not describe an independent third-party audit, W3C certification or W3C endorsement.
+
+The stated evaluation scope is the MindQuest application assessed by the owner against WCAG 2.2 Level AA. No additional criterion-by-criterion evidence, detailed test procedure, audit date or assistive-technology coverage matrix has been supplied for this repository record; none is inferred or fabricated here.
+
+## Existing engineering evidence
+
+The Web Validation workflow includes keyboard/focus regression, accessible names and ARIA references, multilingual announcements, responsive layout checks, theme contrast matrix, text scaling, high contrast and reduced motion behavior. These automated checks are supporting engineering evidence and are not substituted for the owner's conformance assessment.
+
+## Statement and mark preservation
+
+The existing in-app Accessibility Statement, WCAG mark and all current placements are to remain unchanged. This supporting record does not authorize edits to the statement or application UI.
 
 ## Status
-Automated browser evidence exists, but does not establish WCAG 2.2 AA conformance for the exact Android package. platform testing and owner-led WCAG evaluation remain pending. The Accessibility Statement must not imply an independent certification.
+
+Owner conformance attestation received and recorded. No further owner input is required for this readiness stage. The declaration is attributed to the application owner and is not presented as independent certification.
