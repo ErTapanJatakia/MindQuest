@@ -570,7 +570,7 @@
         "explanation": "Паломничество направляется к часовне Эль-Росио в Альмонте, провинция Уэльва, Андалусия."
       },
       "es-ES": {
-        "question": "¿En qué provincia española se encuentra el santuario central de la romería del Rocío?",
+        "question": "¿En qué provincia española se encuentra la ermita del Rocío, destino de la romería?",
         "options": {
           "a": "Cádiz",
           "b": "Málaga",
@@ -580,7 +580,7 @@
         "explanation": "La peregrinación se dirige a la ermita del Rocío, en Almonte, provincia de Huelva, Andalucía."
       },
       "es-PE": {
-        "question": "¿En qué provincia de España se encuentra el santuario principal de la romería del Rocío?",
+        "question": "¿En qué provincia de España se encuentra la ermita del Rocío, destino de la romería?",
         "options": {
           "a": "Cádiz",
           "b": "Málaga",
@@ -606,7 +606,7 @@
           "c": "Cordillera Blanca",
           "d": "Huaytapallana Range"
         },
-        "explanation": "The Cordillera Blanca is described by UNESCO and USGS as the world's highest or most extensive tropical mountain range with glaciers."
+        "explanation": "The USGS identifies the Cordillera Blanca as the world's most extensive tropical ice-covered mountain range."
       },
       "en-US": {
         "question": "Which mountain range in Peru is recognised as the world's most extensive tropical ice-covered range?",
@@ -616,7 +616,7 @@
           "c": "Cordillera Blanca",
           "d": "Huaytapallana Range"
         },
-        "explanation": "The Cordillera Blanca is described by UNESCO and USGS as the world's highest or most extensive tropical mountain range with glaciers."
+        "explanation": "The USGS identifies the Cordillera Blanca as the world's most extensive tropical ice-covered mountain range."
       },
       "ru-RU": {
         "question": "Какой горный хребет Перу считается крупнейшим в мире тропическим горным массивом, покрытым льдом?",
@@ -626,27 +626,27 @@
           "c": "Кордильера-Бланка",
           "d": "хребет Уайтапальяна"
         },
-        "explanation": "Кордильера-Бланка описывается ЮНЕСКО и Геологической службой США как крупнейший или самый высокий тропический горный массив с ледниками."
+        "explanation": "По данным Геологической службы США, Кордильера-Бланка — самая обширная в мире тропическая горная система, покрытая льдом."
       },
       "es-ES": {
-        "question": "¿Qué cordillera del Perú es reconocida como la más extensa del mundo entre las cordilleras tropicales cubiertas de hielo?",
+        "question": "¿Qué cordillera peruana alberga la mayor extensión de glaciares tropicales del mundo?",
         "options": {
           "a": "Cordillera Negra",
           "b": "Cordillera Vilcanota",
           "c": "Cordillera Blanca",
           "d": "Cordillera Huaytapallana"
         },
-        "explanation": "La Cordillera Blanca es descrita por la UNESCO y el USGS como la cordillera tropical con glaciares más extensa o más alta del mundo."
+        "explanation": "El Servicio Geológico de Estados Unidos identifica la Cordillera Blanca como la cordillera tropical con mayor extensión glaciar del mundo."
       },
       "es-PE": {
-        "question": "¿Qué cadena montañosa del Perú se reconoce como la más extensa del mundo entre las cordilleras tropicales con hielo?",
+        "question": "¿Qué cordillera del Perú alberga la mayor extensión de glaciares tropicales del mundo?",
         "options": {
           "a": "Cordillera Negra",
           "b": "Cordillera Vilcanota",
           "c": "Cordillera Blanca",
           "d": "Cordillera Huaytapallana"
         },
-        "explanation": "La Cordillera Blanca es descrita por la UNESCO y el USGS como la cordillera tropical glaciar más extensa del mundo."
+        "explanation": "Según el Servicio Geológico de Estados Unidos, la Cordillera Blanca es la cordillera tropical con mayor extensión glaciar del mundo."
       }
     }
   },
