@@ -89,7 +89,7 @@
       "en-US":t("Which Peruvian region is home to Colca Canyon?",["Arequipa","Cusco","Loreto","Piura"],"Colca Canyon is a major natural attraction in the Arequipa region of southern Peru."),
       "ru-RU":t("В каком регионе Перу находится знаменитый каньон Колка?",["Арекипа","Куско","Лорето","Пьюра"],"Каньон Колка — известная природная достопримечательность региона Арекипа на юге Перу."),
       "es-ES":t("¿En qué región peruana se encuentra el famoso cañón del Colca?",["Arequipa","Cusco","Loreto","Piura"],"El cañón del Colca es uno de los principales atractivos naturales de la región de Arequipa, en el sur del Perú."),
-      "es-PE":t("¿En qué región del Perú está ubicado el conocido cañón del Colca?",["Arequipa","Cusco","Loreto","Piura"],"El cañón del Colca es un importante atractivo natural de la región Arequipa, en el sur peruano.")
+      "es-PE":t("¿En qué región del Perú está ubicado el conocido cañón del Colca?",["Arequipa","Cusco","Loreto","Piura"],"El cañón del Colca es un importante atractivo natural de la región de Arequipa, en el sur peruano.")
     }),
     q("PE-GEO-006","PE","Geography","hard","d",{
       "en-IN":t("Which ocean borders Peru along its western coastline?",["Atlantic Ocean","Indian Ocean","Arctic Ocean","Pacific Ocean"],"Peru's western coastline faces the Pacific Ocean."),
