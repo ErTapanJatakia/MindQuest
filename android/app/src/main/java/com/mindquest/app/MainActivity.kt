@@ -4,17 +4,74 @@ import android.app.Activity
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.WindowInsets
 import android.view.View
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.window.OnBackInvokedCallback
+import ru.rustore.sdk.review.RuStoreReviewManagerFactory
 
 class MainActivity : Activity() {
     private var gameView: WebView? = null
     // Keep API 33 callback instances as Object/Any in this API 23-loadable class.
     private var backCallback: Any? = null
+    private val reviewPollHandler = Handler(Looper.getMainLooper())
+    private var reviewPollingEnabled = false
+    private val reviewPoll = object : Runnable {
+        override fun run() {
+            if (!reviewPollingEnabled) return
+            val view = gameView ?: return
+            // Read one bounded local milestone value from the bundled page. This is a
+            // one-way native-to-JavaScript query; no JavaScript interface/bridge exists.
+            view.evaluateJavascript(
+                "(() => { const value = Number.parseInt(localStorage.getItem('mindquest.completedRounds') || '0', 10); return Number.isSafeInteger(value) && value > 0 ? value : 0; })()"
+            ) { result ->
+                result?.toIntOrNull()?.let(::considerReviewMilestone)
+            }
+            reviewPollHandler.postDelayed(this, REVIEW_POLL_INTERVAL_MS)
+        }
+    }
+
+    private fun considerReviewMilestone(completedRounds: Int) {
+        if (completedRounds < REVIEW_ROUND_THRESHOLD || isFinishing || isDestroyed) return
+        val preferences = getSharedPreferences(REVIEW_PREFERENCES, MODE_PRIVATE)
+        if (completedRounds <= preferences.getInt("last_seen_completed_rounds", 0)) return
+        val now = System.currentTimeMillis()
+        val lastAttempt = preferences.getLong("last_attempt_at_ms", 0L)
+        if (lastAttempt > 0L && now - lastAttempt < REVIEW_ATTEMPT_INTERVAL_MS) return
+        val saved = preferences.edit()
+            .putInt("last_seen_completed_rounds", completedRounds)
+            .putLong("last_attempt_at_ms", now)
+            .commit()
+        if (!saved) return
+
+        // RuStore decides whether its unchanged review form is eligible to appear.
+        // All failures are intentionally silent; gameplay continues without interruption.
+        val manager = runCatching { RuStoreReviewManagerFactory.create(this) }.getOrNull() ?: return
+        manager.requestReviewFlow()
+            .addOnSuccessListener { reviewInfo ->
+                if (!isFinishing && !isDestroyed) {
+                    manager.launchReviewFlow(reviewInfo)
+                        .addOnSuccessListener { }
+                        .addOnFailureListener { }
+                }
+            }
+            .addOnFailureListener { }
+    }
+
+    private fun startReviewMilestonePolling() {
+        reviewPollingEnabled = true
+        reviewPollHandler.removeCallbacks(reviewPoll)
+        reviewPollHandler.post(reviewPoll)
+    }
+
+    private fun stopReviewMilestonePolling() {
+        reviewPollingEnabled = false
+        reviewPollHandler.removeCallbacks(reviewPoll)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Replace the launch-only theme before creating the game view.
@@ -100,9 +157,11 @@ class MainActivity : Activity() {
             view.onResume()
             view.resumeTimers()
         }
+        startReviewMilestonePolling()
     }
 
     override fun onPause() {
+        stopReviewMilestonePolling()
         gameView?.let { view ->
             view.settings.setAllowContentAccess(false)
             view.onPause()
@@ -129,6 +188,7 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        stopReviewMilestonePolling()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             backCallback?.let { callback ->
                 Api33BackHandler.unregister(this, callback)
@@ -145,6 +205,13 @@ class MainActivity : Activity() {
             viewToDestroy.destroy()
         }
         super.onDestroy()
+    }
+
+    private companion object {
+        const val REVIEW_POLL_INTERVAL_MS = 15_000L
+        const val REVIEW_ROUND_THRESHOLD = 3
+        const val REVIEW_ATTEMPT_INTERVAL_MS = 24L * 60L * 60L * 1000L
+        const val REVIEW_PREFERENCES = "mindquest_rustore_review"
     }
 }
 
