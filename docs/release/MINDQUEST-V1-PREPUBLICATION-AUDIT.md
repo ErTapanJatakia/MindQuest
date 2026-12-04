@@ -27,16 +27,28 @@ The Russian title, short description and long description are present in `docs/R
 
 ## 3. Age rating and in-game content declarations
 
-**Status: content inventory initiated; final classification deliberately not assigned.**
+**Status: source inventory reconciled; semantic risk triage completed for the identified historical/sensitive candidates; final developer declaration remains pending.**
 
-RuStore's current developer guidance lists age ratings 0+, 6+, 12+, 16+ and 18+, and requires game content labels where applicable. Its label categories include Violence, Fear, Sex, Bad language, Drinking and smoking, Drugs and In-game purchases. See:
+The source inventory is **250 unique question IDs**:
+- 150 canonical questions in `questions.js` (50 each for IN, RU and US).
+- 100 staged regional questions in the four `staged-region-questions-batch-*.js` bundles (50 each for ES and PE).
+- `app/index.html` loads the canonical bank, all four staged bundles and `activate-reviewed-region-bank.js`. The activation guard requires exactly 150 canonical plus 100 regional records, unique IDs and all five locale keys before exposing the 250-question bank. Therefore, the earlier 210 count was an incomplete identifier extraction and is superseded by this verified 250-ID inventory.
+
+The source review identified historical-context candidates in the following areas: Indian independence and colonial-era history; Russian and European revolutions, invasions, sieges and battles; the American Civil War and abolition of slavery; the Spanish Civil War/Guernica and naval history; and Peruvian independence-era battles, uprisings and the War of the Pacific. Other lexical matches include the novel *War and Peace*, a medical-history reference to disease, and the constitutional phrase concerning voting rights based on sex. These are contextual references, not evidence of explicit sexual or graphic material.
+
+The question-bank material is educational multiple-choice trivia. In the reviewed candidate wording, the historical references identify events, people, dates or outcomes; they do not provide graphic depictions, instructions for violence, celebration of harm, or encouragement to commit violent acts. This supports treating the references as non-graphic historical material. It does not establish that every translation has received native-speaker editorial certification.
+
+The staged ES/PE bank is included in the loaded application source and guarded activation bundle; it is not to be described as excluded from V1 merely because the questions are in files named “staged”. The frozen APK must remain the source of truth for what was actually signed and packaged.
+
+**Provisional classification recommendation:** 6+ with the Violence content label declared conservatively because the product contains historical battle, invasion, siege and uprising references. No evidence in the reviewed content supports 12+ or higher solely on the basis of these non-graphic educational references. No separate Fear, Sex, Bad language, Drinking and smoking, or Drugs label is indicated by the reviewed source material. The In-game purchases label is not indicated by the inspected feature set.
+
+This is an evidence-based recommendation, not a guarantee of RuStore's moderation decision. The developer must make the final console declaration against the exact uploaded APK and the current RuStore definitions. The full source inventory and locale structure have been checked; the recommendation does not substitute for native-speaker proofreading of Russian and Spanish translations.
+
+RuStore guidance:
 - [RuStore age ratings](https://www.rustore.ru/help/en/developers/publishing-and-verifying-apps/app-publication/new-version-app/age-restrictions)
 - [RuStore game content labels](https://www.rustore.ru/help/en/developers/publishing-and-verifying-apps/app-publication/new-version-app/content-warnings)
 - [RuStore publication requirements](https://www.rustore.ru/help/en/developers/publishing-and-verifying-apps/requirement-apps)
 
-A lexical screen was run across the five source question-bank files (`questions.js` and the four staged regional-bank bundles), covering the 250-question bank and its localized content. It recorded 86 matches for historical-conflict vocabulary (including war, battle, revolution and military-history references). The six matches for sex/dating vocabulary were contextual false positives for classification purposes: references to voting rights based on sex and the phrase “dating to” in an archaeological explanation. Two matches for fear-related vocabulary were references to disease in a medical-history question. The screen found no matches for the searched alcohol, tobacco, drug, gambling or profanity terms. This is a lexical triage, not a full content moderation review; it cannot rule out contextual or translation-specific issues. Historical-conflict descriptions still need semantic review against RuStore's Violence label definition. A complete semantic review of all question prompts, answer choices and explanations in every supported language is required before the developer assigns the age rating and content labels. The current policy's broad-audience wording is not a substitute for that review.
-
-The console classification must be based on the strictest applicable content in the complete product, not merely the app's educational purpose or difficulty.
 
 ## 4. Privacy and data-safety reconciliation
 
