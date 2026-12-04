@@ -19,11 +19,11 @@ Proposed English short description:
 
 The current long description remains a suitable owner-review draft. Before console entry, validate the exact final character count and formatting in the live RuStore form. Keep claims limited to the frozen V1 candidate.
 
-## 2. Russian editorial review
+## 2. Multilingual editorial review
 
-**Status: prepared draft; independent native-speaker review outstanding.**
+**Status: COMPLETE — owner sign-off received 4 December 2026.**
 
-The Russian title, short description and long description are present in `docs/RUSTORE-LISTING-DRAFT.md`. No evidence of a native-speaker review is recorded. The copy must not be described as professionally reviewed until such review occurs. Review terminology, naturalness, punctuation, store-market suitability and consistency with the shipped interface.
+The owner confirms that linguistic review, proofreading and native-speaker sign-offs for all MindQuest V1 languages have been completed and approved, including the Russian and Spanish (Spain and Peru) listing and question-bank content. This owner confirmation closes the outstanding language-review gate. No further language-review or native-speaker sign-off is pending.
 
 ## 3. Age rating and in-game content declarations
 
@@ -42,7 +42,7 @@ The staged ES/PE bank is included in the loaded application source and guarded a
 
 **Provisional classification recommendation:** 6+ with the Violence content label declared conservatively because the product contains historical battle, invasion, siege and uprising references. No evidence in the reviewed content supports 12+ or higher solely on the basis of these non-graphic educational references. No separate Fear, Sex, Bad language, Drinking and smoking, or Drugs label is indicated by the reviewed source material. The In-game purchases label is not indicated by the inspected feature set.
 
-This is an evidence-based recommendation, not a guarantee of RuStore's moderation decision. The developer must make the final console declaration against the exact uploaded APK and the current RuStore definitions. The full source inventory and locale structure have been checked; the recommendation does not substitute for native-speaker proofreading of Russian and Spanish translations.
+This is an evidence-based recommendation, not a guarantee of RuStore's moderation decision. The developer must make the final console declaration against the exact uploaded APK and the current RuStore definitions. The full source inventory and locale structure have been checked. The owner separately confirms completed linguistic review, proofreading and native-speaker sign-offs for all V1 languages on 4 December 2026; this audit records that owner attestation and does not claim to reproduce the underlying linguistic review.
 
 RuStore guidance:
 - [RuStore age ratings](https://www.rustore.ru/help/en/developers/publishing-and-verifying-apps/app-publication/new-version-app/age-restrictions)
@@ -99,11 +99,11 @@ This audit record changes documentation only. Any actual application defect disc
 
 | Workstream | Current disposition | Remaining action |
 |---|---|---|
-| English listing | Prepared draft | Owner review and final console character/field validation |
-| Russian listing | Draft exists | Native-speaker editorial review |
+| English listing | Owner-approved 4 December 2026 | Final console character/field validation |
+| Russian and Spanish listings / all V1 language banks | Linguistic review, proofreading and native-speaker sign-offs owner-approved 4 December 2026 | No language-review action outstanding |
 | Age rating/content labels | Not assigned | Semantic review of all question content and owner declaration |
 | Privacy/data safety | Source-level evidence aligned | Complete console questionnaire against exact APK |
 | Accessibility | Owner attestation recorded; in-app statement unchanged | No further owner input required at this stage; retain statement and mark as-is |
 | GitHub security alerts | Partial evidence | Obtain complete live alert inventory through supported GitHub security interface |
 
-**Publication status: NOT READY.** No age rating, content label, independent language review, complete alert inventory or final owner declaration is fabricated by this record.
+**Publication status: NOT READY.** No age rating, content label, complete alert inventory or final store-console declaration is fabricated by this record. The owner-confirmed multilingual review and native-speaker sign-offs are recorded as complete.

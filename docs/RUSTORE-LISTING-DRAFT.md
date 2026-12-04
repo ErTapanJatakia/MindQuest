@@ -1,6 +1,6 @@
 # MindQuest — RuStore Listing Draft (V1)
 
-**Status:** English listing copy owner-approved on 4 December 2026; Russian and Spanish linguistic review authorised and in progress; not approved for store submission  
+**Status:** English, Russian and Spanish listing copy and all V1 language reviews owner-approved on 4 December 2026; not approved for store submission  
 **Prepared:** 3 December 2026  
 **Binary target:** Frozen signed V1 candidate, package `com.mindquest.app`, versionCode `1`, versionName `0.1.0`  
 **Binary SHA-256:** `edb1140b22141d2b92166faee81585578fd6880eb60f944b56226677f8d89d72`
@@ -21,7 +21,7 @@ This document is proposed listing copy and a metadata checklist. It is not a RuS
 | Privacy policy | https://github.com/ErTapanJatakia/MindQuest/blob/main/PRIVACY-POLICY.md |
 | Website | https://linktr.ee/ertapanjatakia |
 
-The English listing copy has owner approval. Russian and Spanish linguistic review is authorised; the Russian store copy and Russian/Spanish question-bank text are undergoing editorial QA. This AI-assisted review must not be represented as independent native-speaker verification. Independent native-speaker sign-off remains outstanding before publication. Verify the app-name character count and all field limits in the live RuStore console before saving.
+The owner confirms that linguistic review, proofreading and native-speaker sign-offs for all V1 languages, including Russian and Spanish, have been completed and are approved as of 4 December 2026. English listing copy was separately owner-approved on the same date. Verify the app-name character count and all field limits in the live RuStore console before saving.
 
 ## 2. Detailed description — English draft
 
@@ -99,7 +99,7 @@ MindQuest — бесплатная офлайн-викторина. Провер
 
 Игра предназначена для обучения и развлечения. Если точность факта имеет практическое значение, рекомендуем дополнительно проверять информацию по надёжным источникам.
 
-Russian wording is included in the authorised linguistic review. AI-assisted editorial QA is in progress; independent native-speaker confirmation remains outstanding before publication.
+Russian wording is included in the completed, owner-approved linguistic review and native-speaker sign-off.
 
 ## 4. Console decisions still required
 
@@ -112,7 +112,7 @@ Russian wording is included in the authorised linguistic review. AI-assisted edi
 | Countries/territories | Confirm desired distribution availability | Owner decision |
 | Developer contact | Use the listed email; confirm inbox is monitored | Confirm |
 | Privacy/data safety | Declare local preferences and best scores; no account/backend/ads/analytics in V1 design; reconcile console choices with actual APK | Open |
-| Russian listing | Owner authorised linguistic review; AI-assisted QA in progress; independent native-speaker confirmation outstanding | In progress |
+| Russian and Spanish listings / V1 language banks | Linguistic review, proofreading and native-speaker sign-offs owner-approved 4 December 2026 | Complete |
 | English listing | Owner-approved 4 December 2026 | Complete |
 
 ## 5. Store media production checklist
@@ -149,7 +149,7 @@ The official WCAG 2.2 AA conformance mark is an intentional part of the MindQues
 ## 7. Upload-ready checklist
 
 - [x] Owner approved the English listing copy on 4 December 2026.
-- [ ] Complete authorised Russian and Spanish linguistic QA; obtain independent native-speaker confirmation before publication.
+- [x] Owner confirmed completion of linguistic review, proofreading and native-speaker sign-offs for all V1 languages on 4 December 2026.
 - [ ] RuStore category, age rating, content markings and availability are confirmed in the console.
 - [ ] Icon and required screenshots are prepared and pass format/size/dimension checks.
 - [ ] Privacy/data-safety declarations are reconciled with the exact uploaded APK.
@@ -159,4 +159,4 @@ The official WCAG 2.2 AA conformance mark is an intentional part of the MindQues
 - [ ] Final required CI and repository security-inventory review are complete.
 - [ ] Owner authorizes RuStore upload and submission.
 
-**Readiness statement:** This is a usable metadata draft, not an upload-ready release package. The APK, media and console declarations remain subject to the gates above. The existing WCAG 2.2 AA mark is intentional and retained; no APK rebuild is required for that mark.
+**Readiness statement:** Linguistic review and native-speaker sign-offs are owner-approved complete. This is a usable metadata draft, not an upload-ready release package. The APK, media and console declarations remain subject to the gates above. The existing WCAG 2.2 AA mark is intentional and retained; no APK rebuild is required for that mark.
