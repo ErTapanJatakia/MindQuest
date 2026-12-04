@@ -9,7 +9,7 @@ This record tracks six publication workstreams. It is an engineering evidence re
 
 ## 1. English listing finalisation
 
-**Status: editorially prepared; owner sign-off remains required.**
+**Status: COMPLETE — English listing copy owner-approved 4 December 2026.**
 
 The existing English description accurately describes the inspected V1 feature set: five regions, five locales, four categories, three difficulty levels, 5/10/15-question rounds, ten themes, local best scores and offline play. It does not claim accounts, cloud sync, online gameplay, ads or purchases.
 
@@ -17,7 +17,7 @@ Proposed English short description:
 
 > A free offline trivia challenge across five regions and five languages.
 
-The current long description remains a suitable owner-review draft. Before console entry, validate the exact final character count and formatting in the live RuStore form. Keep claims limited to the frozen V1 candidate.
+The English listing copy is owner-approved. Before console entry, validate the exact final character count and formatting in the live RuStore form. Keep claims limited to the frozen V1 candidate.
 
 ## 2. Multilingual editorial review
 
@@ -74,17 +74,17 @@ The audit scope available for this record is the application evaluated by the ow
 
 ## 6. GitHub security-alert inventory
 
-**Status: partial evidence reviewed; complete alert inventory remains unverified because the connected GitHub integration does not expose the required alert-list endpoints.**
+**Status: four known OpenSSF Scorecard Code Scanning alerts confirmed open; full repository alert inventory remains unverified because the connected GitHub integration does not expose the required alert-list endpoints.**
 
 Known evidence includes:
 - Current-candidate MobSF (owner-confirmed), VirusTotal Detection/Zenbox, Hybrid Analysis and APK-bound CycloneDX SBOM evidence, all bound to the exact current APK SHA-256 and carrying their stated limitations.
 - Earlier APKiD and DEX structural-validation results belong to a previous APK candidate and are not relied upon as current-candidate scan evidence.
-- Mainline Web Validation #47259467961 completed successfully on current `main` (`153a022e`); the signed-candidate workflow #47261709806 and APK-bound SBOM workflow #47264763964 also completed successfully.
+- Mainline Web Validation #47267479952 completed successfully on current `main` (`4c33db03639e24283a120ae6033c84f8612a15dd`); the signed-candidate workflow #47261709806 and APK-bound SBOM workflow #47264763964 also completed successfully.
 - Security Assurance #47257851689 passed on the PR #170 head; mainline Security Assurance #47256685657 passed on the parent application tree. PR #170 changed only release documentation.
 - Existing recorded CodeQL WebView JavaScript finding is a deliberate requirement of the bundled offline game UI; remote navigation is blocked, file/content access is disabled and no JS/native bridge is exposed.
 - Prior repository notes identify pinned-dependency and manifest findings with remediation evidence; their current alert-closure states require live verification.
 
-The connected GitHub action set does not expose dedicated Code Scanning, Dependabot or Secret Scanning alert-list operations. An attempted direct Dependabot-alert endpoint was rejected as unsupported by the connector. Do not interpret that limitation as zero open alerts. Complete inventory and current dispositions remain unverified and require a supported GitHub Security tab/API view.
+The four known open Scorecard alerts are #74 Code-Review (High), #73 Maintained (High), #17 Branch-Protection (High) and #75 CII-Best-Practices (Low). The owner has explicitly deferred work on these four alerts; leave them open and unchanged, and do not alter branch-protection policy. These are repository-governance findings, not APK malware detections. The connected GitHub action set does not expose dedicated Code Scanning, Dependabot or Secret Scanning alert-list operations. An attempted direct Dependabot-alert endpoint was rejected as unsupported by the connector. Do not interpret that limitation as zero additional alerts: the complete Code Scanning, Dependabot and Secret Scanning inventory remains unverified and requires a supported GitHub Security tab/API view.
 
 ## 7. Binary preservation and scope control
 
@@ -113,6 +113,7 @@ This audit record changes documentation only. Any actual application defect disc
 | Age rating/content labels | Contextual content review complete; recommendation is 6+ with Violence declared conservatively | Owner's final declaration in the RuStore console |
 | Privacy/data safety | Source-level evidence aligned | Complete console questionnaire against exact APK |
 | Accessibility | Owner attestation recorded; in-app statement unchanged | No further owner input required at this stage; retain statement and mark as-is |
-| GitHub security alerts | Partial evidence | Obtain complete live alert inventory through supported GitHub security interface |
+| Four known Scorecard alerts | Open; owner-deferred and unchanged | No remediation now; retain open status |
+| Complete repository security-alert inventory | Not fully verified | Full Code Scanning, Dependabot and Secret Scanning inventory still requires supported GitHub Security interface |
 
-**Publication status: NOT READY.** The content-review recommendation is 6+ with Violence; the owner must make the final declaration in the RuStore console. The complete GitHub security-alert inventory and remaining store-console declarations are still unverified. The owner-confirmed multilingual review and native-speaker sign-offs are recorded as complete.
+**Publication status: NOT READY.** The content-review recommendation is 6+ with Violence; the owner must make the final declaration in the RuStore console. The complete repository security-alert inventory and remaining store-console declarations are still unverified. Four known Scorecard alerts remain open by owner decision and are not being remediated at this stage. The owner-confirmed multilingual review and native-speaker sign-offs are recorded as complete.
