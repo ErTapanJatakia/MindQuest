@@ -27,7 +27,7 @@ The Russian copy is a draft and needs native-speaker editorial review before sub
 
 **Stay Curious. Outsmart the Ordinary.**
 
-Give your mind a quick daily challenge with MindQuest, a free, offline-first trivia and puzzle game.
+Give your mind a quick challenge with MindQuest, a free, offline-first trivia game.
 
 Explore five question-bank regions:
 - India
