@@ -23,7 +23,7 @@ window.MINDQUEST_QUESTIONS = [
  {id:"RU-GEO-002",region:"RU",category:"Geography",difficulty:"easy",correct:"d",translations:{
   "en-IN":{question:"Which is the deepest freshwater lake in the world, located in Russia?",options:{a:"Ladoga",b:"Onega",c:"Ilmen",d:"Baikal"},explanation:"Lake Baikal is the world's deepest freshwater lake."},
   "en-US":{question:"Which Russian lake is the world's deepest freshwater lake?",options:{a:"Ladoga",b:"Onega",c:"Ilmen",d:"Baikal"},explanation:"Lake Baikal is the world's deepest freshwater lake."},
-  "ru-RU":{question:"Какое российское озеро является самым глубоким пресноводным озером мира?",options:{a:"Ладожское",b:"Онежское",c:"Ильмень",d:"Байкал"},explanation:"Байкал — самое глубокое пресноводное озеро в мире."}
+  "ru-RU":{question:"Какое российское озеро является самым глубоким пресноводным озером в мире?",options:{a:"Ладожское",b:"Онежское",c:"Ильмень",d:"Байкал"},explanation:"Байкал — самое глубокое пресноводное озеро в мире."}
  }},
  {id:"RU-CUL-001",region:"RU",category:"Culture",difficulty:"easy",correct:"a",translations:{
   "en-IN":{question:"Which Russian author wrote the novel 'War and Peace'?",options:{a:"Leo Tolstoy",b:"Anton Chekhov",c:"Fyodor Dostoevsky",d:"Ivan Turgenev"},explanation:"Leo Tolstoy wrote the epic novel War and Peace."},
@@ -275,7 +275,7 @@ window.MINDQUEST_QUESTIONS = [
  {id:"RU-SCI-005",region:"RU",category:"Science",difficulty:"medium",correct:"d",translations:{
   "en-IN":{question:"Which Soviet spacecraft first made a survivable landing on the Moon in 1966?",options:{a:"Luna 2",b:"Luna 3",c:"Vostok 1",d:"Luna 9"},explanation:"Luna 9 became the first spacecraft to survive a lunar landing on 3 February 1966 and transmit photographs from the surface."},
   "en-US":{question:"Which Soviet spacecraft first made a survivable landing on the Moon in 1966?",options:{a:"Luna 2",b:"Luna 3",c:"Vostok 1",d:"Luna 9"},explanation:"Luna 9 became the first spacecraft to survive a lunar landing on February 3, 1966, and transmit photographs from the surface."},
-  "ru-RU":{question:"Какой советский космический аппарат первым успешно пережил посадку на Луну в 1966 году?",options:{a:"«Луна-2»",b:"«Луна-3»",c:"«Восток-1»",d:"«Луна-9»"},explanation:"3 февраля 1966 года «Луна-9» стала первым аппаратом, который пережил посадку на Луне и передал снимки её поверхности."}
+  "ru-RU":{question:"Какой советский космический аппарат первым совершил успешную мягкую посадку на Луну в 1966 году?",options:{a:"«Луна-2»",b:"«Луна-3»",c:"«Восток-1»",d:"«Луна-9»"},explanation:"3 февраля 1966 года «Луна-9» стала первым аппаратом, совершившим мягкую посадку на Луне и передавшим снимки её поверхности."}
  }},
  {id:"RU-CUL-004",region:"RU",category:"Culture",difficulty:"easy",correct:"c",translations:{
   "en-IN":{question:"Which Russian novelist wrote the novel Fathers and Sons?",options:{a:"Leo Tolstoy",b:"Fyodor Dostoevsky",c:"Ivan Turgenev",d:"Anton Chekhov"},explanation:"Ivan Turgenev wrote Fathers and Sons, a novel first published in 1862."},
@@ -1829,7 +1829,7 @@ window.MINDQUEST_QUESTIONS = [
         "c": "1380",
         "d": "1480"
       },
-      "explanation": "Куликовская битва произошла в 1380 году между войском Дмитрия Московского и силами Мамая."
+      "explanation": "Куликовская битва произошла в 1380 году между войском князя Дмитрия Донского и силами Мамая."
     }
   }
 },
