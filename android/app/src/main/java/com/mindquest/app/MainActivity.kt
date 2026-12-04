@@ -36,7 +36,7 @@ class MainActivity : Activity() {
     }
 
     private fun considerReviewMilestone(completedRounds: Int) {
-        if (completedRounds < REVIEW_ROUND_THRESHOLD || isFinishing || isDestroyed) return
+        if (!reviewPollingEnabled || completedRounds < REVIEW_ROUND_THRESHOLD || isFinishing || isDestroyed) return
         val preferences = getSharedPreferences(REVIEW_PREFERENCES, MODE_PRIVATE)
         if (completedRounds <= preferences.getInt("last_seen_completed_rounds", 0)) return
         val now = System.currentTimeMillis()
