@@ -1,6 +1,6 @@
 # MindQuest Privacy Policy
 
-**Effective date:** 18 November 2026  
+**Effective date:** 4 December 2026  
 **Application:** MindQuest (Мозговой вызов)  
 **Developer:** Er. Tapan Jatakia (C. Eng.)
 
