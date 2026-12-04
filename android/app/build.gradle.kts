@@ -48,10 +48,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+}
 
-    dependencies {
-        implementation("ru.rustore.sdk:review:10.5.2")
-    }
+dependencies {
+    implementation("ru.rustore.sdk:review:10.5.2")
 }
 
 kotlin {
