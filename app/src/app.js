@@ -708,6 +708,7 @@
       showRecovery("roundIntegrityError", "roundIntegrityHint");
       return;
     }
+    recordCompletedRoundForReview();
     $("result-title").textContent = t("wellPlayed");
     $("final-score").textContent = score + "/" + round.length;
     const percent = Math.round((score / round.length) * 100);
