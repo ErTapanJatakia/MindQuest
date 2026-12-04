@@ -1,9 +1,9 @@
 # MindQuest V1 — Pre-publication Readiness Audit
 
 **Audit date:** 4 December 2026  
-**Baseline:** `main` at `27717147298f08a6957c173abf95c479299b621b`  
+**Baseline:** `main` at `153a022e566ac62702ae279169e01b7f9fa7c980`  
 **Frozen candidate:** `com.mindquest.app` versionCode 1 / versionName 0.1.0  
-**Candidate APK SHA-256:** `edb1140b22141d2b92166faee81585578fd6880eb60f944b56226677f8d89d72`
+**Candidate APK SHA-256:** `39b3bf2626748fec53da8717f9d55521434b805ca5b4feab7728441d2aac5a94`
 
 This record tracks six publication workstreams. It is an engineering evidence record, not a store submission or owner declaration. No application source, signed APK, signing material, dependencies or build configuration are changed by this document.
 
@@ -27,7 +27,7 @@ The owner confirms that linguistic review, proofreading and native-speaker sign-
 
 ## 3. Age rating and in-game content declarations
 
-**Status: source inventory reconciled; semantic risk triage completed for the identified historical/sensitive candidates; final developer declaration remains pending.**
+**Status: source inventory and contextual historical-content risk triage complete; final RuStore developer declaration remains pending.**
 
 The source inventory is **250 unique question IDs**:
 - 150 canonical questions in `questions.js` (50 each for IN, RU and US).
@@ -36,7 +36,7 @@ The source inventory is **250 unique question IDs**:
 
 The source review identified historical-context candidates in the following areas: Indian independence and colonial-era history; Russian and European revolutions, invasions, sieges and battles; the American Civil War and abolition of slavery; the Spanish Civil War/Guernica and naval history; and Peruvian independence-era battles, uprisings and the War of the Pacific. Other lexical matches include the novel *War and Peace*, a medical-history reference to disease, and the constitutional phrase concerning voting rights based on sex. These are contextual references, not evidence of explicit sexual or graphic material.
 
-The question-bank material is educational multiple-choice trivia. In the reviewed candidate wording, the historical references identify events, people, dates or outcomes; they do not provide graphic depictions, instructions for violence, celebration of harm, or encouragement to commit violent acts. This supports treating the references as non-graphic historical material. It does not establish that every translation has received native-speaker editorial certification.
+The question-bank material is educational multiple-choice trivia. In the reviewed candidate wording, the historical references identify events, people, dates or outcomes; they do not provide graphic depictions, instructions for violence, celebration of harm, or encouragement to commit violent acts. This supports treating the references as non-graphic historical material. The owner separately attests that linguistic review, proofreading and native-speaker sign-offs for every V1 language are complete (4 December 2026); this audit records that attestation.
 
 The staged ES/PE bank is included in the loaded application source and guarded activation bundle; it is not to be described as excluded from V1 merely because the questions are in files named “staged”. The frozen APK must remain the source of truth for what was actually signed and packaged.
 
@@ -74,12 +74,13 @@ The audit scope available for this record is the application evaluated by the ow
 
 ## 6. GitHub security-alert inventory
 
-**Status: partial evidence reviewed; complete alert inventory not available through the connected GitHub actions.**
+**Status: partial evidence reviewed; complete alert inventory remains unverified because the connected GitHub integration does not expose the required alert-list endpoints.**
 
 Known evidence includes:
-- Exact-candidate MobSF, VirusTotal, Hybrid Analysis, Zenbox and APKiD reports, each with documented limitations.
-- Independent DEX structural validation and an APK-bound CycloneDX SBOM.
-- Mainline Web Validation #568 completed successfully with 38 substantive steps.
+- Current-candidate MobSF (owner-confirmed), VirusTotal Detection/Zenbox, Hybrid Analysis and APK-bound CycloneDX SBOM evidence, all bound to the exact current APK SHA-256 and carrying their stated limitations.
+- Earlier APKiD and DEX structural-validation results belong to a previous APK candidate and are not relied upon as current-candidate scan evidence.
+- Mainline Web Validation #47259467961 completed successfully on current `main` (`153a022e`); the signed-candidate workflow #47261709806 and APK-bound SBOM workflow #47264763964 also completed successfully.
+- Security Assurance #47257851689 passed on the PR #170 head; mainline Security Assurance #47256685657 passed on the parent application tree. PR #170 changed only release documentation.
 - Existing recorded CodeQL WebView JavaScript finding is a deliberate requirement of the bundled offline game UI; remote navigation is blocked, file/content access is disabled and no JS/native bridge is exposed.
 - Prior repository notes identify pinned-dependency and manifest findings with remediation evidence; their current alert-closure states require live verification.
 
@@ -87,8 +88,16 @@ The connected GitHub action set does not expose dedicated Code Scanning, Dependa
 
 ## 7. Binary preservation and scope control
 
-The frozen signed V1 candidate remains unchanged:
-- APK SHA-256: `edb1140b22141d2b92166faee81585578fd6880eb60f944b56226677f8d89d72`
+The current signed V1 release candidate was built from `main` at `153a022e566ac62702ae279169e01b7f9fa7c980` by [workflow run #47261709806](https://github.com/ErTapanJatakia/MindQuest/actions/runs/47261709806). Its APK-bound CycloneDX SBOM was generated by [workflow run #47264763964](https://github.com/ErTapanJatakia/MindQuest/actions/runs/47264763964) and binds to the exact APK SHA-256 below. The APK is package `com.mindquest.app`, version `0.1.0` / versionCode `1`, minSdk 30, targetSdk 35, declares no Android permissions, and has a verified v3 signature using the established RSA-3072 release certificate.
+
+Current-candidate external scan results supplied by the owner:
+- MobSF: 100/100, Grade A, Low Risk (owner-confirmed for this exact candidate).
+- Hybrid Analysis: 0/26 engines flagged; verdict Clean; threat score 0/100.
+- VirusTotal Detection: 0 detections among 68 engines that processed the file; 8 engines were unable to process the file type.
+- VirusTotal Zenbox: 1/100, Non Malicious; the report could not instrument or execute the APK, so it provides no dynamic-behaviour clearance.
+
+These are favourable static/automated results, not a malware-free guarantee or independent security certification. All binary scan results above refer to the same exact APK SHA-256. The signed V1 candidate remains frozen; no rebuild is indicated by these results.
+- APK SHA-256: `39b3bf2626748fec53da8717f9d55521434b805ca5b4feab7728441d2aac5a94`
 - Package: `com.mindquest.app`
 - Version: `0.1.0` / versionCode `1`
 - Signing certificate SHA-256: `09ef1ad5d768c0e9550dcbcc6c7e7435c9d1d947cebc2b1452ed83d285180e83`
@@ -101,9 +110,9 @@ This audit record changes documentation only. Any actual application defect disc
 |---|---|---|
 | English listing | Owner-approved 4 December 2026 | Final console character/field validation |
 | Russian and Spanish listings / all V1 language banks | Linguistic review, proofreading and native-speaker sign-offs owner-approved 4 December 2026 | No language-review action outstanding |
-| Age rating/content labels | Not assigned | Semantic review of all question content and owner declaration |
+| Age rating/content labels | Contextual content review complete; recommendation is 6+ with Violence declared conservatively | Owner's final declaration in the RuStore console |
 | Privacy/data safety | Source-level evidence aligned | Complete console questionnaire against exact APK |
 | Accessibility | Owner attestation recorded; in-app statement unchanged | No further owner input required at this stage; retain statement and mark as-is |
 | GitHub security alerts | Partial evidence | Obtain complete live alert inventory through supported GitHub security interface |
 
-**Publication status: NOT READY.** No age rating, content label, complete alert inventory or final store-console declaration is fabricated by this record. The owner-confirmed multilingual review and native-speaker sign-offs are recorded as complete.
+**Publication status: NOT READY.** The content-review recommendation is 6+ with Violence; the owner must make the final declaration in the RuStore console. The complete GitHub security-alert inventory and remaining store-console declarations are still unverified. The owner-confirmed multilingual review and native-speaker sign-offs are recorded as complete.

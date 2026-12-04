@@ -2,8 +2,8 @@
 
 **Status:** English, Russian and Spanish listing copy and all V1 language reviews owner-approved on 4 December 2026; not approved for store submission  
 **Prepared:** 3 December 2026  
-**Binary target:** Frozen signed V1 candidate, package `com.mindquest.app`, versionCode `1`, versionName `0.1.0`  
-**Binary SHA-256:** `edb1140b22141d2b92166faee81585578fd6880eb60f944b56226677f8d89d72`
+**Binary target:** Current signed V1 release candidate, package `com.mindquest.app`, versionCode `1`, versionName `0.1.0`, built from `main` at `153a022e566ac62702ae279169e01b7f9fa7c980`  
+**Binary SHA-256:** `39b3bf2626748fec53da8717f9d55521434b805ca5b4feab7728441d2aac5a94`
 
 This document is proposed listing copy and a metadata checklist. It is not a RuStore submission and does not settle the platform's age-rating or content questionnaire.
 
@@ -106,8 +106,8 @@ Russian wording is included in the completed, owner-approved linguistic review a
 | Field | Proposed handling | Release status |
 |---|---|---|
 | Category | Games / Quiz or Trivia | Confirm exact console option |
-| Age rating | Determine from actual question content and RuStore questionnaire | Open; do not guess |
-| Content markings | Answer every current console question truthfully | Open |
+| Age rating | Recommend 6+ based on the reviewed non-graphic educational historical content | Owner declaration remains open in console |
+| Content markings | Conservatively declare Violence for historical battles, invasions, sieges and uprisings; no other content marking indicated by reviewed source | Owner declaration remains open in console |
 | Search tags | Use up to five tags above if available | Verify taxonomy |
 | Countries/territories | Confirm desired distribution availability | Owner decision |
 | Developer contact | Use the listed email; confirm inbox is monitored | Confirm |
@@ -150,8 +150,8 @@ The official WCAG 2.2 AA conformance mark is an intentional part of the MindQues
 
 - [x] Owner approved the English listing copy on 4 December 2026.
 - [x] Owner confirmed completion of linguistic review, proofreading and native-speaker sign-offs for all V1 languages on 4 December 2026.
-- [ ] RuStore category, age rating, content markings and availability are confirmed in the console.
-- [ ] Icon and required screenshots are prepared and pass format/size/dimension checks.
+- [ ] RuStore category, owner-declared 6+ age rating, Violence content marking and availability are confirmed in the console.
+- [x] Icon and required screenshots are prepared and pass format/size/dimension checks; owner will upload/select them directly in RuStore.
 - [ ] Privacy/data-safety declarations are reconciled with the exact uploaded APK.
 - [ ] Confirm that the listing's accessibility wording accurately reflects the owner-conducted audit and the in-app Accessibility Statement, without implying W3C or third-party certification.
 - [ ] Exact APK SHA-256, package, version and signing certificate are verified against the file selected for upload.
@@ -159,4 +159,4 @@ The official WCAG 2.2 AA conformance mark is an intentional part of the MindQues
 - [ ] Final required CI and repository security-inventory review are complete.
 - [ ] Owner authorizes RuStore upload and submission.
 
-**Readiness statement:** Linguistic review and native-speaker sign-offs are owner-approved complete. This is a usable metadata draft, not an upload-ready release package. The APK, media and console declarations remain subject to the gates above. The existing WCAG 2.2 AA mark is intentional and retained; no APK rebuild is required for that mark.
+**Readiness statement:** Linguistic review and native-speaker sign-offs are owner-approved complete. This is a usable metadata draft, not an upload-ready release package. The current signed APK and media are prepared; console declarations, media upload/selection and final APK identity verification remain subject to the gates above. The existing WCAG 2.2 AA mark is intentional and retained; no APK rebuild is required for that mark.
