@@ -52,14 +52,13 @@ The privacy policy's local-storage description is consistent with the inspected 
 
 ## 5. Accessibility documentation reconciliation
 
-**Status: blocked on evidence reconciliation; no claims or logo placements changed.**
+**Status: owner conformance attestation received; in-app Accessibility Statement preserved unchanged.**
 
-The owner has stated that the accessibility audit is complete and that the in-app Accessibility Statement contains the supporting details. The current repository documents do not yet reflect that statement consistently:
-- `app/index.html` still describes the conformance assessment and remaining evaluation as pending.
-- `ACCESSIBILITY.md` describes WCAG 2.2 AA as a target and says a target is not verified conformance.
-- `docs/ACCESSIBILITY-REVIEW.md` records owner-led evaluation as pending.
+The application owner has confirmed that they are a Chartered Engineer, personally audited the application, and certified it as conformant with WCAG 2.2 Level AA. This is recorded as the owner's professional conformance declaration. It is not represented as an independent third-party audit, W3C certification or W3C endorsement.
 
-The existing WCAG mark and its current placements are intentional and must remain unchanged. The listing must not describe the mark as W3C certification, endorsement or independent third-party certification. Do not edit the conformance declaration or claim an audit scope/result until the recorded audit evidence and the exact evaluated scope can be reconciled. This documentation-only issue is not a reason to rebuild the frozen APK.
+The current in-app Accessibility Statement is to remain exactly as published. No edits to `app/index.html`, no changes to the WCAG mark, and no changes to its existing placements are part of this readiness work. The owner has confirmed that no further audit detail is required for this stage. Supporting readiness records may reflect the owner's attestation, while avoiding invented test procedures, success-criterion results, assistive-technology coverage or audit dates that have not been supplied.
+
+The audit scope available for this record is the application evaluated by the owner against WCAG 2.2 Level AA. A criterion-by-criterion evidence pack and detailed assistive-technology matrix were not supplied; this record does not fabricate them. The in-app statement itself remains untouched, including its existing disclosures and limitations.
 
 ## 6. GitHub security-alert inventory
 
@@ -92,7 +91,7 @@ This audit record changes documentation only. Any actual application defect disc
 | Russian listing | Draft exists | Native-speaker editorial review |
 | Age rating/content labels | Not assigned | Semantic review of all question content and owner declaration |
 | Privacy/data safety | Source-level evidence aligned | Complete console questionnaire against exact APK |
-| Accessibility | Documentation conflict identified | Reconcile audit evidence and statement without altering mark or overstating certification |
+| Accessibility | Owner attestation recorded; in-app statement unchanged | No further owner input required at this stage; retain statement and mark as-is |
 | GitHub security alerts | Partial evidence | Obtain complete live alert inventory through supported GitHub security interface |
 
 **Publication status: NOT READY.** No age rating, content label, independent language review, complete alert inventory or final owner declaration is fabricated by this record.
