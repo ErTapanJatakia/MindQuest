@@ -77,8 +77,8 @@ The audit scope available for this record is the application evaluated by the ow
 **Status: partial evidence reviewed; complete alert inventory remains unverified because the connected GitHub integration does not expose the required alert-list endpoints.**
 
 Known evidence includes:
-- Exact-candidate MobSF, VirusTotal, Hybrid Analysis, Zenbox and APKiD reports, each with documented limitations.
-- Independent DEX structural validation and an APK-bound CycloneDX SBOM.
+- Current-candidate MobSF (owner-confirmed), VirusTotal Detection/Zenbox, Hybrid Analysis and APK-bound CycloneDX SBOM evidence, all bound to the exact current APK SHA-256 and carrying their stated limitations.
+- Earlier APKiD and DEX structural-validation results belong to a previous APK candidate and are not relied upon as current-candidate scan evidence.
 - Mainline Web Validation #47259467961 completed successfully on current `main` (`153a022e`); the signed-candidate workflow #47261709806 and APK-bound SBOM workflow #47264763964 also completed successfully.
 - Security Assurance #47257851689 passed on the PR #170 head; mainline Security Assurance #47256685657 passed on the parent application tree. PR #170 changed only release documentation.
 - Existing recorded CodeQL WebView JavaScript finding is a deliberate requirement of the bundled offline game UI; remote navigation is blocked, file/content access is disabled and no JS/native bridge is exposed.
