@@ -32,7 +32,7 @@ if (!/Upload debug APK[\s\S]*?upload-artifact/u.test(releaseWorkflow)) {
 if (!/Inspect APK identity, permissions and bundled offline assets[\s\S]*?dump badging[\s\S]*?sdkVersion:'30'[\s\S]*?targetSdkVersion:'35'[\s\S]*?dump permissions[\s\S]*?unzip -Z1[\s\S]*?sha256sum/u.test(releaseWorkflow)) {
   failures.push("The final validation workflow must inspect APK metadata, permissions, bundled offline assets and SHA-256 after assembly");
 }
-for (const required of ["package_id=com.mindquest.app", "version_code=1", "version_name=0.1.0", "min_sdk=30", "target_sdk=35", "sdkVersion:'30'", "targetSdkVersion:'35'", "versionCode='1'", "assets/index.html", "assets/styles.css", "assets/src/app.js", "assets/src/data/questions.js", "mindquest-gate2-debug-validation"]) {
+for (const required of ["package_id=com.mindquest.app", "version_code=2", "version_name=1.1.0", "min_sdk=30", "target_sdk=35", "sdkVersion:'30'", "targetSdkVersion:'35'", "versionCode='2'", "assets/index.html", "assets/styles.css", "assets/src/app.js", "assets/src/data/questions.js", "mindquest-gate2-debug-validation", "android.permission.INTERNET"]) {
   if (!releaseWorkflow.includes(required)) failures.push("Final Android package inspection is missing required assertion: " + required);
 }
 if (!/^permissions:\s*\n\s*contents:\s*read\s*$/mu.test(releaseWorkflow)) {
@@ -50,8 +50,8 @@ if (!/validation_scope=debug-package-inspection-only/u.test(releaseWorkflow) || 
 if (/\b(?:assembleRelease|bundleRelease|signingConfig|apksigner\s+sign|jarsigner|publish.*(?:play|store)|upload.*(?:play|store|rustore))\b/iu.test(releaseWorkflow)) {
   failures.push("Gate 2 workflow must not sign, publish or submit a production package");
 }
-if (!/versionName=\x270\\\.1\\\.0\x27/u.test(releaseWorkflow) || !/manifest_permissions=none/u.test(releaseWorkflow) || !/required_offline_assets=present/u.test(releaseWorkflow)) {
-  failures.push("Debug package evidence must assert version identity, zero permissions and bundled offline assets");
+if (!/versionName=\x271\\\.1\\\.0\x27/u.test(releaseWorkflow) || !/manifest_permissions=INTERNET_only_for_native_RuStore_SDKs/u.test(releaseWorkflow) || !/required_offline_assets=present/u.test(releaseWorkflow)) {
+  failures.push("V1.1 debug package evidence must assert version identity, the single approved INTERNET permission and bundled offline assets");
 }
 if (failures.length) {
   for (const failure of failures) console.error("FAIL: " + failure);
