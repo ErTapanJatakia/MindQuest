@@ -147,6 +147,7 @@
   let questionCycleSignature = "";
   let seenQuestionIds = new Set();
   let answered = false;
+  let reviewMilestoneRecorded = false;
   let noQuestionsForSelection = false;
   let lastView = "home-view";
   const $ = (id) => document.getElementById(id);
@@ -487,6 +488,7 @@
       [selectedRound[i], selectedRound[j]] = [selectedRound[j], selectedRound[i]];
     }
     selectedIds.forEach((id) => seenQuestionIds.add(id));
+    reviewMilestoneRecorded = false;
     round = selectedRound;
     current = 0;
     score = 0;
@@ -696,6 +698,8 @@
   }
 
   function recordCompletedRoundForReview() {
+    if (reviewMilestoneRecorded) return;
+    reviewMilestoneRecorded = true;
     const stored = safeStorage.get("mindquest.completedRounds");
     if (!stored.ok) return;
     const previous = /^(0|[1-9][0-9]{0,6})$/.test(stored.value || "") ? Number(stored.value) : 0;
