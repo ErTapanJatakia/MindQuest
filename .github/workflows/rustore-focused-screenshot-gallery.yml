@@ -1,0 +1,66 @@
+name: MindQuest Focused RuStore Screenshot Gallery
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/rustore-focused-screenshot-gallery.yml'
+      - 'scripts/rustore-focused-screenshot-gallery.mjs'
+      - 'app/**'
+      - 'package.json'
+      - 'package-lock.json'
+
+permissions:
+  contents: read
+
+jobs:
+  focused-screenshot-gallery:
+    name: Generate 20 phone and 20 tablet screenshots
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Set up Node.js 22
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "22"
+      - name: Install pinned browser test dependency
+        run: npm ci --ignore-scripts
+      - name: Install Chromium
+        run: npx playwright install chromium
+      - name: Generate focused 40-image gallery
+        run: node scripts/rustore-focused-screenshot-gallery.mjs
+      - name: Validate inventory, state coverage, dimensions and size
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFile, stat } from "node:fs/promises";
+          const root = "artifacts/rustore-focused-screenshots";
+          const manifest = JSON.parse(await readFile(`${root}/gallery-manifest.json`, "utf8"));
+          const phone = manifest.screenshots.filter(item => item.device === "phone");
+          const tablet = manifest.screenshots.filter(item => item.device === "tablet");
+          if (phone.length !== 20 || tablet.length !== 20 || manifest.screenshots.length !== 40) throw new Error("Expected exactly 20 phone and 20 tablet screenshots");
+          const required = ["01-launch-screen.png","02-home-en-IN.png","03-settings-en-IN.png","04-settings-ru-RU.png","15-answer-correct-en-IN.png","16-answer-wrong-en-IN.png","17-answer-correct-ru-RU.png","18-answer-wrong-ru-RU.png","19-round-complete-en-IN.png","20-round-complete-ru-RU.png"];
+          for (const device of ["phone","tablet"]) {
+            const names = manifest.screenshots.filter(item => item.device === device).map(item => item.filename.split("/").at(-1));
+            for (const name of required) if (!names.includes(name)) throw new Error(`${device}: missing required state ${name}`);
+          }
+          for (const item of manifest.screenshots) {
+            const bytes = await readFile(`${root}/${item.filename}`);
+            const width = bytes.readUInt32BE(16);
+            const height = bytes.readUInt32BE(20);
+            const expected = item.device === "phone" ? [432,768] : [1280,800];
+            if (width !== expected[0] || height !== expected[1]) throw new Error(`Wrong dimensions: ${item.filename} ${width}x${height}`);
+            if ((await stat(`${root}/${item.filename}`)).size > 3 * 1024 * 1024) throw new Error(`RuStore size limit exceeded: ${item.filename}`);
+          }
+          console.log("Validated 20 phone + 20 tablet PNGs, including both locales, selected right/wrong answers and completed rounds; dimensions and 3 MB limit passed.");
+          NODE
+      - name: Upload focused RuStore screenshot gallery
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: mindquest-rustore-focused-40-screenshots
+          path: artifacts/rustore-focused-screenshots/
+          if-no-files-found: error
+          retention-days: 14
