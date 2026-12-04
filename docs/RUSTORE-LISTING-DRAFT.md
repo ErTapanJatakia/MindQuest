@@ -12,11 +12,11 @@ This document is proposed listing copy and a metadata checklist. It is not a RuS
 | Field | Draft |
 |---|---|
 | App name | MindQuest — Мозговой вызов |
-| Name length | 27 characters (within 30-character limit) |
+| Name length | 26 Unicode characters (confirm live console counter) |
 | Category | Games — Quiz / Trivia (confirm exact RuStore category taxonomy) |
 | Short description (English) | A free offline trivia challenge across five regions and five languages. |
 | Short description (Russian) | Бесплатная офлайн-викторина: пять регионов и пять языков. |
-| Tags (up to five) | Trivia; Quiz; Puzzle; Education; Offline |
+| Tags (up to five) | Trivia; Quiz; General knowledge; Education; Offline |
 | Developer contact | ertapanjatakia@yandex.com |
 | Privacy policy | https://github.com/ErTapanJatakia/MindQuest/blob/main/PRIVACY-POLICY.md |
 | Website | https://linktr.ee/ertapanjatakia |
@@ -65,7 +65,7 @@ Questions and translations are maintained as a regional, multilingual question b
 
 **Будь любознателен. Думай шире.**
 
-MindQuest — бесплатная офлайн-викторина с вопросами и интеллектуальными заданиями. Проверьте свои знания, выбирайте темы и открывайте новые факты в удобном темпе.
+MindQuest — бесплатная офлайн-викторина. Проверьте свои знания, выбирайте темы и открывайте новые факты в удобном темпе.
 
 **Пять регионов вопросов**
 - Индия
@@ -144,7 +144,7 @@ The gallery was generated from the bundled app source with Playwright Chromium. 
 
 ## 6. Critical binary/listing consistency review
 
-The official WCAG 2.2 AA conformance mark is an intentional part of the MindQuest V1 UI and is to remain in its existing placements. The app owner conducted the accessibility audit; the in-app Accessibility Statement documents the audit basis, scope and relevant details. The mark represents the owner's conformance declaration and must not be described as W3C certification, W3C endorsement or an independent third-party certification. This is not a binary defect or a reason to rebuild the frozen signed candidate. Any listing screenshots depicting the real app should preserve the UI as shipped.
+The official WCAG 2.2 AA conformance mark is an intentional part of the MindQuest V1 UI and is to remain in its existing placements. The app owner confirms having personally audited the application and declared WCAG 2.2 Level AA conformance. The existing in-app Accessibility Statement is retained unchanged. The mark represents the owner's conformance declaration and must not be described as W3C certification, W3C endorsement or an independent third-party certification. This is not a binary defect or a reason to rebuild the frozen signed candidate. Any listing screenshots depicting the real app should preserve the UI as shipped.
 
 ## 7. Upload-ready checklist
 
