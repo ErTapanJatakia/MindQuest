@@ -47,7 +47,7 @@ The V1.1 feature branch is configured as `versionCode 2` / `versionName 1.1.0`. 
 - The native review request is considered after three verified completed rounds. A small local counter is persisted on-device; the Activity reads it using native-to-JavaScript `evaluateJavascript` polling. No `addJavascriptInterface` bridge is exposed.
 - Review attempts are locally throttled to at most once per 24 hours. RuStore decides whether its unchanged review form appears. Failures are silent and do not interrupt gameplay; there is no custom rate button or pre-prompt.
 - The only declared Android permission is `android.permission.INTERNET`, used by the native RuStore SDK. The bundled WebView remains offline-only: `connect-src 'none'`, the local-document navigation allowlist, and all existing WebView hardening remain in force.
-- The privacy policy and localized in-app privacy/help text disclose the eligibility request. MindQuest does not send answers or gameplay scores through the review request.
+- The privacy policy and localized in-app privacy/help text disclose the eligibility request and the resolved SDK dependency graph's RuStore analytics/metrics components. Their internal data-field inventory is not enumerated in the public integration guide; RuStore controls their processing. MindQuest does not provide answers or gameplay scores to those components.
 - The live form requires the app to be published in RuStore, a signed-in RuStore user and a supported RuStore client; those store-side conditions cannot be validated before publication.
 
 ## Security note
