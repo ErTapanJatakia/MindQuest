@@ -27,8 +27,8 @@ android {
         applicationId = "com.mindquest.app"
         minSdk = 30
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "1.1.0"
     }
 
     sourceSets {
@@ -47,6 +47,10 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    dependencies {
+        implementation("ru.rustore.sdk:review:10.5.2")
     }
 }
 
