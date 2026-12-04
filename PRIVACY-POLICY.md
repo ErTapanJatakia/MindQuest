@@ -6,7 +6,7 @@
 
 ## 1. Overview
 
-MindQuest is designed as a free, offline-first puzzle and trivia application. The current product design does not require an account, advertising identifier, analytics SDK, telemetry service, cloud profile, or application backend.
+MindQuest is designed as a free, offline-first puzzle and trivia application. The application does not require an account, advertising identifier, analytics SDK, telemetry service, cloud profile, or application backend. The RuStore Reviews SDK may make a native service request after several completed rounds to check whether RuStore's optional in-app review form is eligible to appear. This request does not include the player's answers or gameplay scores.
 
 This policy describes the intended behaviour of the application build distributed with this document. If a future release adds a data-processing feature, this policy and the in-app disclosures must be reviewed before that feature is enabled.
 
@@ -17,7 +17,8 @@ MindQuest stores gameplay preferences and best-score records locally on the devi
 - Interface language;
 - Question-bank region and question language;
 - Selected category, difficulty and round length;
-- Best-score records associated with game settings.
+- Best-score records associated with game settings;
+- A local completed-round counter used only to determine when the RuStore review eligibility request may be attempted.
 
 The game does not ask players to provide their name, postal address, phone number, account credentials, contacts, precise location, photographs, microphone recordings, or payment information.
 
@@ -25,9 +26,9 @@ The application is not designed to transmit these preferences or scores to the d
 
 ## 3. Network access and third parties
 
-The Android application is designed to load bundled application files and question content locally. It does not require an internet connection for ordinary gameplay and does not intentionally integrate advertising networks, analytics providers, tracking SDKs, social login, or remote game APIs.
+The Android application loads bundled application files and question content locally. Ordinary gameplay does not require an internet connection. The native RuStore Reviews SDK may contact RuStore after at least three verified completed rounds, subject to a local once-per-24-hour attempt limit, to request eligibility information for RuStore's optional in-app review form. RuStore controls whether the form is displayed. The app does not send gameplay answers, scores, settings or question history through this review request. The SDK's service request is separate from the WebView: the WebView Content Security Policy continues to prohibit all network connections (connect-src 'none').
 
-The distribution platform (for example, RuStore or GitHub) may independently process information under its own privacy terms when a user visits its store, downloads the app, or uses its services. Such platform processing is outside the application's local gameplay storage.
+The app does not intentionally integrate advertising networks, analytics providers, tracking SDKs, social login, or remote game APIs. RuStore may process technical, application and account-related information needed to provide its SDK service under its own privacy terms. The distribution platform (for example, RuStore or GitHub) may independently process information under its own privacy terms when a user visits its store, downloads the app, or uses its services. Such platform processing is outside the application's local gameplay storage.
 
 ## 4. Children and families
 
