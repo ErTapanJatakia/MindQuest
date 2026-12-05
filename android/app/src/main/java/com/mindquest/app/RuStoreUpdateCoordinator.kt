@@ -89,6 +89,10 @@ internal class RuStoreUpdateCoordinator(
                         flowActive = true
                         prefs.edit().putBoolean(KEY_FLOW_ACTIVE, true).apply()
                     }
+                    InstallStatus.FAILED, InstallStatus.DOWNLOAD_INTERRUPTED -> {
+                        flowActive = false
+                        prefs.edit().putBoolean(KEY_FLOW_ACTIVE, false).apply()
+                    }
                     else -> {
                         if (info.updateAvailability == UpdateAvailability.UPDATE_AVAILABLE) {
                             maybeStartFlexibleFlow(updateManager, info)
@@ -116,7 +120,11 @@ internal class RuStoreUpdateCoordinator(
         val prefs = preferences()
         val now = System.currentTimeMillis()
         val lastPrompt = prefs.getLong(KEY_LAST_PROMPT_AT, 0L)
-        if (lastPrompt > 0L && now - lastPrompt < CHECK_INTERVAL_MS) return
+        if (lastPrompt > 0L && now - lastPrompt < CHECK_INTERVAL_MS) {
+            flowActive = false
+            prefs.edit().putBoolean(KEY_FLOW_ACTIVE, false).apply()
+            return
+        }
 
         // Record the prompt before opening RuStore UI to prevent rapid re-entry.
         prefs.edit()
