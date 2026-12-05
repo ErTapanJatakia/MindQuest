@@ -79,12 +79,6 @@ internal class RuStoreUpdateCoordinator(
         updateManager.getAppUpdateInfo()
             .addOnSuccessListener { info ->
                 prefs.edit().putLong(KEY_LAST_CHECK_AT, System.currentTimeMillis()).apply()
-                if (info.updateAvailability != UpdateAvailability.UPDATE_AVAILABLE) {
-                    flowActive = false
-                    prefs.edit().putBoolean(KEY_FLOW_ACTIVE, false).apply()
-                    return@addOnSuccessListener
-                }
-
                 when (info.installStatus) {
                     InstallStatus.DOWNLOADED -> {
                         flowActive = false
@@ -95,7 +89,19 @@ internal class RuStoreUpdateCoordinator(
                         flowActive = true
                         prefs.edit().putBoolean(KEY_FLOW_ACTIVE, true).apply()
                     }
-                    else -> maybeStartFlexibleFlow(updateManager, info)
+                    else -> {
+                        if (info.updateAvailability == UpdateAvailability.UPDATE_AVAILABLE) {
+                            maybeStartFlexibleFlow(updateManager, info)
+                        } else if (
+                            info.updateAvailability == UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS
+                        ) {
+                            flowActive = true
+                            prefs.edit().putBoolean(KEY_FLOW_ACTIVE, true).apply()
+                        } else {
+                            flowActive = false
+                            prefs.edit().putBoolean(KEY_FLOW_ACTIVE, false).apply()
+                        }
+                    }
                 }
             }
             .addOnFailureListener {
