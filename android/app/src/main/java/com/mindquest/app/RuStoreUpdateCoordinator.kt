@@ -3,8 +3,8 @@ package com.mindquest.app
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.Context
-import ru.rustore.sdk.appupdate.RuStoreAppUpdateManager
-import ru.rustore.sdk.appupdate.RuStoreAppUpdateManagerFactory
+import ru.rustore.sdk.appupdate.manager.RuStoreAppUpdateManager
+import ru.rustore.sdk.appupdate.manager.factory.RuStoreAppUpdateManagerFactory
 import ru.rustore.sdk.appupdate.listener.InstallStateUpdateListener
 import ru.rustore.sdk.appupdate.model.AppUpdateOptions
 import ru.rustore.sdk.appupdate.model.AppUpdateType
