@@ -52,6 +52,7 @@ android {
 
 dependencies {
     implementation("ru.rustore.sdk:review:10.5.2")
+    implementation("ru.rustore.sdk:appupdate:10.5.2")
 }
 
 kotlin {
