@@ -1,4 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"> <!-- DevSkim: ignore DS137138 by ErTapanJatakia -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:enableOnBackInvokedCallback="true"
         android:allowBackup="false"

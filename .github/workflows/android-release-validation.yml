@@ -60,7 +60,7 @@ jobs:
 
           BADGING="$("$AAPT" dump badging "$APK")"
           printf '%s\n' "$BADGING" > "$RUNNER_TEMP/mindquest-apk-badging.txt"
-          grep -Eq "^package: name='com\.mindquest\.app' versionCode='1' versionName='0\.1\.0'" "$RUNNER_TEMP/mindquest-apk-badging.txt"
+          grep -Eq "^package: name='com\.mindquest\.app' versionCode='2' versionName='1\.1\.0'" "$RUNNER_TEMP/mindquest-apk-badging.txt"
           grep -Fxq "sdkVersion:'30'" "$RUNNER_TEMP/mindquest-apk-badging.txt"
           grep -Fxq "targetSdkVersion:'35'" "$RUNNER_TEMP/mindquest-apk-badging.txt"
 
@@ -73,12 +73,13 @@ jobs:
           grep -q 'android.intent.category.LAUNCHER' "$RUNNER_TEMP/mindquest-merged-manifest.txt"
 
           "$AAPT" dump permissions "$APK" > "$RUNNER_TEMP/mindquest-apk-permissions.txt"
-          if grep -Eq 'uses-permission|android\.permission\.(INTERNET|ACCESS_NETWORK_STATE)' "$RUNNER_TEMP/mindquest-apk-permissions.txt"; then
-            echo "Unexpected Android permission found in the offline-first package:"
+          if ! grep -Eq "^uses-permission: name='android\\.permission\\.INTERNET'$" "$RUNNER_TEMP/mindquest-apk-permissions.txt"; then
+            echo "The V1.1 package must declare INTERNET for native RuStore SDK service requests:"
             cat "$RUNNER_TEMP/mindquest-apk-permissions.txt"
-            echo
-            echo "[merged manifest export review]"
-            cat "$RUNNER_TEMP/mindquest-merged-manifest.txt"
+            exit 1
+          fi
+          if grep -E '^uses-permission(-sdk-[0-9]+)?: ' "$RUNNER_TEMP/mindquest-apk-permissions.txt" | grep -vF 'android.permission.INTERNET'; then
+            echo "Unexpected Android permission found; only INTERNET is approved for native RuStore SDK integrations."
             exit 1
           fi
 
@@ -93,13 +94,13 @@ jobs:
           {
             echo "validation_scope=debug-package-inspection-only"
             echo "package_id=com.mindquest.app"
-            echo "version_code=1"
-            echo "version_name=0.1.0"
+            echo "version_code=2"
+            echo "version_name=1.1.0"
             echo "min_sdk=30"
             echo "target_sdk=35"
             echo "merged_manifest_exported_components=1"
             echo "exported_component_scope=MAIN_LAUNCHER_only"
-            echo "manifest_permissions=none"
+            echo "manifest_permissions=INTERNET_only_for_native_RuStore_SDKs"
             echo "required_offline_assets=present"
             printf "apk_sha256="
             sha256sum "$APK" | cut -d ' ' -f 1

@@ -28,6 +28,9 @@ try {
   await page.goto("http://127.0.0.1:4176/", { waitUntil:"networkidle" });
   await page.keyboard.press("Escape");
   await page.locator("#launch-splash").waitFor({ state:"detached" });
+  if (await page.evaluate(() => localStorage.getItem("mindquest.completedRounds")) !== null) {
+    throw new Error("Review milestone counter must not exist before a verified completed round");
+  }
 
   // Start a fixed-size round and prove the answer ledger, score and review agree.
   await page.locator("#settings-open").click();
@@ -66,6 +69,9 @@ try {
     }
   }
   if (!(await page.locator("#result-view").isVisible())) throw new Error("Completed round did not open Results");
+  if (await page.evaluate(() => localStorage.getItem("mindquest.completedRounds")) !== "1") {
+    throw new Error("Only a verified completed round should increment the local review milestone counter");
+  }
   if (await page.locator("#final-score").textContent() !== "3/5") throw new Error("Score did not match the canonical answer ledger");
   if (await page.locator("#answer-review-list article").count() !== 5) throw new Error("Results did not include all five answer reviews");
   if (await page.locator("#result-title").evaluate(node => node === document.activeElement) !== true) {
@@ -80,6 +86,9 @@ try {
   await page.locator("#settings-save").click();
   if (!(await page.locator("#home-view").isVisible())) throw new Error("Saving settings during a round did not safely return Home");
   if (await page.locator("#progress-label").textContent() !== "") throw new Error("Changing settings retained stale round progress");
+  if (await page.evaluate(() => localStorage.getItem("mindquest.completedRounds")) !== "1") {
+    throw new Error("An interrupted round must not increment the review milestone counter");
+  }
   await page.locator("#play-button").click();
   const newId = await page.locator("#question-title").getAttribute("data-question-id");
   if (!newId?.startsWith("RU-")) throw new Error("Changing region retained stale question-bank content: " + newId);

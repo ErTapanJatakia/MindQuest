@@ -8,17 +8,17 @@ The Android module is a minimal Kotlin Activity hosting the locally bundled game
 - Minimum SDK: 30 (Android 11)
 - Compile / target SDK: 35
 - Java / Kotlin target: 17
-- Runtime permissions: none declared
-- Network permission: none declared
-- WebView: local APK asset entry point only; no JavaScript bridge; no external navigation.
+- Runtime permission prompts: none requested
+- Manifest network permission: `android.permission.INTERNET` only, for native RuStore SDK service requests
+- WebView: local APK asset entry point only; no JavaScript bridge; no external navigation; `connect-src 'none'` remains enforced.
 
 ## Build prerequisites
 
-Install JDK 17 and Android SDK Platform 35. The project pins Android Gradle Plugin 8.7.3 and Kotlin Android plugin 2.0.21; use Gradle 8.9 for this configuration. The official Gradle 8.9 wrapper is now committed, so a fresh checkout has the project-pinned Gradle launcher and distribution configuration. The Android build itself has not yet been executed in the current security-assurance cycle; an earlier debug APK workflow is recorded in the QA test plan, but the present toolchain candidate still requires its gated build and merged-manifest validation. `android/gradle.properties` establishes UTF-8/heap, AndroidX and Kotlin style defaults.
+Install JDK 17 and Android SDK Platform 35. The project pins Android Gradle Plugin 9.5.0, Kotlin Gradle Plugin 2.4.21 (AGP built-in Kotlin integration), and Gradle 9.6.0 through the checked-in wrapper. The V1.1 feature branch includes the RuStore Reviews SDK; its dependency graph and SHA-256 verification metadata must be refreshed and scanned before merge. The final gated Android build and merged-manifest validation remain pending. `android/gradle.properties` establishes UTF-8/heap, AndroidX and Kotlin style defaults.
 
 ### Verified Gradle wrapper
 
-The official Gradle 8.9 wrapper was generated and committed by the dedicated GitHub Actions workflow in successful run [44208837336](https://github.com/ErTapanJatakia/MindQuest/actions/runs/44208837336). Java 17 setup, Gradle 8.9 provisioning, wrapper generation, official wrapper-JAR checksum validation and the commit step all passed. The repository contains all four official wrapper artifacts; `android/gradlew` is committed with executable mode (`100755`). The distribution remains pinned to `gradle-8.9-bin.zip`.
+The checked-in Gradle wrapper is pinned to Gradle 9.6.0 with its official distribution SHA-256 checksum. Java 17 is the configured build runtime. The repository contains all four wrapper artifacts; `android/gradlew` is committed with executable mode (`100755`).
 
 The workflow is a one-time bootstrap, restricted to manual dispatch on `main`, and does not build the APK or enable general CI. No local Gradle installation or paid cloud subscription was needed. Do not hand-create or substitute the wrapper JAR or scripts.
 
@@ -36,8 +36,19 @@ The debug APK is a development artifact only. A production RuStore package must 
 
 Release signing is intentionally not configured in the checked-in Gradle file. Before a release build is enabled, select the exact RuStore artifact format and signing requirements for the target submission, then provide the signing configuration through CI-protected secrets or an untracked local properties file. Never put keystore passwords, private keys or signing properties in source control, command-line arguments, build logs or screenshots. The repository ignore rules cover `*.jks`, `*.keystore`, `*.p12`, `*.pfx` and `android/keystore.properties`; verify `git status --ignored` and the staged file list before any signing-related commit. Keep a secure, access-controlled backup of the release keystore and document its owner and recovery process outside this repository.
 
-The current `versionCode` (`1`) and `versionName` (`0.1.0`) are initial development values. Increment the version code for every published Android update and confirm the store's versioning rules before the first submission. Do not treat the current release build type as store-ready: it is not signed by a configured release key and has not been built or inspected.
+The V1.1 feature branch is configured as `versionCode 2` / `versionName 1.1.0`. The signed V1 candidate remains on `main` at versionCode 1 and is not modified by this branch. Increment the version code for every subsequent published Android update. The V1.1 release artifact is not yet built, signed or inspected.
 
+
+
+
+## RuStore Reviews SDK (V1.1)
+
+- SDK: `ru.rustore.sdk:review:10.5.2`; Maven repository: `https://nexus-external.rustore.ru/repository/maven-rustore-exposed`.
+- The native review request is considered after three verified completed rounds. A small local counter is persisted on-device; the Activity reads it using native-to-JavaScript `evaluateJavascript` polling. No `addJavascriptInterface` bridge is exposed.
+- Review attempts are locally throttled to at most once per 24 hours. RuStore decides whether its unchanged review form appears. Failures are silent and do not interrupt gameplay; there is no custom rate button or pre-prompt.
+- The only declared Android permission is `android.permission.INTERNET`, used by the native RuStore SDK. The bundled WebView remains offline-only: `connect-src 'none'`, the local-document navigation allowlist, and all existing WebView hardening remain in force.
+- The privacy policy and localized in-app privacy/help text disclose the eligibility request and the resolved SDK dependency graph's RuStore analytics/metrics components. Their internal data-field inventory is not enumerated in the public integration guide; RuStore controls their processing. MindQuest does not provide answers or gameplay scores to those components.
+- The live form requires the app to be published in RuStore, a signed-in RuStore user and a supported RuStore client; those store-side conditions cannot be validated before publication.
 
 ## Security note
 
@@ -57,13 +68,13 @@ The WebView needs local file access to load `file:///android_asset/index.html`. 
 - Android 13 (API 33) and newer register a platform `OnBackInvokedCallback` through `OnBackInvokedDispatcher` at default priority. It handles the committed system-back action by navigating WebView history when available and otherwise finishing the Activity.
 - This is dispatcher integration, not a custom predictive-back animation: the Activity does not implement `OnBackAnimationCallback` progress, cancellation or gesture-preview handling. OS-provided predictive-back presentation and callback timing must be confirmed on supported devices.
 - Android 11 and 12 (API 30–32) retain the legacy Activity back callback. The API 33+ callback is unregistered when the Activity is destroyed.
-- This uses platform APIs already available through the configured compile SDK and introduces no AndroidX or other dependency. Device/gesture behaviour remains unverified until Android runtime QA.
+- This back-handling implementation uses platform APIs and does not add an AndroidX dependency. The RuStore Reviews SDK is a separate native dependency in the V1.1 branch. Device/gesture behaviour remains unverified until Android runtime QA.
 
 
 ## Android 15 edge-to-edge layout
 
 - For API 35 and newer, the WebView applies system-bar and display-cutout insets as content padding. This keeps the game interface inside the safe visible area while retaining the platform edge-to-edge window behaviour.
-- The inset listener is only installed on API 35+, matching the target-SDK edge-to-edge enforcement boundary. No AndroidX dependency or permission is added.
+- The inset listener is only installed on API 35+, matching the target-SDK edge-to-edge enforcement boundary. This layout code adds no AndroidX dependency or additional manifest permission.
 - Rendering around gesture navigation, three-button navigation, cutouts and keyboard/IME remains subject to runtime platform validation.
 
 

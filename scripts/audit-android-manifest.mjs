@@ -54,7 +54,10 @@ if (activities.length === 1) {
   }
   if (/android:permission=/u.test(attributes)) failures.push("Launcher activity must not gain an unreviewed permission gate");
 }
-if (/<uses-permission\b/u.test(manifest)) failures.push("Manifest permissions require explicit product/security review");
+const declaredPermissions = [...manifest.matchAll(/<uses-permission\s+android:name="([^"]+)"/gu)].map(match => match[1]);
+if (declaredPermissions.length !== 1 || declaredPermissions[0] !== "android.permission.INTERNET") {
+  failures.push("Only android.permission.INTERNET may be declared, for the native RuStore SDK integrations; all other permissions remain prohibited");
+}
 if (/<(service|receiver|provider)\b/u.test(manifest)) failures.push("Unexpected Android component requires explicit product/security review");
 if (/<application\b[^>]*android:debuggable="true"/su.test(manifest)) failures.push("Debuggable application must not be enabled in the committed manifest");
 if (/<application\b[^>]*android:usesCleartextTraffic="true"/su.test(manifest)) failures.push("Cleartext traffic must not be enabled");
@@ -62,5 +65,5 @@ if (failures.length) {
   for (const failure of failures) console.error("FAIL: " + failure);
   process.exitCode = 1;
 } else {
-  console.log("Android manifest audit passed: API 30+ minimum OS policy, target SDK policy, namespace/application structure, backup and cleartext protections, RTL and predictive-back flags, explicit launcher/configuration/keyboard behaviour, no permissions or additional components, and no debuggable flag.");
+  console.log("Android manifest audit passed: API 30+ minimum OS policy, target SDK policy, namespace/application structure, backup and cleartext protections, RTL and predictive-back flags, explicit launcher/configuration/keyboard behaviour, only INTERNET permission for native RuStore SDKs, no additional components, and no debuggable flag.");
 }
