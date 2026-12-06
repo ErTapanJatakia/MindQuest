@@ -16,6 +16,7 @@ import ru.rustore.sdk.review.RuStoreReviewManagerFactory
 
 class MainActivity : Activity() {
     private var gameView: WebView? = null
+    private var updateCoordinator: RuStoreUpdateCoordinator? = null
     // Keep API 33 callback instances as Object/Any in this API 23-loadable class.
     private var backCallback: Any? = null
     private val reviewPollHandler = Handler(Looper.getMainLooper())
@@ -77,6 +78,7 @@ class MainActivity : Activity() {
         // Replace the launch-only theme before creating the game view.
         setTheme(R.style.AppTheme)
         super.onCreate(savedInstanceState)
+        updateCoordinator = RuStoreUpdateCoordinator(this)
 
         // The game is a bundled offline asset; remote WebView debugging is never needed.
         WebView.setWebContentsDebuggingEnabled(false)
@@ -158,9 +160,11 @@ class MainActivity : Activity() {
             view.resumeTimers()
         }
         startReviewMilestonePolling()
+        updateCoordinator?.onResume()
     }
 
     override fun onPause() {
+        updateCoordinator?.onPause()
         stopReviewMilestonePolling()
         gameView?.let { view ->
             view.settings.setAllowContentAccess(false)
@@ -188,6 +192,8 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        updateCoordinator?.onDestroy()
+        updateCoordinator = null
         stopReviewMilestonePolling()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             backCallback?.let { callback ->
