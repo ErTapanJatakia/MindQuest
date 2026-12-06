@@ -68,7 +68,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ./gradlew --no-daemon --stacktrace --console=plain \
+          ./gradlew --no-daemon --info --stacktrace --console=plain \
             --write-verification-metadata sha256 --write-locks \
             help buildEnvironment :app:buildEnvironment :app:dependencies \
             | tee "$RUNNER_TEMP/mindquest-gradle-dependency-report.txt"
