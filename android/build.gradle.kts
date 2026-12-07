@@ -14,7 +14,7 @@ buildscript {
     }
     dependencies {
         // Pin a patched KGP while using AGP's built-in Kotlin integration.
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
 
         // Security constraints for vulnerable AGP transitive dependencies.
         // These remain build-only; they are not application runtime dependencies.
