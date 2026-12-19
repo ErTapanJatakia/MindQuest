@@ -6,6 +6,7 @@ import android.os.Build
 import android.os.Bundle
 import android.view.WindowInsets
 import android.view.View
+import android.widget.FrameLayout
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -65,15 +66,23 @@ class MainActivity : Activity() {
                 return !request.isForMainFrame || !isAllowedEntryPoint(request.url)
             }
         }
-        setContentView(webView)
+        // Keep the WebView inside a native safe-content rectangle. This prevents
+        // fixed-position web content from drawing beneath transparent system bars.
+        val contentRoot = FrameLayout(this)
+        val webViewLayout = FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.MATCH_PARENT
+        )
+        contentRoot.addView(webView, webViewLayout)
+        setContentView(contentRoot)
 
-        // Android 15 enforces edge-to-edge for apps targeting API 35.
+        // Android 15+ enforces edge-to-edge for apps targeting API 35.
         // Keep API 30 inset APIs outside this API 23-loadable class.
         if (Build.VERSION.SDK_INT >= 35) {
-            webView.setOnApplyWindowInsetsListener { view, insets ->
-                Api30WindowInsetsHandler.apply(view, insets)
+            contentRoot.setOnApplyWindowInsetsListener { _, insets ->
+                Api30WindowInsetsHandler.apply(webView, insets)
             }
-            webView.requestApplyInsets()
+            contentRoot.requestApplyInsets()
         }
 
         webView.loadUrl("file:///android_asset/index.html")
@@ -152,19 +161,21 @@ class MainActivity : Activity() {
 // that is reached only from an API 35+ guarded call site.
 @android.annotation.TargetApi(30)
 private object Api30WindowInsetsHandler {
-    fun apply(view: View, insets: WindowInsets): WindowInsets {
+    fun apply(content: View, insets: WindowInsets): WindowInsets {
         val safeInsets = insets.getInsets(
             WindowInsets.Type.systemBars() or
                 WindowInsets.Type.displayCutout() or
                 WindowInsets.Type.ime()
         )
-        view.setPadding(
+        val layoutParams = content.layoutParams as FrameLayout.LayoutParams
+        layoutParams.setMargins(
             safeInsets.left,
             safeInsets.top,
             safeInsets.right,
             safeInsets.bottom
         )
-        return insets
+        content.layoutParams = layoutParams
+        return WindowInsets.CONSUMED
     }
 }
 
