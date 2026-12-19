@@ -1,10 +1,10 @@
-name: MindQuest Signed Android Release Artifact
+name: MindQuest V0.1.1 Hotfix Signed Android Release Artifact
 
 on:
   workflow_dispatch:
     inputs:
       feature_scope_complete:
-        description: "Confirm all agreed V1 features are implemented and reviewed"
+        description: "Confirm the V0.1.1 system-bar hotfix is implemented and reviewed"
         required: true
         type: boolean
         default: false
@@ -20,7 +20,7 @@ permissions:
 jobs:
   signed-release-candidate:
     if: inputs.feature_scope_complete == true && inputs.release_signing_authorized == true
-    name: Build, sign and inspect V1 release candidate
+    name: Build, sign and inspect V0.1.1 hotfix candidate
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
@@ -81,7 +81,7 @@ jobs:
         run: |
           set -euo pipefail
           UNSIGNED_APK="android/app/build/outputs/apk/release/app-release-unsigned.apk"
-          SIGNED_APK="android/app/build/outputs/apk/release/mindquest-v1-release.apk"
+          SIGNED_APK="android/app/build/outputs/apk/release/mindquest-v0.1.1-release.apk"
           BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
           KEYSTORE="$RUNNER_TEMP/mindquest-release-keystore.jks"
           test -s "$UNSIGNED_APK"
@@ -104,11 +104,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          APK="android/app/build/outputs/apk/release/mindquest-v1-release.apk"
+          APK="android/app/build/outputs/apk/release/mindquest-v0.1.1-release.apk"
           AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
           test -s "$APK"
           "$AAPT" dump badging "$APK" > "$RUNNER_TEMP/mindquest-apk-badging.txt"
-          grep -Eq "^package: name='com\.mindquest\.app' versionCode='1' versionName='0\.1\.0'" "$RUNNER_TEMP/mindquest-apk-badging.txt"
+          grep -Eq "^package: name='com\.mindquest\.app' versionCode='2' versionName='0\.1\.1'" "$RUNNER_TEMP/mindquest-apk-badging.txt"
           grep -Fxq "sdkVersion:'30'" "$RUNNER_TEMP/mindquest-apk-badging.txt"
           grep -Fxq "targetSdkVersion:'35'" "$RUNNER_TEMP/mindquest-apk-badging.txt"
           "$AAPT" dump permissions "$APK" > "$RUNNER_TEMP/mindquest-apk-permissions.txt"
@@ -128,10 +128,10 @@ jobs:
             grep -Fxq "$asset" "$RUNNER_TEMP/mindquest-apk-files.txt"
           done
           {
-            echo "validation_scope=signed_release_candidate_not_store_publication"
+            echo "validation_scope=signed_hotfix_candidate_not_store_publication"
             echo "package_id=com.mindquest.app"
-            echo "version_code=1"
-            echo "version_name=0.1.0"
+            echo "version_code=2"
+            echo "version_name=0.1.1"
             echo "min_sdk=30"
             echo "target_sdk=35"
             echo "manifest_permissions=none"
@@ -151,15 +151,15 @@ jobs:
             echo
             echo "[permission report]"
             cat "$RUNNER_TEMP/mindquest-apk-permissions.txt"
-          } > mindquest-release-candidate-evidence.txt
+          } > mindquest-v0.1.1-release-candidate-evidence.txt
 
       - name: Upload signed candidate and verification evidence
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: mindquest-v1-signed-release-candidate
+          name: mindquest-v0.1.1-signed-release-candidate
           path: |
-            android/app/build/outputs/apk/release/mindquest-v1-release.apk
-            mindquest-release-candidate-evidence.txt
+            android/app/build/outputs/apk/release/mindquest-v0.1.1-release.apk
+            mindquest-v0.1.1-release-candidate-evidence.txt
           if-no-files-found: error
           retention-days: 14
 
